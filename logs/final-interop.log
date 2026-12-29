@@ -1,0 +1,30 @@
+SERVER rsa-boringssl-boringssl /path/to/build-workspace/work/sm2-native-integration/native-build/peer server 50253 /tmp/test-run-11/rsa.pem /tmp/test-run-11/rsa.key
+CLIENT rsa-boringssl-boringssl /path/to/build-workspace/work/sm2-native-integration/native-build/peer client 50253 /tmp/test-run-11/rsa.pem /tmp/test-run-11/rsa.key
+PASS rsa-boringssl-boringssl
+SERVER rsa-peer0-client /path/to/build-workspace/work/sm2-native-integration/native-build/peer server 44841 /tmp/test-run-11/rsa.pem /tmp/test-run-11/rsa.key
+CLIENT rsa-peer0-client /path/to/build-workspace/work/tongsuo-850/apps/openssl s_client -connect 127.0.0.1:44841 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run-11/rsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS rsa-peer0-client
+SERVER rsa-peer0-server /path/to/build-workspace/work/tongsuo-850/apps/openssl s_server -accept 127.0.0.1:42223 -cert /tmp/test-run-11/rsa.pem -key /tmp/test-run-11/rsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT rsa-peer0-server /path/to/build-workspace/work/sm2-native-integration/native-build/peer client 42223 /tmp/test-run-11/rsa.pem /tmp/test-run-11/rsa.key
+PASS rsa-peer0-server
+SERVER rsa-peer1-client /path/to/build-workspace/work/sm2-native-integration/native-build/peer server 51123 /tmp/test-run-11/rsa.pem /tmp/test-run-11/rsa.key
+CLIENT rsa-peer1-client /path/to/build-workspace/work/openssl-404/apps/openssl s_client -connect 127.0.0.1:51123 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run-11/rsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS rsa-peer1-client
+SERVER rsa-peer1-server /path/to/build-workspace/work/openssl-404/apps/openssl s_server -accept 127.0.0.1:42405 -cert /tmp/test-run-11/rsa.pem -key /tmp/test-run-11/rsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT rsa-peer1-server /path/to/build-workspace/work/sm2-native-integration/native-build/peer client 42405 /tmp/test-run-11/rsa.pem /tmp/test-run-11/rsa.key
+PASS rsa-peer1-server
+SERVER ecdsa-boringssl-boringssl /path/to/build-workspace/work/sm2-native-integration/native-build/peer server 46585 /tmp/test-run-11/ecdsa.pem /tmp/test-run-11/ecdsa.key
+CLIENT ecdsa-boringssl-boringssl /path/to/build-workspace/work/sm2-native-integration/native-build/peer client 46585 /tmp/test-run-11/ecdsa.pem /tmp/test-run-11/ecdsa.key
+PASS ecdsa-boringssl-boringssl
+SERVER ecdsa-peer0-client /path/to/build-workspace/work/sm2-native-integration/native-build/peer server 59163 /tmp/test-run-11/ecdsa.pem /tmp/test-run-11/ecdsa.key
+CLIENT ecdsa-peer0-client /path/to/build-workspace/work/tongsuo-850/apps/openssl s_client -connect 127.0.0.1:59163 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run-11/ecdsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS ecdsa-peer0-client
+SERVER ecdsa-peer0-server /path/to/build-workspace/work/tongsuo-850/apps/openssl s_server -accept 127.0.0.1:41415 -cert /tmp/test-run-11/ecdsa.pem -key /tmp/test-run-11/ecdsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT ecdsa-peer0-server /path/to/build-workspace/work/sm2-native-integration/native-build/peer client 41415 /tmp/test-run-11/ecdsa.pem /tmp/test-run-11/ecdsa.key
+PASS ecdsa-peer0-server
+SERVER ecdsa-peer1-client /path/to/build-workspace/work/sm2-native-integration/native-build/peer server 40431 /tmp/test-run-11/ecdsa.pem /tmp/test-run-11/ecdsa.key
+CLIENT ecdsa-peer1-client /path/to/build-workspace/work/openssl-404/apps/openssl s_client -connect 127.0.0.1:40431 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run-11/ecdsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS ecdsa-peer1-client
+SERVER ecdsa-peer1-server /path/to/build-workspace/work/openssl-404/apps/openssl s_server -accept 127.0.0.1:33699 -cert /tmp/test-run-11/ecdsa.pem -key /tmp/test-run-11/ecdsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT ecdsa-peer1-server /path/to/build-workspace/work/sm2-native-integration/native-build/peer client 33699 /tmp/test-run-11/ecdsa.pem /tmp/test-run-11/ecdsa.key
+PASS ecdsa-peer1-server

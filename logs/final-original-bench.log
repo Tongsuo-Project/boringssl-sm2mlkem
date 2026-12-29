@@ -1,0 +1,9 @@
+RUN 1 original baseline
+P-256 median generate 8.16 us, derive 48.57 us; 250 pairs match
+SM2 median generate 126.24 us, derive 134.81 us; 250 pairs match
+RUN 2 original baseline
+P-256 median generate 8.18 us, derive 48.56 us; 250 pairs match
+SM2 median generate 126.44 us, derive 134.95 us; 250 pairs match
+RUN 3 original baseline
+P-256 median generate 8.19 us, derive 48.59 us; 250 pairs match
+SM2 median generate 126.97 us, derive 134.22 us; 250 pairs match

@@ -1,0 +1,8 @@
++ export ASAN_OPTIONS=detect_leaks=0:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
++ ASAN_OPTIONS=detect_leaks=0:halt_on_error=1
++ UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
++ echo 'LeakSanitizer is unavailable in this execution environment; ASan address and UBSan only in this rerun.'
+LeakSanitizer is unavailable in this execution environment; ASan address and UBSan only in this rerun.
++ work/asan-ubsan-fuzz-smoke
+PASS local smoke: 402 inputs (deterministic seed 4590; includes fresh honest share seeds)
++ python3 boringssl-sm2mlkem/benchmarks/run_tls.py --source work/boringssl-main --build work/build-main-gcc-asan-ubsan --output boringssl-sm2mlkem/logs/gcc-asan-ubsan-tls-smoke --samples 3 --hrr-samples 2

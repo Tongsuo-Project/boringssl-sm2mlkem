@@ -1,0 +1,25 @@
+Retrieval: GitHub connector fetch_file(repository_full_name=chromium/chromium, path=DEPS, ref=<tag>), UTC/client date 2026-12-29.
+
+Tag 131.0.6778.85
+URL https://github.com/chromium/chromium/blob/131.0.6778.85/DEPS
+Git blob 82e34b35812bc3fc98cb27089562bc1c0f274beb
+276:   'boringssl_git': 'https://boringssl.googlesource.com',
+313:   'boringssl_revision': 'cd95210465496ac2337b313cf49f607762abe286',
+1694:   'src/third_party/boringssl/src':
+1695:     Var('boringssl_git') + '/boringssl.git' + '@' +  Var('boringssl_revision'),
+
+Tag 140.0.7339.80
+URL https://github.com/chromium/chromium/blob/140.0.7339.80/DEPS
+Git blob 581b942993ea4c49d508e712ee0a13aadb9d2715
+282:   'boringssl_git': 'https://boringssl.googlesource.com',
+318:   'boringssl_revision': '0a0009998fa180695f3e2071805dc03c9a5f3124',
+2018:   'src/third_party/boringssl/src':
+2019:     Var('boringssl_git') + '/boringssl.git' + '@' +  Var('boringssl_revision'),
+
+Tag 159.0.8154.112
+URL https://github.com/chromium/chromium/blob/159.0.8154.112/DEPS
+Git blob 28fd564cb21d0747a8b448ce59fb72045f32912d
+309:   'boringssl_git': 'https://boringssl.googlesource.com',
+345:   'boringssl_revision': '7968531b8f882e3ab4c38fac8d8674231f40442e',
+2161:   'src/third_party/boringssl/src':
+2162:     Var('boringssl_git') + '/boringssl.git' + '@' +  Var('boringssl_revision'),

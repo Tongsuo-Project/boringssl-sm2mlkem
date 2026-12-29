@@ -1,0 +1,39 @@
++ dir=work/boringssl-chromium-131
++ mkdir -p work/boringssl-chromium-131
++ git -C work/boringssl-chromium-131 init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /path/to/build-workspace/work/boringssl-chromium-131/.git/
++ git -C work/boringssl-chromium-131 remote add origin https://github.com/google/boringssl.git
++ git -c http.sslCAInfo=/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem -C work/boringssl-chromium-131 fetch --no-tags --depth=1 origin cd95210465496ac2337b313cf49f607762abe286
+From https://github.com/google/boringssl
+ * branch            cd95210465496ac2337b313cf49f607762abe286 -> FETCH_HEAD
++ git -C work/boringssl-chromium-131 checkout --detach FETCH_HEAD
+HEAD is now at cd95210 Suppress cast function type warnings where needed for bio
+++ git -C work/boringssl-chromium-131 rev-parse HEAD
++ test cd95210465496ac2337b313cf49f607762abe286 = cd95210465496ac2337b313cf49f607762abe286
++ git -C work/boringssl-chromium-131 show --no-patch --format=fuller HEAD
+commit cd95210465496ac2337b313cf49f607762abe286
+Author:     Bob Beck <bbe@google.com>
+AuthorDate: Mon Oct 14 18:51:42 2024 +0000
+Commit:     Boringssl LUCI CQ <boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com>
+CommitDate: Mon Oct 14 23:20:06 2024 +0000
+
+    Suppress cast function type warnings where needed for bio
+    
+    Change-Id: I3b2d7d0735c5b8e32c4fc04d0926e366b59d121b
+    Reviewed-on: https://boringssl-review.googlesource.com/c/boringssl/+/72067
+    Reviewed-by: Tom Flucke <tflucke@google.com>
+    Reviewed-by: David Benjamin <davidben@google.com>
+    Commit-Queue: David Benjamin <davidben@google.com>

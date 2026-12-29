@@ -1,0 +1,24 @@
++ go test ./ssl/test/runner -v -count=1 -run '^TestAll$' -args -shim-path /path/to/build-workspace/work/build-main/ssl/test/bssl_shim -test 'CurveTest-*X25519MLKEM768-TLS13;TLS12ClientShouldNotOffer-X25519MLKEM768;TLS12ServerShouldNotSelect-X25519MLKEM768;ClientShouldNotAllowInTLS12-X25519MLKEM768;NotJustMLKEMKeyShare-X25519MLKEM768;MLKEMKeyShareIncluded*-X25519MLKEM768;PostQuantumEnabledByDefaultInClients' -num-workers 4 -json-output /path/to/build-workspace/boringssl-sm2mlkem/logs/main-go-x25519-regression-results.json
+=== RUN   TestAll
+PASSED (CurveTest-Invalid-TruncateKeyShare-Client-X25519MLKEM768-TLS13)
+PASSED (CurveTest-Invalid-PadKeyShare-Client-X25519MLKEM768-TLS13)
+PASSED (CurveTest-SetX25519HighBit-Client-X25519MLKEM768-TLS13)
+PASSED (CurveTest-Client-X25519MLKEM768-TLS13)
+PASSED (CurveTest-Invalid-LowOrderX25519Point-Client-X25519MLKEM768-TLS13)
+PASSED (CurveTest-Server-X25519MLKEM768-TLS13)
+PASSED (CurveTest-Invalid-TruncateKeyShare-Server-X25519MLKEM768-TLS13)
+PASSED (CurveTest-Invalid-PadKeyShare-Server-X25519MLKEM768-TLS13)
+PASSED (CurveTest-SetX25519HighBit-Server-X25519MLKEM768-TLS13)
+PASSED (CurveTest-Invalid-MLKEMEncapKeyNotReduced-Server-X25519MLKEM768-TLS13)
+PASSED (CurveTest-Invalid-LowOrderX25519Point-Server-X25519MLKEM768-TLS13)
+PASSED (TLS12ServerShouldNotSelect-X25519MLKEM768)
+PASSED (ClientShouldNotAllowInTLS12-X25519MLKEM768)
+PASSED (TLS12ClientShouldNotOffer-X25519MLKEM768)
+PASSED (PostQuantumEnabledByDefaultInClients)
+PASSED (MLKEMKeyShareIncludedThird-X25519MLKEM768)
+PASSED (NotJustMLKEMKeyShare-X25519MLKEM768)
+PASSED (MLKEMKeyShareIncludedSecond-X25519MLKEM768)
+
+--- PASS: TestAll (1.34s)
+PASS
+ok  	boringssl.googlesource.com/boringssl.git/ssl/test/runner	1.376s

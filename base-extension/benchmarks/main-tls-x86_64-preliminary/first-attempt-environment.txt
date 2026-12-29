@@ -1,0 +1,15 @@
+PRELIMINARY/NOISY: in-memory BIO pairs; concurrent VM builds; no pinning.
+UTC start: 2026-12-29T06:23:58Z
+Source: /path/to/build-workspace/work/boringssl-main
+Build: /path/to/build-workspace/work/build-main
+sha256 3e77d241a4e97b27d5225dd0d3c84640aaa433dfe979cb5bd4f433b1df686707 /path/to/build-workspace/work/build-main/libssl.a
+sha256 8bfcaf191f0b58e776f53f3cb4c2d709f63103c19042777bd6843c757359c80a /path/to/build-workspace/work/build-main/libcrypto.a
+sha256 237416f673b48db1931a53db72fb6fb91c22485135e3eb96a17d949750bbd452 /path/to/build-workspace/boringssl-sm2mlkem/benchmarks/tls_handshake_bench.cc
++ uname -a
+Linux 8b5ac9965580 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+
+(exit 0)
++ lscpu
+lscpu: failed to determine number of CPUs: /sys/devices/system/cpu/possible: No such file or directory
+
+(exit 1)

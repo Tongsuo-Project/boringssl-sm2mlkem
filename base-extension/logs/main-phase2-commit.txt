@@ -1,0 +1,63 @@
+++ git -C work/phase1-main rev-parse HEAD
++ phase=9e5e5957864e25fb040adae25973958cd0550c87
++ git -C work/boringssl-main reset --mixed 9e5e5957864e25fb040adae25973958cd0550c87
+Unstaged changes after reset:
+M	crypto/obj/obj_dat.h
+M	crypto/obj/obj_mac.num
+M	crypto/obj/objects.txt
+M	include/openssl/nid.h
+M	include/openssl/ssl.h
+M	ssl/extensions.cc
+M	ssl/handoff.cc
+M	ssl/internal.h
+M	ssl/ssl_key_share.cc
+M	ssl/ssl_test.cc
+M	ssl/test/fuzzer.h
+M	ssl/test/runner/common.go
+M	ssl/test/runner/curve_tests.go
+M	ssl/test/runner/key_agreement.go
+M	ssl/test/runner/tls13_tests.go
+M	ssl/tls13_server.cc
++ git -C work/boringssl-main status --short
+ M crypto/obj/obj_dat.h
+ M crypto/obj/obj_mac.num
+ M crypto/obj/objects.txt
+ M include/openssl/nid.h
+ M include/openssl/ssl.h
+ M ssl/extensions.cc
+ M ssl/handoff.cc
+ M ssl/internal.h
+ M ssl/ssl_key_share.cc
+ M ssl/ssl_test.cc
+ M ssl/test/fuzzer.h
+ M ssl/test/runner/common.go
+ M ssl/test/runner/curve_tests.go
+ M ssl/test/runner/key_agreement.go
+ M ssl/test/runner/tls13_tests.go
+ M ssl/tls13_server.cc
++ git -C work/boringssl-main diff --check
++ git -C work/boringssl-main add crypto/obj include/openssl/nid.h include/openssl/ssl.h ssl
++ git -C work/boringssl-main commit -m 'Add opt-in TLS 1.3 curveSM2MLKEM768 key agreement'
+[main 1430351] Add opt-in TLS 1.3 curveSM2MLKEM768 key agreement
+ 16 files changed, 450 insertions(+), 17 deletions(-)
++ git -C work/boringssl-main show --stat --oneline HEAD
+1430351 Add opt-in TLS 1.3 curveSM2MLKEM768 key agreement
+ crypto/obj/obj_dat.h             |   7 ++-
+ crypto/obj/obj_mac.num           |   1 +
+ crypto/obj/objects.txt           |   3 +-
+ include/openssl/nid.h            |   3 +
+ include/openssl/ssl.h            |   2 +
+ ssl/extensions.cc                |  58 +++++++++++++++---
+ ssl/handoff.cc                   |   4 ++
+ ssl/internal.h                   |   2 +-
+ ssl/ssl_key_share.cc             | 124 ++++++++++++++++++++++++++++++++++++++-
+ ssl/ssl_test.cc                  |  59 +++++++++++++++++++
+ ssl/test/fuzzer.h                |   5 +-
+ ssl/test/runner/common.go        |   1 +
+ ssl/test/runner/curve_tests.go   |   2 +-
+ ssl/test/runner/key_agreement.go |  66 +++++++++++++++++++++
+ ssl/test/runner/tls13_tests.go   | 113 +++++++++++++++++++++++++++++++++++
+ ssl/tls13_server.cc              |  17 ++++++
+ 16 files changed, 450 insertions(+), 17 deletions(-)
++ git -C work/boringssl-main format-patch -1 --stdout
++ git -C work/boringssl-main status --short

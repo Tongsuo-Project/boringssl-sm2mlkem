@@ -1,0 +1,3 @@
++ g++ -std=c++17 -O2 -Iwork/boringssl-main/include -Iwork/boringssl-main boringssl-sm2mlkem/tests/fuzz/sm2mlkem_keyshare_fuzzer.cc boringssl-sm2mlkem/tests/fuzz/smoke_driver.cc work/build-main/libssl.a work/build-main/libcrypto.a -pthread -o work/sm2-fuzz-smoke
++ work/sm2-fuzz-smoke
+PASS local smoke: 402 inputs (deterministic seed 4590; includes fresh honest share seeds)

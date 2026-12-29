@@ -1,0 +1,39 @@
++ g++ -std=c++17 -O2 -Iwork/boringssl-main/include boringssl-sm2mlkem/tests/interoperability/boringssl_peer.cc work/build-main/libssl.a work/build-main/libcrypto.a -pthread -o work/bssl-interop-peer
++ ldd work/bssl-interop-peer
+	linux-vdso.so.1 (0x00007f00bf2ea000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f00bed77000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f00bed4a000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f00beb56000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f00bea66000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f00bf2ec000)
++ python3 boringssl-sm2mlkem/tests/interoperability/run.py work/bssl-interop-peer --peer work/tongsuo-850/apps/openssl --peer work/openssl-404/apps/openssl --logs boringssl-sm2mlkem/logs/interop-main
+SERVER rsa-boringssl-boringssl /path/to/build-workspace/work/bssl-interop-peer server 46559 /tmp/test-run-19/rsa.pem /tmp/test-run-19/rsa.key
+CLIENT rsa-boringssl-boringssl /path/to/build-workspace/work/bssl-interop-peer client 46559 /tmp/test-run-19/rsa.pem /tmp/test-run-19/rsa.key
+PASS rsa-boringssl-boringssl
+SERVER rsa-peer0-client /path/to/build-workspace/work/bssl-interop-peer server 52037 /tmp/test-run-19/rsa.pem /tmp/test-run-19/rsa.key
+CLIENT rsa-peer0-client /path/to/build-workspace/work/tongsuo-850/apps/openssl s_client -connect 127.0.0.1:52037 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run-19/rsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS rsa-peer0-client
+SERVER rsa-peer0-server /path/to/build-workspace/work/tongsuo-850/apps/openssl s_server -accept 127.0.0.1:48457 -cert /tmp/test-run-19/rsa.pem -key /tmp/test-run-19/rsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT rsa-peer0-server /path/to/build-workspace/work/bssl-interop-peer client 48457 /tmp/test-run-19/rsa.pem /tmp/test-run-19/rsa.key
+PASS rsa-peer0-server
+SERVER rsa-peer1-client /path/to/build-workspace/work/bssl-interop-peer server 35711 /tmp/test-run-19/rsa.pem /tmp/test-run-19/rsa.key
+CLIENT rsa-peer1-client /path/to/build-workspace/work/openssl-404/apps/openssl s_client -connect 127.0.0.1:35711 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run-19/rsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS rsa-peer1-client
+SERVER rsa-peer1-server /path/to/build-workspace/work/openssl-404/apps/openssl s_server -accept 127.0.0.1:41139 -cert /tmp/test-run-19/rsa.pem -key /tmp/test-run-19/rsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT rsa-peer1-server /path/to/build-workspace/work/bssl-interop-peer client 41139 /tmp/test-run-19/rsa.pem /tmp/test-run-19/rsa.key
+PASS rsa-peer1-server
+SERVER ecdsa-boringssl-boringssl /path/to/build-workspace/work/bssl-interop-peer server 52685 /tmp/test-run-19/ecdsa.pem /tmp/test-run-19/ecdsa.key
+CLIENT ecdsa-boringssl-boringssl /path/to/build-workspace/work/bssl-interop-peer client 52685 /tmp/test-run-19/ecdsa.pem /tmp/test-run-19/ecdsa.key
+PASS ecdsa-boringssl-boringssl
+SERVER ecdsa-peer0-client /path/to/build-workspace/work/bssl-interop-peer server 45605 /tmp/test-run-19/ecdsa.pem /tmp/test-run-19/ecdsa.key
+CLIENT ecdsa-peer0-client /path/to/build-workspace/work/tongsuo-850/apps/openssl s_client -connect 127.0.0.1:45605 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run-19/ecdsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS ecdsa-peer0-client
+SERVER ecdsa-peer0-server /path/to/build-workspace/work/tongsuo-850/apps/openssl s_server -accept 127.0.0.1:34271 -cert /tmp/test-run-19/ecdsa.pem -key /tmp/test-run-19/ecdsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT ecdsa-peer0-server /path/to/build-workspace/work/bssl-interop-peer client 34271 /tmp/test-run-19/ecdsa.pem /tmp/test-run-19/ecdsa.key
+PASS ecdsa-peer0-server
+SERVER ecdsa-peer1-client /path/to/build-workspace/work/bssl-interop-peer server 41633 /tmp/test-run-19/ecdsa.pem /tmp/test-run-19/ecdsa.key
+CLIENT ecdsa-peer1-client /path/to/build-workspace/work/openssl-404/apps/openssl s_client -connect 127.0.0.1:41633 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run-19/ecdsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS ecdsa-peer1-client
+SERVER ecdsa-peer1-server /path/to/build-workspace/work/openssl-404/apps/openssl s_server -accept 127.0.0.1:47333 -cert /tmp/test-run-19/ecdsa.pem -key /tmp/test-run-19/ecdsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT ecdsa-peer1-server /path/to/build-workspace/work/bssl-interop-peer client 47333 /tmp/test-run-19/ecdsa.pem /tmp/test-run-19/ecdsa.key
+PASS ecdsa-peer1-server

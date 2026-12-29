@@ -1,0 +1,111 @@
++ repo=/path/to/build-workspace/work/boringssl-chromium-131
++ b=/path/to/build-workspace/work/build-chromium-131
++ echo 'Full crypto_test compilation intentionally interrupted after successful core-library and shim builds. Resume only SSL full target and EC translation unit.'
+Full crypto_test compilation intentionally interrupted after successful core-library and shim builds. Resume only SSL full target and EC translation unit.
++ cmake --build /path/to/build-workspace/work/build-chromium-131 --parallel 2 --target ssl_test CMakeFiles/crypto_test.dir/crypto/fipsmodule/ec/ec_test.cc.o
+[1/5] Building CXX object CMakeFiles/ssl_test.dir/crypto/test/gtest_main.cc.o
+[2/5] Building C object CMakeFiles/ssl_test.dir/ssl/ssl_c_test.c.o
+[3/5] Building CXX object CMakeFiles/ssl_test.dir/ssl/span_test.cc.o
+[4/5] Building CXX object CMakeFiles/ssl_test.dir/ssl/ssl_test.cc.o
+FAILED: [code=1] CMakeFiles/ssl_test.dir/ssl/ssl_test.cc.o 
+/usr/bin/c++ -DBORINGSSL_IMPLEMENTATION -I/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include -I/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googletest/include -I/path/to/build-workspace/work/boringssl-chromium-131/include -Werror -Wformat=2 -Wsign-compare -Wwrite-strings -Wvla -Wshadow -Wtype-limits -Wmissing-field-initializers -ggdb -Wall -fvisibility=hidden -fno-common -Wno-free-nonheap-object -Wimplicit-fallthrough -Wformat-signedness -Wmissing-declarations -Wnon-virtual-dtor -O3 -DNDEBUG -std=gnu++14 -MD -MT CMakeFiles/ssl_test.dir/ssl/ssl_test.cc.o -MF CMakeFiles/ssl_test.dir/ssl/ssl_test.cc.o.d -o CMakeFiles/ssl_test.dir/ssl/ssl_test.cc.o -c /path/to/build-workspace/work/boringssl-chromium-131/ssl/ssl_test.cc
+In file included from /path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-spec-builders.h:78,
+                 from /path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-function-mocker.h:43,
+                 from /path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock.h:58,
+                 from /path/to/build-workspace/work/boringssl-chromium-131/ssl/ssl_test.cc:26:
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h: In instantiation of ‘testing::internal::ElementsAreMatcher<MatcherTuple>::operator testing::Matcher<T>() const [with Container = const bssl::Array<short unsigned int>&; MatcherTuple = std::tuple<int, int>]’:
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:373:12:   required from ‘static testing::Matcher<T> testing::internal::MatcherCastImpl<T, M>::CastImpl(const M&, std::true_type, std::integral_constant<bool, Ignore>) [with bool Ignore = false; T = const bssl::Array<short unsigned int>&; M = testing::internal::ElementsAreMatcher<std::tuple<int, int> >; std::true_type = std::true_type]’
+  373 |     return polymorphic_matcher_or_value;
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:355:20:   required from ‘static testing::Matcher<T> testing::internal::MatcherCastImpl<T, M>::Cast(const M&) [with T = const bssl::Array<short unsigned int>&; M = testing::internal::ElementsAreMatcher<std::tuple<int, int> >]’
+  355 |     return CastImpl(polymorphic_matcher_or_value,
+      |            ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  356 |                     std::is_convertible<M, Matcher<T>>{},
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  357 |                     std::is_convertible<M, T>{});
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:515:47:   required from ‘testing::Matcher<T> testing::MatcherCast(const M&) [with T = const bssl::Array<short unsigned int>&; M = internal::ElementsAreMatcher<std::tuple<int, int> >]’
+  515 |   return internal::MatcherCastImpl<T, M>::Cast(matcher);
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:522:24:   required from ‘testing::Matcher<T> testing::SafeMatcherCast(const M&) [with T = const bssl::Array<short unsigned int>&; M = internal::ElementsAreMatcher<std::tuple<int, int> >]’
+  522 |   return MatcherCast<T>(polymorphic_matcher_or_value);
+      |          ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:1591:64:   required from ‘testing::AssertionResult testing::internal::PredicateFormatterFromMatcher<M>::operator()(const char*, const T&) const [with T = bssl::Array<short unsigned int>; M = testing::internal::ElementsAreMatcher<std::tuple<int, int> >]’
+ 1591 |     const Matcher<const T&> matcher = SafeMatcherCast<const T&>(matcher_);
+      |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/ssl/ssl_test.cc:1036:3:   required from here
+  100 |   GTEST_ASSERT_(pred_format(#v1, v1), on_failure)
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:3739:39: error: no type named ‘value_type’ in ‘View’ {aka ‘class bssl::Array<short unsigned int>’}
+ 3739 |     typedef typename View::value_type Element;
+      |                                       ^~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:3740:52: error: no type named ‘value_type’ in ‘testing::internal::StlContainerView<bssl::Array<short unsigned int> >::type’ {aka ‘class bssl::Array<short unsigned int>’}
+ 3740 |     typedef ::std::vector<Matcher<const Element&>> MatcherVec;
+      |                                                    ^~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:3743:26: error: no type named ‘value_type’ in ‘testing::internal::StlContainerView<bssl::Array<short unsigned int> >::type’ {aka ‘class bssl::Array<short unsigned int>’}
+ 3743 |     TransformTupleValues(CastAndAppendTransform<const Element&>(), matchers_,
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h: In instantiation of ‘testing::internal::ElementsAreMatcher<MatcherTuple>::operator testing::Matcher<T>() const [with Container = const bssl::Array<short unsigned int>&; MatcherTuple = std::tuple<int>]’:
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:373:12:   required from ‘static testing::Matcher<T> testing::internal::MatcherCastImpl<T, M>::CastImpl(const M&, std::true_type, std::integral_constant<bool, Ignore>) [with bool Ignore = false; T = const bssl::Array<short unsigned int>&; M = testing::internal::ElementsAreMatcher<std::tuple<int> >; std::true_type = std::true_type]’
+  373 |     return polymorphic_matcher_or_value;
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:355:20:   required from ‘static testing::Matcher<T> testing::internal::MatcherCastImpl<T, M>::Cast(const M&) [with T = const bssl::Array<short unsigned int>&; M = testing::internal::ElementsAreMatcher<std::tuple<int> >]’
+  355 |     return CastImpl(polymorphic_matcher_or_value,
+      |            ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  356 |                     std::is_convertible<M, Matcher<T>>{},
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  357 |                     std::is_convertible<M, T>{});
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:515:47:   required from ‘testing::Matcher<T> testing::MatcherCast(const M&) [with T = const bssl::Array<short unsigned int>&; M = internal::ElementsAreMatcher<std::tuple<int> >]’
+  515 |   return internal::MatcherCastImpl<T, M>::Cast(matcher);
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:522:24:   required from ‘testing::Matcher<T> testing::SafeMatcherCast(const M&) [with T = const bssl::Array<short unsigned int>&; M = internal::ElementsAreMatcher<std::tuple<int> >]’
+  522 |   return MatcherCast<T>(polymorphic_matcher_or_value);
+      |          ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:1591:64:   required from ‘testing::AssertionResult testing::internal::PredicateFormatterFromMatcher<M>::operator()(const char*, const T&) const [with T = bssl::Array<short unsigned int>; M = testing::internal::ElementsAreMatcher<std::tuple<int> >]’
+ 1591 |     const Matcher<const T&> matcher = SafeMatcherCast<const T&>(matcher_);
+      |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/ssl/ssl_test.cc:1041:3:   required from here
+  100 |   GTEST_ASSERT_(pred_format(#v1, v1), on_failure)
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:3739:39: error: no type named ‘value_type’ in ‘View’ {aka ‘class bssl::Array<short unsigned int>’}
+ 3739 |     typedef typename View::value_type Element;
+      |                                       ^~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:3740:52: error: no type named ‘value_type’ in ‘testing::internal::StlContainerView<bssl::Array<short unsigned int> >::type’ {aka ‘class bssl::Array<short unsigned int>’}
+ 3740 |     typedef ::std::vector<Matcher<const Element&>> MatcherVec;
+      |                                                    ^~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:3743:26: error: no type named ‘value_type’ in ‘testing::internal::StlContainerView<bssl::Array<short unsigned int> >::type’ {aka ‘class bssl::Array<short unsigned int>’}
+ 3743 |     TransformTupleValues(CastAndAppendTransform<const Element&>(), matchers_,
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h: In instantiation of ‘class testing::internal::ElementsAreMatcherImpl<const bssl::Array<unsigned char>&>’:
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:3787:31:   required from ‘testing::internal::ElementsAreArrayMatcher<T>::operator testing::Matcher<T>() const [with Container = const bssl::Array<unsigned char>&; T = unsigned char]’
+ 3787 |     return Matcher<Container>(new ElementsAreMatcherImpl<const Container&>(
+      |                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ 3788 |         matchers_.begin(), matchers_.end()));
+      |         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:373:12:   required from ‘static testing::Matcher<T> testing::internal::MatcherCastImpl<T, M>::CastImpl(const M&, std::true_type, std::integral_constant<bool, Ignore>) [with bool Ignore = false; T = const bssl::Array<unsigned char>&; M = testing::internal::ElementsAreArrayMatcher<unsigned char>; std::true_type = std::true_type]’
+  373 |     return polymorphic_matcher_or_value;
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:355:20:   required from ‘static testing::Matcher<T> testing::internal::MatcherCastImpl<T, M>::Cast(const M&) [with T = const bssl::Array<unsigned char>&; M = testing::internal::ElementsAreArrayMatcher<unsigned char>]’
+  355 |     return CastImpl(polymorphic_matcher_or_value,
+      |            ~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  356 |                     std::is_convertible<M, Matcher<T>>{},
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  357 |                     std::is_convertible<M, T>{});
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:515:47:   required from ‘testing::Matcher<T> testing::MatcherCast(const M&) [with T = const bssl::Array<unsigned char>&; M = internal::ElementsAreArrayMatcher<unsigned char>]’
+  515 |   return internal::MatcherCastImpl<T, M>::Cast(matcher);
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:522:24:   required from ‘testing::Matcher<T> testing::SafeMatcherCast(const M&) [with T = const bssl::Array<unsigned char>&; M = internal::ElementsAreArrayMatcher<unsigned char>]’
+  522 |   return MatcherCast<T>(polymorphic_matcher_or_value);
+      |          ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:1591:64:   required from ‘testing::AssertionResult testing::internal::PredicateFormatterFromMatcher<M>::operator()(const char*, const T&) const [with T = bssl::Array<unsigned char>; M = testing::internal::ElementsAreArrayMatcher<unsigned char>]’
+ 1591 |     const Matcher<const T&> matcher = SafeMatcherCast<const T&>(matcher_);
+      |                                       ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/ssl/ssl_test.cc:1078:3:   required from here
+  100 |   GTEST_ASSERT_(pred_format(#v1, v1), on_failure)
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:3373:45: error: no type named ‘value_type’ in ‘testing::internal::ElementsAreMatcherImpl<const bssl::Array<unsigned char>&>::StlContainer’ {aka ‘class bssl::Array<unsigned char>’}
+ 3373 |   typedef typename StlContainer::value_type Element;
+      |                                             ^~~~~~~
+/path/to/build-workspace/work/boringssl-chromium-131/third_party/googletest/googlemock/include/gmock/gmock-matchers.h:3507:42: error: no type named ‘value_type’ in ‘testing::internal::StlContainerView<bssl::Array<unsigned char> >::type’ {aka ‘class bssl::Array<unsigned char>’}
+ 3507 |   ::std::vector<Matcher<const Element&>> matchers_;
+      |                                          ^~~~~~~~~
+ninja: build stopped: subcommand failed.

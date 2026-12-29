@@ -1,0 +1,19 @@
++ mkdir -p work/toolchain
++ curl -fL --cacert /opt/codex/browser-runtime/acs-proxy-ca-bundle.pem --max-time 120 'https://go.dev/dl/?mode=json&include=all' -o work/toolchain/go-releases.json
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0 13 2259k   13  305k    0     0  66653      0  0:00:34  0:00:04  0:00:30 66648100 2259k  100 2259k    0     0   445k      0  0:00:05  0:00:05 --:--:--  559k
++ python3 -
+[('go1.27.4', 'go1.27.4.linux-amd64.tar.gz', '7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840')]
++ cd work/toolchain
++ curl -fL --cacert /opt/codex/browser-runtime/acs-proxy-ca-bundle.pem --max-time 240 https://go.dev/dl/go1.27.4.linux-amd64.tar.gz -o go1.27.4.linux-amd64.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0100    75  100    75    0     0     22      0  0:00:03  0:00:03 --:--:--    22
+  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:05 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:06 --:--:--     0  1 67.4M    1 1119k    0     0   167k      0  0:06:53  0:00:06  0:06:47  460k 41 67.4M   41 27.9M    0     0  3715k      0  0:00:18  0:00:07  0:00:11 8335k 86 67.4M   86 58.4M    0     0  6882k      0  0:00:10  0:00:08  0:00:02 13.1M100 67.4M  100 67.4M    0     0  7700k      0  0:00:08  0:00:08 --:--:-- 18.2M
++ echo '7226736c2339719cda28fbf3a54d71aa63bcefe376e98cef00034268dab24840  go1.27.4.linux-amd64.tar.gz'
++ sha256sum -c -
+go1.27.4.linux-amd64.tar.gz: OK
++ tar -xzf go1.27.4.linux-amd64.tar.gz
++ ./go/bin/go version
+go version go1.27.4 linux/amd64

@@ -1,0 +1,9 @@
+RUN 1 native candidate
+P-256 median generate 8.19 us, derive 48.67 us; 250 pairs match
+SM2 median generate 10.03 us, derive 57.36 us; 250 pairs match
+RUN 2 native candidate
+P-256 median generate 8.19 us, derive 48.60 us; 250 pairs match
+SM2 median generate 10.02 us, derive 57.32 us; 250 pairs match
+RUN 3 native candidate
+P-256 median generate 8.19 us, derive 48.58 us; 250 pairs match
+SM2 median generate 10.04 us, derive 57.33 us; 250 pairs match

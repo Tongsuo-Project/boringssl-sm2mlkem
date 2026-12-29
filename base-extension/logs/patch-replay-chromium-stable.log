@@ -1,0 +1,54 @@
+++ mktemp -d
++ tmp=/tmp/test-run-10
++ export GIT_INDEX_FILE=/tmp/test-run-10/index
++ GIT_INDEX_FILE=/tmp/test-run-10/index
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable read-tree 7968531b8f882e3ab4c38fac8d8674231f40442e
++ for patch in "$root/boringssl-sm2mlkem/patches/$n/"*.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable apply --cached --check /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-stable/0001-sm2-ec.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable apply --cached /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-stable/0001-sm2-ec.patch
++ for patch in "$root/boringssl-sm2mlkem/patches/$n/"*.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable apply --cached --check /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-stable/0002-sm2mlkem-tls.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable apply --cached /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-stable/0002-sm2mlkem-tls.patch
+++ git -C /path/to/build-workspace/work/boringssl-chromium-stable write-tree
++ actual=287f796446cf1f93af7a7a19376e1c0b55b4796c
+++ git -C /path/to/build-workspace/work/boringssl-chromium-stable rev-parse 'HEAD^{tree}'
++ expected=287f796446cf1f93af7a7a19376e1c0b55b4796c
++ test 287f796446cf1f93af7a7a19376e1c0b55b4796c = 287f796446cf1f93af7a7a19376e1c0b55b4796c
++ printf 'PASS: patched tree equals commit tree: %s\n' 287f796446cf1f93af7a7a19376e1c0b55b4796c
+PASS: patched tree equals commit tree: 287f796446cf1f93af7a7a19376e1c0b55b4796c
+++ mktemp -d
++ tmp=/tmp/test-run-04
++ export GIT_INDEX_FILE=/tmp/test-run-04/index
++ GIT_INDEX_FILE=/tmp/test-run-04/index
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable read-tree 7968531b8f882e3ab4c38fac8d8674231f40442e
++ for patch in "$root/boringssl-sm2mlkem/patches/$n/"*.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable apply --cached --check /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-stable/0001-sm2-ec.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable apply --cached /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-stable/0001-sm2-ec.patch
++ for patch in "$root/boringssl-sm2mlkem/patches/$n/"*.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable apply --cached --check /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-stable/0002-sm2mlkem-tls.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable apply --cached /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-stable/0002-sm2mlkem-tls.patch
+++ git -C /path/to/build-workspace/work/boringssl-chromium-stable write-tree
++ actual=8bcf1dbe93eb8de7262a0533fdd05d2e0a26e084
+++ git -C /path/to/build-workspace/work/boringssl-chromium-stable rev-parse 'HEAD^{tree}'
++ expected=8bcf1dbe93eb8de7262a0533fdd05d2e0a26e084
++ test 8bcf1dbe93eb8de7262a0533fdd05d2e0a26e084 = 8bcf1dbe93eb8de7262a0533fdd05d2e0a26e084
++ printf 'PASS: patched tree equals commit tree: %s\n' 8bcf1dbe93eb8de7262a0533fdd05d2e0a26e084
+PASS: patched tree equals commit tree: 8bcf1dbe93eb8de7262a0533fdd05d2e0a26e084
+++ mktemp -d
++ tmp=/tmp/test-run-09
++ export GIT_INDEX_FILE=/tmp/test-run-09/index
++ GIT_INDEX_FILE=/tmp/test-run-09/index
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable read-tree 7968531b8f882e3ab4c38fac8d8674231f40442e
++ for patch in "$root/boringssl-sm2mlkem/patches/$n/"*.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable apply --cached --check /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-stable/0001-sm2-ec.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable apply --cached /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-stable/0001-sm2-ec.patch
++ for patch in "$root/boringssl-sm2mlkem/patches/$n/"*.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable apply --cached --check /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-stable/0002-sm2mlkem-tls.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-stable apply --cached /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-stable/0002-sm2mlkem-tls.patch
+++ git -C /path/to/build-workspace/work/boringssl-chromium-stable write-tree
++ actual=5d0780aedee1da7312f6554122f21b3921c01fd8
+++ git -C /path/to/build-workspace/work/boringssl-chromium-stable rev-parse 'HEAD^{tree}'
++ expected=5d0780aedee1da7312f6554122f21b3921c01fd8
++ test 5d0780aedee1da7312f6554122f21b3921c01fd8 = 5d0780aedee1da7312f6554122f21b3921c01fd8
++ printf 'PASS: patched tree equals commit tree: %s\n' 5d0780aedee1da7312f6554122f21b3921c01fd8
+PASS: patched tree equals commit tree: 5d0780aedee1da7312f6554122f21b3921c01fd8

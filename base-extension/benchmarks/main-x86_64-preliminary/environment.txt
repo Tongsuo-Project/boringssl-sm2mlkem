@@ -1,0 +1,81 @@
+PRELIMINARY/NOISY: concurrent builds and tasks may affect measurements.
+UTC start: 2026-12-29T06:15:42Z
+Source: /path/to/build-workspace/work/boringssl-main
+Build: /path/to/build-workspace/work/build-main
+No CPU affinity enforcement or frequency stabilization.
+Samples per group: 200; warmup rounds: 10
+sha256 28ac8f8999b3aada469e360e25a568a18b06fef921276793db44657c3fc91c1e /path/to/build-workspace/work/build-main/libssl.a
+sha256 8bfcaf191f0b58e776f53f3cb4c2d709f63103c19042777bd6843c757359c80a /path/to/build-workspace/work/build-main/libcrypto.a
+sha256 86e3bca7ec9beaa02bca499707bbca7bbe8d15c336e92c507185840469efc65a /path/to/build-workspace/boringssl-sm2mlkem/benchmarks/keyshare_bench.cc
++ uname -a
+Linux 8b5ac9965580 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+
+(exit 0)
++ lscpu
+lscpu: failed to determine number of CPUs: /sys/devices/system/cpu/possible: No such file or directory
+
+(exit 1)
++ git rev-parse HEAD
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+
+(exit 0)
++ git status --short
+ M crypto/fipsmodule/ec/ec.cc.inc
+ M crypto/fipsmodule/ec/ec_test.cc
+ M crypto/fipsmodule/ec/internal.h
+ M crypto/obj/obj_dat.h
+ M crypto/obj/obj_mac.num
+ M crypto/obj/objects.txt
+ M include/openssl/nid.h
+ M include/openssl/ssl.h
+ M ssl/extensions.cc
+ M ssl/handoff.cc
+ M ssl/internal.h
+ M ssl/ssl_key_share.cc
+ M ssl/ssl_test.cc
+ M ssl/test/fuzzer.h
+ M ssl/test/runner/common.go
+ M ssl/test/runner/curve_tests.go
+ M ssl/test/runner/key_agreement.go
+ M ssl/test/runner/tls13_tests.go
+ M ssl/tls13_server.cc
+?? crypto/fipsmodule/ec/generate_sm2_curve_constants.py
+?? crypto/fipsmodule/ec/sm2_curve_constants.h
+
+(exit 0)
++ /usr/bin/c++ --version
+c++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+(exit 0)
+Git tracked worktree diff SHA-256: 7d61a7870072d8985ac9c7a6e05aed6fe17841ebdaba796afd97d444ca98c500
+Relevant CMake configuration:
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++
+CMAKE_CXX_COMPILER_AR:FILEPATH=/usr/bin/gcc-ar-14
+CMAKE_CXX_COMPILER_RANLIB:FILEPATH=/usr/bin/gcc-ranlib-14
+CMAKE_CXX_FLAGS:STRING=
+CMAKE_CXX_FLAGS_DEBUG:STRING=-g
+CMAKE_CXX_FLAGS_MINSIZEREL:STRING=-Os -DNDEBUG
+CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG
+CMAKE_CXX_COMPILER-ADVANCED:INTERNAL=1
+CMAKE_CXX_COMPILER_AR-ADVANCED:INTERNAL=1
+CMAKE_CXX_COMPILER_RANLIB-ADVANCED:INTERNAL=1
+CMAKE_CXX_FLAGS-ADVANCED:INTERNAL=1
+CMAKE_CXX_FLAGS_DEBUG-ADVANCED:INTERNAL=1
+CMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1
+CMAKE_CXX_FLAGS_RELEASE-ADVANCED:INTERNAL=1
+CMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
+Allowed CPU set: [0, 1, 2, 3, 4, 5, 6, 7, 8]
++ /usr/bin/c++ -std=c++17 -O3 -DNDEBUG -I /path/to/build-workspace/work/boringssl-main -I /path/to/build-workspace/work/boringssl-main/include /path/to/build-workspace/boringssl-sm2mlkem/benchmarks/keyshare_bench.cc /path/to/build-workspace/work/build-main/libssl.a /path/to/build-workspace/work/build-main/libcrypto.a -pthread -o /tmp/test-run-14/keyshare_bench
+
+(exit 0)
+sha256 fc17e52eb6c69601cba1954deb21a1eaee13e7e914ec2392b5455409251c2d38 benchmark executable
++ /tmp/test-run-14/keyshare_bench 200
+Wall elapsed: 1.994836 s; exit 0
+UTC end: 2026-12-29T06:15:49Z
+Post-run archives SHA-256: 28ac8f8999b3aada469e360e25a568a18b06fef921276793db44657c3fc91c1e 8bfcaf191f0b58e776f53f3cb4c2d709f63103c19042777bd6843c757359c80a

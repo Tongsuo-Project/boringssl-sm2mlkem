@@ -1,0 +1,71 @@
+Phase2 port chromium-stable
+#define SN_sm2 "sm2"
+#define NID_sm2 981
+#define SN_curveSM2MLKEM768 "curveSM2MLKEM768"
+#define NID_curveSM2MLKEM768 982
+
+Phase2 port chromium-131
+#define SN_sm2 "sm2"
+#define NID_sm2 966
+#define SN_curveSM2MLKEM768 "curveSM2MLKEM768"
+#define NID_curveSM2MLKEM768 967
+
+chromium-stable
+chromium-131
++ git -C work/boringssl-chromium-131 diff --check
++ git -C work/boringssl-chromium-131 add crypto/obj include/openssl/nid.h include/openssl/ssl.h ssl/
++ git -C work/boringssl-chromium-131 commit -m 'Integrate TLS 1.3 curveSM2MLKEM768 named group and tests'
+[detached HEAD c950191] Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+ 13 files changed, 388 insertions(+), 22 deletions(-)
++ git -C work/boringssl-chromium-131 rev-parse HEAD
+c9501919f81ac63fa6854396eb3fc8416bffa69b
++ git -C work/boringssl-chromium-131 show --stat --oneline HEAD
+c950191 Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+ crypto/obj/obj_dat.h             |   5 +-
+ crypto/obj/obj_mac.num           |   1 +
+ crypto/obj/objects.txt           |   1 +
+ include/openssl/nid.h            |   3 +
+ include/openssl/ssl.h            |   2 +
+ ssl/extensions.cc                |  62 ++++++++++++++------
+ ssl/ssl_key_share.cc             | 124 ++++++++++++++++++++++++++++++++++++++-
+ ssl/ssl_test.cc                  |  59 +++++++++++++++++++
+ ssl/test/fuzzer.h                |   3 +-
+ ssl/test/runner/common.go        |   1 +
+ ssl/test/runner/key_agreement.go |  25 ++++++++
+ ssl/test/runner/runner.go        | 117 +++++++++++++++++++++++++++++++++++-
+ ssl/tls13_server.cc              |   7 +++
+ 13 files changed, 388 insertions(+), 22 deletions(-)
++ git -C work/boringssl-chromium-131 status --short
++ git -C work/boringssl-chromium-stable diff --check
++ git -C work/boringssl-chromium-stable add crypto/obj include/openssl/nid.h include/openssl/ssl.h ssl/
++ git -C work/boringssl-chromium-stable commit -m 'Integrate TLS 1.3 curveSM2MLKEM768 named group and tests'
+[detached HEAD b3bbdec] Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+ 15 files changed, 435 insertions(+), 16 deletions(-)
++ git -C work/boringssl-chromium-stable rev-parse HEAD
+b3bbdecb3709a3427f1de04c76f69a0002086d0b
++ git -C work/boringssl-chromium-stable show --stat --oneline HEAD
+b3bbdec Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+ crypto/obj/obj_dat.h             |   5 +-
+ crypto/obj/obj_mac.num           |   1 +
+ crypto/obj/objects.txt           |   1 +
+ include/openssl/nid.h            |   3 +
+ include/openssl/ssl.h            |   2 +
+ ssl/extensions.cc                |  58 +++++++++++++++---
+ ssl/internal.h                   |   2 +-
+ ssl/ssl_key_share.cc             | 124 ++++++++++++++++++++++++++++++++++++++-
+ ssl/ssl_test.cc                  |  59 +++++++++++++++++++
+ ssl/test/fuzzer.h                |   5 +-
+ ssl/test/runner/common.go        |   1 +
+ ssl/test/runner/curve_tests.go   |   2 +-
+ ssl/test/runner/key_agreement.go |  66 +++++++++++++++++++++
+ ssl/test/runner/tls13_tests.go   | 113 +++++++++++++++++++++++++++++++++++
+ ssl/tls13_server.cc              |   9 +++
+ 15 files changed, 435 insertions(+), 16 deletions(-)
++ git -C work/boringssl-chromium-stable status --short
+bb0b06326795178bfd6ab5bf86a1ffe239f9bbb8 Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+7b6d738cdeb9dc7f680940af81debf43fddc3a51 Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+347d4e6f5be30024888bbdc75fd8bacd0c309fc4 Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+77cc2b6719aa5de0367071fdb0997567f3741f03 Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+c1298be00b7817c72d8fed241a37a3399190bbf3 Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+d85e37fb9c854c6fd41ba9ae029790301e3c06c9 Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+8f8272f973752b9f5d0fe9cb292b828a92515e9a Integrate TLS 1.3 curveSM2MLKEM768 named group and tests

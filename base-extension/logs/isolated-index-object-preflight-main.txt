@@ -1,0 +1,11 @@
++ git -C work/main-dry-run reset --hard f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+HEAD is now at f24cd3c service indicator: require 112-bit secrets and PRKs for KDFs.
++ python3 boringssl-sm2mlkem/scripts/apply_patch.py work/main-dry-run --dry-run
+Matched: boringssl-main f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+Preflight OK: 0001-sm2-curve.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Dry-run only: no files or commits changed.
+++ git -C work/main-dry-run rev-parse HEAD
++ test f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3 = f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+++ git -C work/main-dry-run status --porcelain
++ test -z ''

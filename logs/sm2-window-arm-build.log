@@ -1,0 +1,2 @@
+[1/2] Building CXX object CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o
+[2/2] Linking CXX static library libcrypto.a

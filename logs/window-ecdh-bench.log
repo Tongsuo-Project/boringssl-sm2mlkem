@@ -1,0 +1,9 @@
+RUN 1 signed6 experiment
+P-256 median generate 8.18 us, derive 48.62 us; 250 pairs match
+SM2 median generate 9.39 us, derive 54.23 us; 250 pairs match
+RUN 2 signed6 experiment
+P-256 median generate 8.20 us, derive 48.63 us; 250 pairs match
+SM2 median generate 9.39 us, derive 54.23 us; 250 pairs match
+RUN 3 signed6 experiment
+P-256 median generate 8.18 us, derive 48.60 us; 250 pairs match
+SM2 median generate 9.40 us, derive 54.21 us; 250 pairs match

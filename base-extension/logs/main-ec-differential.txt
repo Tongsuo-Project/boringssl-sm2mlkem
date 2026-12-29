@@ -1,0 +1,13 @@
++ g++ -std=c++17 -O2 -DSM2_BORINGSSL -Iwork/boringssl-main/include -Iwork/boringssl-main boringssl-sm2mlkem/tests/differential/sm2_ecdh.cc work/build-main/libcrypto.a -pthread -o work/sm2-bssl
++ ldd work/sm2-bssl
+	linux-vdso.so.1 (0x00007f5b6efd2000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f5b6eb7a000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f5b6eb4d000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f5b6e959000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f5b6e869000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f5b6efd4000)
++ python3 boringssl-sm2mlkem/tests/differential/run.py work/sm2-bssl work/sm2-ref --count 10000
+cases: 10005 random: 10000 input sha256: 3831cf436af7da3c0c27a9fc7271cd5f49ee510f09723467a46e738255195da4
+work/sm2-bssl seconds: 54.59 output sha256: d50ed86bf43be6d5de6be9c75b2fa81894b43c4608a1df7170abac493ffc4d66
+work/sm2-ref seconds: 67.84 output sha256: d50ed86bf43be6d5de6be9c75b2fa81894b43c4608a1df7170abac493ffc4d66
+PASS: 10005 matched cases; shared secrets with leading zero: 38

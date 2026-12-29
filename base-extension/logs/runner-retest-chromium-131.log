@@ -1,0 +1,25 @@
++ cd /path/to/build-workspace/work/boringssl-chromium-131/ssl/test/runner
++ GOMAXPROCS=2
++ go test -p 1 -count=1 -shim-path /path/to/build-workspace/work/build-chromium-131/ssl/test/bssl_shim -test 'SM2MLKEM768*' -num-workers 2 -pipe
+PASSED (SM2MLKEM768-HRR-Client-TLS13)
+PASSED (SM2MLKEM768-Client-TLS13)
+PASSED (SM2MLKEM768-Truncated-Client-TLS13)
+PASSED (SM2MLKEM768-Compressed-Client-TLS13)
+PASSED (SM2MLKEM768-Padded-Client-TLS13)
+PASSED (SM2MLKEM768-InvalidPoint-Client-TLS13)
+PASSED (SM2MLKEM768-Excluded-TLS-Client)
+PASSED (SM2MLKEM768-Excluded-DTLS-Client)
+PASSED (SM2MLKEM768-Excluded-QUIC-Client)
+PASSED (SM2MLKEM768-Server-TLS13)
+PASSED (SM2MLKEM768-Truncated-Server-TLS13)
+PASSED (SM2MLKEM768-HRR-Server-TLS13)
+PASSED (SM2MLKEM768-Padded-Server-TLS13)
+PASSED (SM2MLKEM768-Compressed-Server-TLS13)
+PASSED (SM2MLKEM768-InvalidPoint-Server-TLS13)
+PASSED (SM2MLKEM768-InvalidEncapKey-Server-TLS13)
+PASSED (SM2MLKEM768-Excluded-TLS-Server)
+PASSED (SM2MLKEM768-Excluded-DTLS-Server)
+PASSED (SM2MLKEM768-Excluded-QUIC-Server)
+
+PASS
+ok  	boringssl.googlesource.com/boringssl/ssl/test/runner	1.128s

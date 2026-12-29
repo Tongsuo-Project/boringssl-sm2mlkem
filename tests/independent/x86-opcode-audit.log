@@ -1,0 +1,9 @@
+sm2_x86_64_mul_nohw instructions= 197 flow= ['ret '] indexed_memory= []
+sm2_x86_64_mul_adx instructions= 149 flow= ['ret '] indexed_memory= []
+sm2_x86_64_sqr_nohw instructions= 153 flow= ['ret '] indexed_memory= []
+sm2_x86_64_sqr_adx instructions= 133 flow= ['ret '] indexed_memory= []
+sm2_x86_64_point_double_nohw instructions= 1553 flow= ['ret '] indexed_memory= []
+sm2_x86_64_point_double_adx instructions= 1326 flow= ['ret '] indexed_memory= []
+sm2_x86_64_add instructions= 31 flow= ['ret '] indexed_memory= []
+sm2_x86_64_sub instructions= 29 flow= ['ret '] indexed_memory= []
+PASS structural assembly check; NOT a CT or timing-leak proof

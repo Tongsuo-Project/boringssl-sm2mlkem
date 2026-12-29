@@ -1,0 +1,13 @@
+[detached HEAD 6fa565b] Use SM2-specific native Montgomery and point kernels on x86-64 and AArch64
+ 26 files changed, 50389 insertions(+), 99 deletions(-)
+ create mode 100644 crypto/fipsmodule/ec/asm/gen_sm2_arm64_perlasm.py
+ create mode 100644 crypto/fipsmodule/ec/asm/sm2-armv8-asm.pl
+ create mode 100644 crypto/fipsmodule/ec/asm/sm2-x86_64-asm.pl
+ create mode 100644 crypto/fipsmodule/ec/sm2_native_field.h
+ create mode 100644 crypto/fipsmodule/ec/sm2_native_point.h
+ create mode 100644 gen/bcm/sm2-armv8-asm-apple.S
+ create mode 100644 gen/bcm/sm2-armv8-asm-linux.S
+ create mode 100644 gen/bcm/sm2-armv8-asm-win.S
+ create mode 100644 gen/bcm/sm2-x86_64-asm-apple.S
+ create mode 100644 gen/bcm/sm2-x86_64-asm-linux.S
+ create mode 100644 gen/bcm/sm2-x86_64-asm-win.asm

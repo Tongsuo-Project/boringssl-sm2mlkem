@@ -1,0 +1,115 @@
++ set -x
++ git -C work/boringssl-chromium-140 rev-parse 0a0009998fa180695f3e2071805dc03c9a5f3124
+0a0009998fa180695f3e2071805dc03c9a5f3124
++ git -C work/boringssl-chromium-140 grep -n SSL_GROUP_X25519_MLKEM768 0a0009998fa180695f3e2071805dc03c9a5f3124 --
+0a0009998fa180695f3e2071805dc03c9a5f3124:include/openssl/ssl.h:2529:#define SSL_GROUP_X25519_MLKEM768 0x11ec
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/extensions.cc:104:    case SSL_GROUP_X25519_MLKEM768:
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:290:  uint16_t GroupID() const override { return SSL_GROUP_X25519_MLKEM768; }
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:385:    {NID_X25519MLKEM768, SSL_GROUP_X25519_MLKEM768, "X25519MLKEM768", ""},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:404:    case SSL_GROUP_X25519_MLKEM768:
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_test.cc:496:        {SSL_GROUP_SECP256R1, SSL_GROUP_X25519_MLKEM768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/fuzzer.h:453:        SSL_GROUP_X25519_MLKEM768, SSL_GROUP_X25519_KYBER768_DRAFT00,
++ git -C work/boringssl-chromium-140 grep -nE 'X25519MLKEM768|X25519Mlkem768|CurveX25519MLKEM768' 0a0009998fa180695f3e2071805dc03c9a5f3124 --
+0a0009998fa180695f3e2071805dc03c9a5f3124:crypto/obj/obj_dat.h:8744:    {"X25519MLKEM768", "X25519MLKEM768", NID_X25519MLKEM768, 0, NULL, 0},
+0a0009998fa180695f3e2071805dc03c9a5f3124:crypto/obj/obj_dat.h:8943:    965 /* X25519MLKEM768 */,
+0a0009998fa180695f3e2071805dc03c9a5f3124:crypto/obj/obj_dat.h:9815:    965 /* X25519MLKEM768 */,
+0a0009998fa180695f3e2071805dc03c9a5f3124:crypto/obj/obj_mac.num:955:X25519MLKEM768		965
+0a0009998fa180695f3e2071805dc03c9a5f3124:crypto/obj/objects.txt:1337: : X25519MLKEM768
+0a0009998fa180695f3e2071805dc03c9a5f3124:include/openssl/nid.h:4216:#define SN_X25519MLKEM768 "X25519MLKEM768"
+0a0009998fa180695f3e2071805dc03c9a5f3124:include/openssl/nid.h:4217:#define NID_X25519MLKEM768 965
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:286:class X25519MLKEM768KeyShare : public SSLKeyShare {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:288:  X25519MLKEM768KeyShare() {}
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:385:    {NID_X25519MLKEM768, SSL_GROUP_X25519_MLKEM768, "X25519MLKEM768", ""},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:405:      return MakeUnique<X25519MLKEM768KeyShare>();
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_test.cc:495:        "P-256:X25519MLKEM768",
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/common.go:211:	CurveX25519MLKEM768 CurveID = 0x11ec
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/common.go:2249:var defaultCurvePreferences = []CurveID{CurveX25519MLKEM768, CurveX25519Kyber768, CurveX25519, CurveP256, CurveP384, CurveP521}
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:31:	{"MLKEM", CurveX25519MLKEM768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:37:	return r == CurveX25519Kyber768 || r == CurveX25519MLKEM768
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:45:	return r == CurveX25519 || r == CurveX25519Kyber768 || r == CurveX25519MLKEM768
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:198:				if curve.id == CurveX25519MLKEM768 && testType == serverTest {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:592:				ExpectedKeyShares: []CurveID{CurveX25519MLKEM768, CurveX25519},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:596:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:598:			"-expect-curve-id", strconv.Itoa(int(CurveX25519MLKEM768)),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:608:				ExpectedKeyShares: []CurveID{CurveX25519, CurveX25519MLKEM768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:613:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:626:				ExpectedKeyShares: []CurveID{CurveX25519, CurveX25519MLKEM768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:632:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:643:				ExpectedKeyShares: []CurveID{CurveX25519MLKEM768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:647:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:648:			"-expect-curve-id", strconv.Itoa(int(CurveX25519MLKEM768)),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:659:				ExpectedKeyShares: []CurveID{CurveX25519MLKEM768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:663:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:665:			"-expect-curve-id", strconv.Itoa(int(CurveX25519MLKEM768)),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:675:			CurvePreferences: []CurveID{CurveX25519MLKEM768, CurveX25519Kyber768, CurveX25519},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/curve_tests.go:676:			DefaultCurves:    []CurveID{CurveX25519MLKEM768, CurveX25519Kyber768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:458:						CurvePreferences: []CurveID{CurveX25519MLKEM768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:497:						"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:511:						CurvePreferences: []CurveID{CurveX25519MLKEM768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:541:					flags:           slices.Concat(flags, []string{"-mtu", "512", "-curves", strconv.Itoa(int(CurveX25519MLKEM768))}),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:551:						CurvePreferences: []CurveID{CurveX25519MLKEM768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:581:					flags:           slices.Concat(flags, []string{"-mtu", "512", "-curves", strconv.Itoa(int(CurveX25519MLKEM768))}),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:591:						CurvePreferences: []CurveID{CurveX25519MLKEM768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:628:					flags:           slices.Concat(flags, []string{"-mtu", "512", "-curves", strconv.Itoa(int(CurveX25519MLKEM768))}),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:757:						CurvePreferences: []CurveID{CurveX25519MLKEM768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:777:					flags: slices.Concat(flags, []string{"-mtu", "512", "-curves", strconv.Itoa(int(CurveX25519MLKEM768))}),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:787:						CurvePreferences: []CurveID{CurveX25519MLKEM768},
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:808:					flags: slices.Concat(flags, []string{"-mtu", "256", "-curves", strconv.Itoa(int(CurveX25519MLKEM768))}),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/dtls_tests.go:998:					flags:           slices.Concat(flags, []string{"-mtu", "512", "-curves", strconv.Itoa(int(CurveX25519MLKEM768))}),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/runner/key_agreement.go:535:	case CurveX25519MLKEM768:
++ git -C work/boringssl-chromium-140 grep -nE 'kNumNamedGroups|kNamedGroups|DefaultSupportedGroupIds|kDefaultGroups|is_post_quantum_group|is_hybrid_group|SSLKeyShare::Create|SSL_get_group_id|SSL_get_curve_id' 0a0009998fa180695f3e2071805dc03c9a5f3124 -- ssl include/openssl/ssl.h
+0a0009998fa180695f3e2071805dc03c9a5f3124:include/openssl/ssl.h:2545:// SSL_get_group_id returns the ID of the group used by |ssl|'s most recently
+0a0009998fa180695f3e2071805dc03c9a5f3124:include/openssl/ssl.h:2547:OPENSSL_EXPORT uint16_t SSL_get_group_id(const SSL *ssl);
+0a0009998fa180695f3e2071805dc03c9a5f3124:include/openssl/ssl.h:5844:// SSL_get_curve_id calls |SSL_get_group_id|.
+0a0009998fa180695f3e2071805dc03c9a5f3124:include/openssl/ssl.h:5845:OPENSSL_EXPORT uint16_t SSL_get_curve_id(const SSL *ssl);
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/extensions.cc:101:static bool is_post_quantum_group(uint16_t id) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/extensions.cc:202:static const uint16_t kDefaultGroups[] = {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/extensions.cc:212:  return Span<const uint16_t>(kDefaultGroups);
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/extensions.cc:244:           !is_post_quantum_group(pref_group))) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/extensions.cc:255:  if (is_post_quantum_group(group_id) &&
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/extensions.cc:2242:      if (is_post_quantum_group(group_id) != is_post_quantum_group(groups[i])) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/extensions.cc:2250:  hs->key_shares[0] = SSLKeyShare::Create(group_id);
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/extensions.cc:2259:    hs->key_shares[1] = SSLKeyShare::Create(second_group_id);
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/extensions.cc:2524:    if (is_post_quantum_group(group) && hs->max_version < TLS1_3_VERSION) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handoff.cc:763:    hs->key_shares[0] = SSLKeyShare::Create(group_id);
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handshake_client.cc:1451:        SSLKeyShare::Create(hs->new_session->group_id);
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handshake_server.cc:1028:      hs->key_shares[0] = SSLKeyShare::Create(hs->new_session->group_id);
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:378:constexpr NamedGroup kNamedGroups[] = {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:390:Span<const NamedGroup> NamedGroups() { return kNamedGroups; }
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:392:UniquePtr<SSLKeyShare> SSLKeyShare::Create(uint16_t group_id) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:412:  for (const auto &group : kNamedGroups) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:423:  for (const auto &group : kNamedGroups) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:439:  for (const auto &group : kNamedGroups) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:452:  for (const auto &group : kNamedGroups) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_key_share.cc:462:                     Span(kNamedGroups));
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_lib.cc:1922:uint16_t SSL_get_group_id(const SSL *ssl) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_lib.cc:1932:  uint16_t group_id = SSL_get_group_id(ssl);
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_lib.cc:3202:uint16_t SSL_get_curve_id(const SSL *ssl) { return SSL_get_group_id(ssl); }
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_test.cc:6776:    EXPECT_TRUE(SSL_get_group_id(ssl));
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/ssl_test.cc:8617:    EXPECT_EQ(SSL_get_group_id(client.get()), SSL_GROUP_X25519);
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/bssl_shim.cc:608:    uint16_t curve_id = SSL_get_curve_id(ssl);
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/bssl_shim.cc:721:      (SSL_get_group_id(ssl) != 0 &&
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/test/bssl_shim.cc:723:                          SSL_get_group_name(SSL_get_group_id(ssl)))) ||
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/tls13_server.cc:102:    UniquePtr<SSLKeyShare> key_share = SSLKeyShare::Create(group_id);
++ git -C work/boringssl-chromium-140 grep -nE 'curveSM2|SM2MLKEM|NID_sm2|SSL_GROUP_.*SM2|0x11ee' 0a0009998fa180695f3e2071805dc03c9a5f3124 -- ssl crypto/obj include/openssl
++ true
++ git -C work/boringssl-chromium-140 grep -nE 'key_share_group_id|key_share_ciphertext|key_share_secret|key_share->Serialize' 0a0009998fa180695f3e2071805dc03c9a5f3124 -- ssl/handoff.cc ssl/tls13_server.cc ssl/handshake_server.cc
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handoff.cc:920:  if (hints->key_share_group_id != 0 && !hints->key_share_ciphertext.empty() &&
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handoff.cc:921:      !hints->key_share_secret.empty()) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handoff.cc:923:        !CBB_add_asn1_uint64(&child, hints->key_share_group_id) ||
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handoff.cc:924:        !CBB_add_asn1_octet_string(&child, hints->key_share_ciphertext.data(),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handoff.cc:925:                                   hints->key_share_ciphertext.size()) ||
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handoff.cc:926:        !CBB_add_asn1_octet_string(&child, hints->key_share_secret.data(),
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handoff.cc:927:                                   hints->key_share_secret.size())) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handoff.cc:1078:        !hints_obj->key_share_ciphertext.CopyFrom(ciphertext) ||
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handoff.cc:1080:        !hints_obj->key_share_secret.CopyFrom(secret)) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/handoff.cc:1084:    hints_obj->key_share_group_id = static_cast<uint16_t>(group_id);
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/tls13_server.cc:92:  if (hints && !hs->hints_requested && hints->key_share_group_id == group_id &&
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/tls13_server.cc:93:      !hints->key_share_secret.empty()) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/tls13_server.cc:95:    if (!hs->key_share_ciphertext.CopyFrom(hints->key_share_ciphertext) ||
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/tls13_server.cc:96:        !secret.CopyFrom(hints->key_share_secret)) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/tls13_server.cc:106:        !CBBFinishArray(ciphertext.get(), &hs->key_share_ciphertext)) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/tls13_server.cc:111:      hints->key_share_group_id = group_id;
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/tls13_server.cc:112:      if (!hints->key_share_ciphertext.CopyFrom(hs->key_share_ciphertext) ||
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/tls13_server.cc:113:          !hints->key_share_secret.CopyFrom(secret)) {
+0a0009998fa180695f3e2071805dc03c9a5f3124:ssl/tls13_server.cc:968:  hs->key_share_ciphertext.Reset();  // No longer needed.

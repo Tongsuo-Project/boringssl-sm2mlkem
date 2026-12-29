@@ -1,0 +1,14 @@
++ ../build-main/ssl_test --gtest_filter=SSLTest.SM2MLKEM768*
+Note: Google Test filter = SSLTest.SM2MLKEM768*
+[==========] Running 2 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 2 tests from SSLTest
+[ RUN      ] SSLTest.SM2MLKEM768GroupConfig
+[       OK ] SSLTest.SM2MLKEM768GroupConfig (3 ms)
+[ RUN      ] SSLTest.SM2MLKEM768KeyShare
+[       OK ] SSLTest.SM2MLKEM768KeyShare (6 ms)
+[----------] 2 tests from SSLTest (10 ms total)
+
+[----------] Global test environment tear-down
+[==========] 2 tests from 1 test suite ran. (12 ms total)
+[  PASSED  ] 2 tests.

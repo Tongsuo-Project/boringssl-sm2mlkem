@@ -1,0 +1,1 @@
+PASS: 120 distinct finite or opposite raw mixed-add pairs; 360 actual AArch64 mixed-add invocations; aliases, canonical bounds, canaries, stack scratch cleanse, AAPCS64, 96 equal-PC/address trace samples. No native timing/CT proof.

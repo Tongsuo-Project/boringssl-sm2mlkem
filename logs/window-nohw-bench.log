@@ -1,0 +1,9 @@
+RUN 1 feature mask
+P-256 median generate 8.48 us, derive 43.75 us; 250 pairs match
+SM2 median generate 10.33 us, derive 57.01 us; 250 pairs match
+RUN 2 feature mask
+P-256 median generate 8.49 us, derive 43.72 us; 250 pairs match
+SM2 median generate 10.33 us, derive 57.00 us; 250 pairs match
+RUN 3 feature mask
+P-256 median generate 8.49 us, derive 43.72 us; 250 pairs match
+SM2 median generate 10.33 us, derive 57.02 us; 250 pairs match

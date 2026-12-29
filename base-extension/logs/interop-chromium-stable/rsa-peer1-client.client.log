@@ -1,0 +1,102 @@
+Connecting to 127.0.0.1
+depth=0 CN=localhost
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=localhost
+   i:CN=localhost
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec 29 06:21:12 2026 GMT; NotAfter: Dec 30 06:21:12 2026 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIDHzCCAgegAwIBAgIUPkDFG/7C+VADkIPwYqe4RQoiLiAwDQYJKoZIhvcNAQEL
+BQAwFDESMBAGA1UEAwwJbG9jYWxob3N0MB4XDTI2MTIyOTA2MjExMloXDTI2MTIz
+MDA2MjExMlowFDESMBAGA1UEAwwJbG9jYWxob3N0MIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAwZ7NP2Qz2lNtAwNrnfB8t600Bwx01Wkbr/td8RrkSOBH
+Ib6ihmdLuujhmEDc42WuzEp+ao3wEEyrpW/Q/MxpMhUdDjE7OyCUL5KFne8aKxt8
+iiRmnO66j+AFraLFrT8SVvl1fe22As8L4IqFiuCdCnQgeqln9kGf+yLIjhPDk2Wj
+pVwQjLvp6pR0kxWiWZvscg/hPQS6UxCNljd9aUjh7IyHRfK9cSUxV7NyCd1Sk93e
+I+TD+PmAO5NTmime4Tjy+s33l/Y3kcKhmvKMcbYt8reyOGGBfs/S2gPdr0TiB6y2
+zjHlANVcVLsOY1/xv37YKprBDaloFRdFqbTr+pIS2QIDAQABo2kwZzAdBgNVHQ4E
+FgQUOCcmLNg6kTX0HmI3wTug6sPp4h0wHwYDVR0jBBgwFoAUOCcmLNg6kTX0HmI3
+wTug6sPp4h0wDwYDVR0TAQH/BAUwAwEB/zAUBgNVHREEDTALgglsb2NhbGhvc3Qw
+DQYJKoZIhvcNAQELBQADggEBALn3gT9I6zOhKZ3VUwlAzoyYYXe/km2oCdA4YRHp
+IOYJmVNVRo7KCRHjCSW4XnpUqcFtmfh1qwysSc8amnDO4F8m2FKAZKgfaPLial42
+mLUgzezwb+szCTHhemlG/XkK8lAmJyCKhkG6B0RnXkdkEUzcG2Gyd1gUc3hiBJjZ
+FfXHLmmPh0JpcTwLX1vjmlyOg3vrcZBi1KLvmD7dqy1muu27fP4EhgdPkTUvdo4Q
+1GNTxL2s/0ZtwCbYSRr+YnShvBSA6+5yfs9V3PbiKefJF8ROZ2/8yxX1FG8gTdxB
+kejYEbr57AjlxeG1mwapiif3F9+tPDftBfDwKtq5IF+4sMo=
+-----END CERTIFICATE-----
+subject=CN=localhost
+issuer=CN=localhost
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: rsa_pss_rsae_sha256
+Negotiated TLS1.3 group: curveSM2MLKEM768
+---
+SSL handshake has read 2414 bytes and written 1526 bytes
+Verification: OK
+Verified peername: localhost
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 2048 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+ECH: NOT CONFIGURED: -103
+---
+HTTP/1.0 200 OK
+Content-Length: 2
+Connection: close
+
+OK---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: [REDACTED TEST VALUE]
+    Session-ID-ctx: 
+    Resumption PSK: [REDACTED TEST VALUE]
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 172800 (seconds)
+    TLS session ticket: [REDACTED TEST TICKET]
+
+    Start Time: 1798525273
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: [REDACTED TEST VALUE]
+    Session-ID-ctx: 
+    Resumption PSK: [REDACTED TEST VALUE]
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 172800 (seconds)
+    TLS session ticket: [REDACTED TEST TICKET]
+
+    Start Time: 1798525273
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+closed

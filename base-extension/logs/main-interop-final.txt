@@ -1,0 +1,45 @@
++ sha256sum work/build-main/libssl.a work/build-main/libcrypto.a
+3e77d241a4e97b27d5225dd0d3c84640aaa433dfe979cb5bd4f433b1df686707  work/build-main/libssl.a
+8bfcaf191f0b58e776f53f3cb4c2d709f63103c19042777bd6843c757359c80a  work/build-main/libcrypto.a
++ g++ -std=c++17 -O2 -Iwork/boringssl-main/include boringssl-sm2mlkem/tests/interoperability/boringssl_peer.cc work/build-main/libssl.a work/build-main/libcrypto.a -pthread -o work/bssl-interop-peer-final
++ ldd work/bssl-interop-peer-final
+	linux-vdso.so.1 (0x00007f7e648e3000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f7e64377000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f7e6434a000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f7e64156000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f7e64066000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f7e648e5000)
++ python3 boringssl-sm2mlkem/tests/interoperability/run.py work/bssl-interop-peer-final --peer work/tongsuo-850/apps/openssl --peer work/openssl-404/apps/openssl --logs boringssl-sm2mlkem/logs/interop-main-final
+SERVER rsa-boringssl-boringssl /path/to/build-workspace/work/bssl-interop-peer-final server 51321 /tmp/test-run-16/rsa.pem /tmp/test-run-16/rsa.key
+CLIENT rsa-boringssl-boringssl /path/to/build-workspace/work/bssl-interop-peer-final client 51321 /tmp/test-run-16/rsa.pem /tmp/test-run-16/rsa.key
+PASS rsa-boringssl-boringssl
+SERVER rsa-peer0-client /path/to/build-workspace/work/bssl-interop-peer-final server 50295 /tmp/test-run-16/rsa.pem /tmp/test-run-16/rsa.key
+CLIENT rsa-peer0-client /path/to/build-workspace/work/tongsuo-850/apps/openssl s_client -connect 127.0.0.1:50295 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run-16/rsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS rsa-peer0-client
+SERVER rsa-peer0-server /path/to/build-workspace/work/tongsuo-850/apps/openssl s_server -accept 127.0.0.1:44231 -cert /tmp/test-run-16/rsa.pem -key /tmp/test-run-16/rsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT rsa-peer0-server /path/to/build-workspace/work/bssl-interop-peer-final client 44231 /tmp/test-run-16/rsa.pem /tmp/test-run-16/rsa.key
+PASS rsa-peer0-server
+SERVER rsa-peer1-client /path/to/build-workspace/work/bssl-interop-peer-final server 59567 /tmp/test-run-16/rsa.pem /tmp/test-run-16/rsa.key
+CLIENT rsa-peer1-client /path/to/build-workspace/work/openssl-404/apps/openssl s_client -connect 127.0.0.1:59567 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run-16/rsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS rsa-peer1-client
+SERVER rsa-peer1-server /path/to/build-workspace/work/openssl-404/apps/openssl s_server -accept 127.0.0.1:44527 -cert /tmp/test-run-16/rsa.pem -key /tmp/test-run-16/rsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT rsa-peer1-server /path/to/build-workspace/work/bssl-interop-peer-final client 44527 /tmp/test-run-16/rsa.pem /tmp/test-run-16/rsa.key
+PASS rsa-peer1-server
+SERVER ecdsa-boringssl-boringssl /path/to/build-workspace/work/bssl-interop-peer-final server 57577 /tmp/test-run-16/ecdsa.pem /tmp/test-run-16/ecdsa.key
+CLIENT ecdsa-boringssl-boringssl /path/to/build-workspace/work/bssl-interop-peer-final client 57577 /tmp/test-run-16/ecdsa.pem /tmp/test-run-16/ecdsa.key
+PASS ecdsa-boringssl-boringssl
+SERVER ecdsa-peer0-client /path/to/build-workspace/work/bssl-interop-peer-final server 57147 /tmp/test-run-16/ecdsa.pem /tmp/test-run-16/ecdsa.key
+CLIENT ecdsa-peer0-client /path/to/build-workspace/work/tongsuo-850/apps/openssl s_client -connect 127.0.0.1:57147 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run-16/ecdsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS ecdsa-peer0-client
+SERVER ecdsa-peer0-server /path/to/build-workspace/work/tongsuo-850/apps/openssl s_server -accept 127.0.0.1:50315 -cert /tmp/test-run-16/ecdsa.pem -key /tmp/test-run-16/ecdsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT ecdsa-peer0-server /path/to/build-workspace/work/bssl-interop-peer-final client 50315 /tmp/test-run-16/ecdsa.pem /tmp/test-run-16/ecdsa.key
+PASS ecdsa-peer0-server
+SERVER ecdsa-peer1-client /path/to/build-workspace/work/bssl-interop-peer-final server 40019 /tmp/test-run-16/ecdsa.pem /tmp/test-run-16/ecdsa.key
+CLIENT ecdsa-peer1-client /path/to/build-workspace/work/openssl-404/apps/openssl s_client -connect 127.0.0.1:40019 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run-16/ecdsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS ecdsa-peer1-client
+SERVER ecdsa-peer1-server /path/to/build-workspace/work/openssl-404/apps/openssl s_server -accept 127.0.0.1:49633 -cert /tmp/test-run-16/ecdsa.pem -key /tmp/test-run-16/ecdsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT ecdsa-peer1-server /path/to/build-workspace/work/bssl-interop-peer-final client 49633 /tmp/test-run-16/ecdsa.pem /tmp/test-run-16/ecdsa.key
+PASS ecdsa-peer1-server
++ sha256sum work/build-main/libssl.a work/build-main/libcrypto.a
+3e77d241a4e97b27d5225dd0d3c84640aaa433dfe979cb5bd4f433b1df686707  work/build-main/libssl.a
+8bfcaf191f0b58e776f53f3cb4c2d709f63103c19042777bd6843c757359c80a  work/build-main/libcrypto.a

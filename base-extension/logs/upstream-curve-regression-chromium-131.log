@@ -1,0 +1,6 @@
++ cd /path/to/build-workspace/work/boringssl-chromium-131/ssl/test/runner
++ GOMAXPROCS=2
++ go test -p 1 -count=1 -shim-path /path/to/build-workspace/work/build-chromium-131/ssl/test/bssl_shim -test 'CurveTest-*' -skip '*-Split;*-Hints' -num-workers 2 -pipe
+testing: invalid regexp for element 0 of -test.skip ("*-Split;*-Hints"): error parsing regexp: missing argument to repetition operator: `*`
+exit status 1
+FAIL	boringssl.googlesource.com/boringssl/ssl/test/runner	0.126s

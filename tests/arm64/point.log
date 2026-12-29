@@ -1,0 +1,6 @@
+points: 2000
+points: 4000
+points: 6000
+points: 8000
+points: 10000
+PASS: 10025 points; total 20050 actual AArch64 instruction invocations incl aliasing, valid curve/infinity, canonical bounds, canaries, AAPCS64 and 64 equal-PC/address trace samples (32 distinct inputs, two alias modes). No native timing/CT proof.

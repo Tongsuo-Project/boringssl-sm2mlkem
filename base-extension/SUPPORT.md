@@ -1,0 +1,45 @@
+# Verification and acceptance status
+
+Date: 2026-12-29. Status: **BoringSSL engineering candidate; not production release approval.** A pass refers only to the named run on the named baseline. Initial failures and interrupted builds are retained in `logs/` rather than removed. No existing test expectation was relaxed to pass.
+
+## Pinned target matrix
+
+| Target | BoringSSL base | Patch supply | Release build (x86-64) | New direct Go runner | Independent ECDH differential | Independent full-handshake HTTP interop |
+|---|---|---|---|---|---|---|
+| main | `f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3` | 2 phases | PASS crypto/ssl/bssl/shim | PASS 19/19 | PASS 10,005/10,005 (10,000 seeded random + 5 boundary), 38 leading-zero shared x coordinates | PASS 10/10, final archive retest |
+| Chromium 131.0.6778.85 | `cd95210465496ac2337b313cf49f607762abe286` | 2 phases | PASS crypto/ssl/bssl/shim | PASS 19/19 | PASS 1,005/1,005, 4 leading-zero shared x coordinates | PASS 10/10 |
+| Chromium Stable 159.0.8154.112 | `7968531b8f882e3ab4c38fac8d8674231f40442e` | 2 phases | PASS crypto/ssl/bssl/shim | PASS 19/19 | PASS 1,005/1,005, 4 leading-zero shared x coordinates | PASS 10/10 |
+| Chromium 140.0.7339.80 (optional) | `0a0009998fa180695f3e2071805dc03c9a5f3124` | Phase 1 only | Not claimed | Not implemented | Not run | Not run |
+
+The 10 scenarios per full TLS adapter consist of BoringSSL↔BoringSSL, BoringSSL client↔Tongsuo server, Tongsuo client↔BoringSSL server, BoringSSL client↔OpenSSL server and OpenSSL client↔BoringSSL server, each repeated with RSA and ECDSA certificates. Every run must report negotiated group **4590**, TLS version 0x0304, no session reuse, verified server cert/hostname, and HTTP success. System OpenSSL 3.5.10 is used only for the independent SM2 ECDH reference; Tongsuo tag 8.5.0 and OpenSSL 4.0.4 were independently compiled and used for TLS interop. `ldd` logs show the BoringSSL test peer has no dynamic OpenSSL/Tongsuo crypto dependency. No real deployment endpoint was contacted.
+
+## Additional functional and regression evidence
+
+- EC translation unit direct GTest runs: main **84/84** enabled, Chromium 131 **80/80**, Chromium Stable **83/83** enabled tests, including the three new SM2 tests; each pre-existing disabled test remains disabled.
+- main full upstream SSL C++ test binary: **489/489 enabled tests**, including 2 new group/KeyShare cases (exact lengths, shared-secret agreement and ML-KEM implicit rejection). Chromium 131 full SSL C++ suite: **429/429** and Chromium Stable full SSL suite **486/486** (including the two new tests in each). Initial old-version gmock compile error was fixed in only the new tests, preserving exact assertions.
+- main full upstream crypto C++ test binary: **2,009 passed, 1 skipped (AEADTest.WycheproofAESEAX), 4 pre-existing disabled**; 2,010 tests ran across 109 suites; log: `logs/main-full-crypto-test.txt`. Full crypto suites on 131 and Stable were not run; their EC translation-unit and SSL suites were run as reported above.
+- main existing direct X25519MLKEM768 runner: **18/18**; broader existing direct `CurveTest-*` 179/179 and `*-TLS13` 1208/1208, 1328 distinct tests across the latter two selections. Auto-generated handshaker hints variants were not exercised by those targeted runs. Existing 18-case regression overlaps broader selections and must not be added to 1328 as a unique total.
+- Chromium 131 existing direct `CurveTest-*`: **221/221**; Chromium Stable existing direct `CurveTest-*`: **179/179**. Automatically generated Split/Hints variants excluded from these targeted suites because the separate handshaker was not built. 4590 is expressly unsupported in handoff/hints.
+- main additional independent mTLS and exact cipher-suite negotiation: **12/12** full fresh 4590 handshakes (OpenSSL 4.0.4 and Tongsuo 8.5.0, clients and servers, distinct RSA CA/server/client, AES-128-GCM, AES-256-GCM and ChaCha20-Poly1305). Both peers verify certificate and identity as checked by the harness; HTTP works. See `tests/interoperability/MTLS.md`. ECDSA mTLS and negative mTLS cases remain to test.
+- New direct Go cases cover client/server full + PSK with new key exchange resumption, HRR directions, malformed shares/public keys, TLS1.2 exclusion and DTLS/QUIC transport exclusion. PSK-only resumption is not supported by the upstream main TLS 1.3 client; no such support is claimed. The first TLS1.2 exclusion run misconfigured the shim's maximum version; correcting the *new test setup* to really enforce TLS1.2 led to PASS. Initial and final logs are included.
+- Dedicated KeyShare fuzz input adapter compiles; deterministic local smoke run **402/402** inputs without crash or violated success-length invariants, including honest seed shares and mutations. This is not a coverage-guided libFuzzer campaign.
+- main preliminary TLS benchmark: 800 full normal and 80 intentionally forced-HRR memory-BIO handshakes, verify group, AEAD, hostname, certificate and no resumption; an invalid hostname fails. Separate shared-context 4-thread smoke: **128/128** independent 4590 handshakes successful. KeyShare benchmark: 1,000 measured component exchanges across the five algorithm variants, all secret matches and length checks pass.
+- `apply_patch.py` dry-run and two-commit installation were executed on pristine trees; resulting tree hashes agreed exactly. Final adapter commits and hashes are in `manifest.json`. Unknown or already modified checkout is rejected. The optional 140 incomplete series is not selectable for complete application.
+
+## Release gates not satisfied by the above
+
+- Full Chromium build and end-to-end browser integration (including per-request policy propagation, pool isolation, retries, teardown, HTTP/3 routing). Only an exact-context source draft exists for new TCP sockets.
+- Complete Go runner with handshaker hint/split cases and exhaustive upstream test suites across all versions. No positive handoff/hints support claim for 4590; actual denial policy still needs dedicated operational tests.
+- Full independent source and x86-64/ARM64 binary constant-time security assessment. A limited manual x86-64 GCC Release object-code spot check of generic SM2 Montgomery multiplication/table selection has been performed (`docs/CT-SPOT-CHECK.md`); it is not binary CT verification or a proof. No sanitizer run establishes constant time.
+- Official upstream Clang ASan/UBSan/TSan suite and meaningful coverage-guided fuzz campaigns. The host initially had GCC 14.2, no Clang compiler. Separate GCC compiler-flag instrumentation smoke results below are not equivalent to the official Clang release gate.
+- ARM64 build/benchmark, CPU cycles, memory profiling, socket/network impaired latency/throughput, realistic HRR frequency and production concurrency/load. The in-memory TLS benchmark is not TCP network delay.
+- Real-world product regression of certificate chain, ECH, proxy and mTLS (independent positive RSA mTLS and the three TLS 1.3 cipher suites passed on main), plus further resumption-policy combinations.
+- FIPS validity and approved service status. The patched module is **not** covered by the original module validation certificate.
+
+See `SECURITY.md` and `docs/CHROMIUM-INTEGRATION.md` for the release-blocking findings; do not deploy as a production browser security upgrade until they are addressed.
+
+## GCC instrumentation smoke: main only
+
+A complete instrumented Debug build of static `crypto` and `ssl` linked with GCC 14.2 `-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=undefined`. The initial execution enabling LeakSanitizer failed because the runtime reports it cannot operate under ptrace; see `logs/main-gcc-asan-ubsan-run.txt`. For a separate address/UB-only run, leak detection was explicitly disabled (not a leak-detection pass, and no production checks changed). With `ASAN_OPTIONS=detect_leaks=0:halt_on_error=1` and `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1`, the 402-input local KeyShare smoke passed, and the TLS harness passed 12 initial-share + 8 forced-HRR measured handshakes, negative hostname check and 128/128 concurrent 4590 exchanges, with no ASan/UBSan reports. See `logs/main-gcc-asan-ubsan-address-only-retest.txt` and `logs/gcc-asan-ubsan-tls-smoke/environment.txt`. All times in this instrumented smoke are non-performance measurements. This does not prove absence of memory problems or satisfy the full sanitizer/coverage-guided-fuzz release gate.
+
+GCC TSan: complete separate Debug static `crypto` and `ssl` instrumented build (`-fsanitize=thread -fno-omit-frame-pointer`); test harness also linked with TSan. Runtime `TSAN_OPTIONS=halt_on_error=1`. The same 12 normal + 8 forced-HRR measured exchanges, negative hostname test and **128/128** concurrent full 4590 exchanges completed with exit 0 and no TSan report. Archive SHA-256 checks remained unchanged; see `logs/main-gcc-tsan-build.txt`, `logs/main-gcc-tsan-run.txt`, `logs/gcc-tsan-tls-smoke/environment.txt`. No broad sanitizer suite or official Clang TSan execution is claimed.

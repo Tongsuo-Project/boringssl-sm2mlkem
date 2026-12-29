@@ -1,0 +1,1130 @@
+Main Release archive spot check (not a side-channel validation)
+$ git -C work/boringssl-main rev-parse HEAD
+990436f92f49f5817bcc062e472b269a02057c97
+$ sha256sum work/build-main/libcrypto.a
+8bfcaf191f0b58e776f53f3cb4c2d709f63103c19042777bd6843c757359c80a  work/build-main/libcrypto.a
+fdff637f97645c799ed9b73bdaa24214b28f5cea422bcdead33a1dac75eae3b0  /tmp/test-run-06/bcm.cc.o
+x86_64
+c++ (Debian 14.2.0-19) 14.2.0
+GNU objdump (GNU Binutils for Debian) 2.44
+CMAKE_BUILD_TYPE:STRING=Release
+CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++
+CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+CMAKE_CXX_FLAGS_RELEASE-ADVANCED:INTERNAL=1
+
+$ ar p work/build-main/libcrypto.a bcm.cc.o > bcm.cc.o
+
+$ nm -S -C --defined-only bcm.cc.o | grep selected_symbols
+000000000002fe10 00000000000001dd T BN_bin2bn
+0000000000030460 00000000000001ff T BN_bn2bin_padded
+00000000000b7720 0000000000000058 T BN_rand_range_ex
+00000000000440a0 0000000000000023 T bssl::EC_group_sm2()
+000000000002d010 0000000000000132 T bssl::bn_copy_words(unsigned long*, unsigned long, bignum_st const*)
+0000000000045130 000000000000052b T bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)
+0000000000048710 000000000000004f T bssl::ec_felem_select(ec_group_st const*, bssl::EC_FELEM*, unsigned long, bssl::EC_FELEM const*, bssl::EC_FELEM const*)
+0000000000045060 00000000000000cc T bssl::ec_point_select(ec_group_st const*, bssl::EC_JACOBIAN*, unsigned long, bssl::EC_JACOBIAN const*, bssl::EC_JACOBIAN const*)
+0000000000047c30 0000000000000126 T bssl::ec_felem_to_bytes(ec_group_st const*, unsigned char*, unsigned long*, bssl::EC_FELEM const*)
+0000000000047a10 0000000000000023 T bssl::EC_GFp_mont_method()
+0000000000030790 000000000000001d T bssl::bn_less_than_words(unsigned long const*, unsigned long const*, unsigned long)
+0000000000047a50 00000000000001d1 T bssl::ec_felem_to_bignum(ec_group_st const*, bignum_st*, bssl::EC_FELEM const*)
+000000000003de40 000000000000001d T bssl::bn_is_bit_set_words(unsigned long const*, unsigned long, unsigned long)
+00000000000492b0 000000000000018a T bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)
+0000000000045660 000000000000000c T bssl::ec_GFp_mont_mul_base(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_SCALAR const*)
+0000000000030160 000000000000004a T bssl::bn_words_to_big_endian(unsigned char*, unsigned long, unsigned long const*, unsigned long)
+0000000000031bf0 00000000000004c4 t bssl::EC_group_sm2_init()
+0000000000000350 0000000000000004 b bssl::EC_group_sm2_once
+0000000000000360 0000000000000208 b bssl::EC_group_sm2_storage
+0000000000000d90 00000000000000c9 t bssl::EC_GFp_mont_method_init()
+
+$ objdump -drwC --start-address=0x31bf0 --stop-address=0x320b4 bcm.cc.o
+
+/tmp/test-run-06/bcm.cc.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000031bf0 <bssl::EC_group_sm2_init()>:
+   31bf0:	55                   	push   %rbp
+   31bf1:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # 31bf8 <bssl::EC_group_sm2_init()+0x8>	31bf4: R_X86_64_PC32	.LC179-0x4
+   31bf8:	53                   	push   %rbx
+   31bf9:	48 8d 1d 00 00 00 00 	lea    0x0(%rip),%rbx        # 31c00 <bssl::EC_group_sm2_init()+0x10>	31bfc: R_X86_64_PC32	.bss+0x35c
+   31c00:	66 48 0f 6e db       	movq   %rbx,%xmm3
+   31c05:	48 83 ec 68          	sub    $0x68,%rsp
+   31c09:	48 89 05 00 00 00 00 	mov    %rax,0x0(%rip)        # 31c10 <bssl::EC_group_sm2_init()+0x20>	31c0c: R_X86_64_PC32	.bss+0x544
+   31c10:	f3 0f 7e 15 00 00 00 00 	movq   0x0(%rip),%xmm2        # 31c18 <bssl::EC_group_sm2_init()+0x28>	31c14: R_X86_64_PC32	.data.rel.ro.local+0x104
+   31c18:	c7 05 00 00 00 00 d5 03 00 00 	movl   $0x3d5,0x0(%rip)        # 31c22 <bssl::EC_group_sm2_init()+0x32>	31c1a: R_X86_64_PC32	.bss+0x548
+   31c22:	8b 05 00 00 00 00    	mov    0x0(%rip),%eax        # 31c28 <bssl::EC_group_sm2_init()+0x38>	31c24: R_X86_64_PC32	.bss+0x4a8
+   31c28:	66 0f 6c d3          	punpcklqdq %xmm3,%xmm2
+   31c2c:	0f 29 14 24          	movaps %xmm2,(%rsp)
+   31c30:	a8 02                	test   $0x2,%al
+   31c32:	0f 84 18 04 00 00    	je     32050 <bssl::EC_group_sm2_init()+0x460>
+   31c38:	83 c8 02             	or     $0x2,%eax
+   31c3b:	48 8b 2d 00 00 00 00 	mov    0x0(%rip),%rbp        # 31c42 <bssl::EC_group_sm2_init()+0x52>	31c3e: R_X86_64_PC32	.LC175-0x4
+   31c42:	48 8d 3d 00 00 00 00 	lea    0x0(%rip),%rdi        # 31c49 <bssl::EC_group_sm2_init()+0x59>	31c45: R_X86_64_PC32	.rodata+0x3a11c
+   31c49:	c7 05 00 00 00 00 00 00 00 00 	movl   $0x0,0x0(%rip)        # 31c53 <bssl::EC_group_sm2_init()+0x63>	31c4b: R_X86_64_PC32	.bss+0x4a0
+   31c53:	89 05 00 00 00 00    	mov    %eax,0x0(%rip)        # 31c59 <bssl::EC_group_sm2_init()+0x69>	31c55: R_X86_64_PC32	.bss+0x4a8
+   31c59:	8b 05 00 00 00 00    	mov    0x0(%rip),%eax        # 31c5f <bssl::EC_group_sm2_init()+0x6f>	31c5b: R_X86_64_PC32	.bss+0x490
+   31c5f:	48 89 3d 00 00 00 00 	mov    %rdi,0x0(%rip)        # 31c66 <bssl::EC_group_sm2_init()+0x76>	31c62: R_X86_64_PC32	.bss+0x494
+   31c66:	48 89 2d 00 00 00 00 	mov    %rbp,0x0(%rip)        # 31c6d <bssl::EC_group_sm2_init()+0x7d>	31c69: R_X86_64_PC32	.bss+0x49c
+   31c6d:	a8 02                	test   $0x2,%al
+   31c6f:	0f 84 bb 03 00 00    	je     32030 <bssl::EC_group_sm2_init()+0x440>
+   31c75:	83 c8 02             	or     $0x2,%eax
+   31c78:	48 8d 35 00 00 00 00 	lea    0x0(%rip),%rsi        # 31c7f <bssl::EC_group_sm2_init()+0x8f>	31c7b: R_X86_64_PC32	.rodata+0x3a0bc
+   31c7f:	48 89 2d 00 00 00 00 	mov    %rbp,0x0(%rip)        # 31c86 <bssl::EC_group_sm2_init()+0x96>	31c82: R_X86_64_PC32	.bss+0x484
+   31c86:	89 05 00 00 00 00    	mov    %eax,0x0(%rip)        # 31c8c <bssl::EC_group_sm2_init()+0x9c>	31c88: R_X86_64_PC32	.bss+0x490
+   31c8c:	8b 05 00 00 00 00    	mov    0x0(%rip),%eax        # 31c92 <bssl::EC_group_sm2_init()+0xa2>	31c8e: R_X86_64_PC32	.bss+0x470
+   31c92:	48 89 35 00 00 00 00 	mov    %rsi,0x0(%rip)        # 31c99 <bssl::EC_group_sm2_init()+0xa9>	31c95: R_X86_64_PC32	.bss+0x47c
+   31c99:	c7 05 00 00 00 00 00 00 00 00 	movl   $0x0,0x0(%rip)        # 31ca3 <bssl::EC_group_sm2_init()+0xb3>	31c9b: R_X86_64_PC32	.bss+0x488
+   31ca3:	48 c7 05 00 00 00 00 01 00 00 00 	movq   $0x1,0x0(%rip)        # 31cae <bssl::EC_group_sm2_init()+0xbe>	31ca6: R_X86_64_PC32	.bss+0x4a8
+   31cae:	a8 02                	test   $0x2,%al
+   31cb0:	0f 84 5a 03 00 00    	je     32010 <bssl::EC_group_sm2_init()+0x420>
+   31cb6:	83 c8 02             	or     $0x2,%eax
+   31cb9:	48 8d 3d 00 00 00 00 	lea    0x0(%rip),%rdi        # 31cc0 <bssl::EC_group_sm2_init()+0xd0>	31cbc: R_X86_64_PC32	.rodata+0x3a0fc
+   31cc0:	48 89 2d 00 00 00 00 	mov    %rbp,0x0(%rip)        # 31cc7 <bssl::EC_group_sm2_init()+0xd7>	31cc3: R_X86_64_PC32	.bss+0x464
+   31cc7:	89 05 00 00 00 00    	mov    %eax,0x0(%rip)        # 31ccd <bssl::EC_group_sm2_init()+0xdd>	31cc9: R_X86_64_PC32	.bss+0x470
+   31ccd:	8b 05 00 00 00 00    	mov    0x0(%rip),%eax        # 31cd3 <bssl::EC_group_sm2_init()+0xe3>	31ccf: R_X86_64_PC32	.bss+0x458
+   31cd3:	48 89 3d 00 00 00 00 	mov    %rdi,0x0(%rip)        # 31cda <bssl::EC_group_sm2_init()+0xea>	31cd6: R_X86_64_PC32	.bss+0x45c
+   31cda:	c7 05 00 00 00 00 00 00 00 00 	movl   $0x0,0x0(%rip)        # 31ce4 <bssl::EC_group_sm2_init()+0xf4>	31cdc: R_X86_64_PC32	.bss+0x468
+   31ce4:	a8 02                	test   $0x2,%al
+   31ce6:	0f 84 04 03 00 00    	je     31ff0 <bssl::EC_group_sm2_init()+0x400>
+   31cec:	48 8d 35 00 00 00 00 	lea    0x0(%rip),%rsi        # 31cf3 <bssl::EC_group_sm2_init()+0x103>	31cef: R_X86_64_PC32	.rodata+0x3a09c
+   31cf3:	83 c8 02             	or     $0x2,%eax
+   31cf6:	48 8d 3d 00 00 00 00 	lea    0x0(%rip),%rdi        # 31cfd <bssl::EC_group_sm2_init()+0x10d>	31cf9: R_X86_64_PC32	.bss+0x26c
+   31cfd:	48 89 2d 00 00 00 00 	mov    %rbp,0x0(%rip)        # 31d04 <bssl::EC_group_sm2_init()+0x114>	31d00: R_X86_64_PC32	.bss+0x44c
+   31d04:	48 89 35 00 00 00 00 	mov    %rsi,0x0(%rip)        # 31d0b <bssl::EC_group_sm2_init()+0x11b>	31d07: R_X86_64_PC32	.bss+0x444
+   31d0b:	48 8d 35 7e f0 fc ff 	lea    -0x30f82(%rip),%rsi        # d90 <bssl::EC_GFp_mont_method_init()>
+   31d12:	89 05 00 00 00 00    	mov    %eax,0x0(%rip)        # 31d18 <bssl::EC_group_sm2_init()+0x128>	31d14: R_X86_64_PC32	.bss+0x458
+   31d18:	48 b8 75 09 35 72 88 9e 7f 32 	movabs $0x327f9e8872350975,%rax
+   31d22:	c7 05 00 00 00 00 00 00 00 00 	movl   $0x0,0x0(%rip)        # 31d2c <bssl::EC_group_sm2_init()+0x13c>	31d24: R_X86_64_PC32	.bss+0x450
+   31d2c:	48 89 05 00 00 00 00 	mov    %rax,0x0(%rip)        # 31d33 <bssl::EC_group_sm2_init()+0x143>	31d2f: R_X86_64_PC32	.bss+0x474
+   31d33:	e8 00 00 00 00       	call   31d38 <bssl::EC_group_sm2_init()+0x148>	31d34: R_X86_64_PLT32	bssl::CRYPTO_once(int*, void (*)())-0x4
+   31d38:	66 0f 6f 05 00 00 00 00 	movdqa 0x0(%rip),%xmm0        # 31d40 <bssl::EC_group_sm2_init()+0x150>	31d3c: R_X86_64_PC32	.rodata+0x3a05c
+   31d40:	66 0f 6f 24 24       	movdqa (%rsp),%xmm4
+   31d45:	c6 05 00 00 00 00 01 	movb   $0x1,0x0(%rip)        # 31d4c <bssl::EC_group_sm2_init()+0x15c>	31d47: R_X86_64_PC32	.bss+0x559
+   31d4c:	4c 63 0d 00 00 00 00 	movslq 0x0(%rip),%r9        # 31d53 <bssl::EC_group_sm2_init()+0x163>	31d4f: R_X86_64_PC32	.bss+0x49c
+   31d53:	0f 29 05 00 00 00 00 	movaps %xmm0,0x0(%rip)        # 31d5a <bssl::EC_group_sm2_init()+0x16a>	31d56: R_X86_64_PC32	.bss+0x36c
+   31d5a:	66 0f 6f 05 00 00 00 00 	movdqa 0x0(%rip),%xmm0        # 31d62 <bssl::EC_group_sm2_init()+0x172>	31d5e: R_X86_64_PC32	.rodata+0x3a06c
+   31d62:	0f 29 25 00 00 00 00 	movaps %xmm4,0x0(%rip)        # 31d69 <bssl::EC_group_sm2_init()+0x179>	31d65: R_X86_64_PC32	.bss+0x35c
+   31d69:	0f 29 05 00 00 00 00 	movaps %xmm0,0x0(%rip)        # 31d70 <bssl::EC_group_sm2_init()+0x180>	31d6c: R_X86_64_PC32	.bss+0x37c
+   31d70:	66 0f 6f 05 00 00 00 00 	movdqa 0x0(%rip),%xmm0        # 31d78 <bssl::EC_group_sm2_init()+0x188>	31d74: R_X86_64_PC32	.rodata+0x3a03c
+   31d78:	0f 11 05 00 00 00 00 	movups %xmm0,0x0(%rip)        # 31d7f <bssl::EC_group_sm2_init()+0x18f>	31d7b: R_X86_64_PC32	.bss+0x3b4
+   31d7f:	66 0f 6f 05 00 00 00 00 	movdqa 0x0(%rip),%xmm0        # 31d87 <bssl::EC_group_sm2_init()+0x197>	31d83: R_X86_64_PC32	.rodata+0x3a04c
+   31d87:	0f 11 05 00 00 00 00 	movups %xmm0,0x0(%rip)        # 31d8e <bssl::EC_group_sm2_init()+0x19e>	31d8a: R_X86_64_PC32	.bss+0x3c4
+   31d8e:	66 0f 6f 05 00 00 00 00 	movdqa 0x0(%rip),%xmm0        # 31d96 <bssl::EC_group_sm2_init()+0x1a6>	31d92: R_X86_64_PC32	.rodata+0x3a0dc
+   31d96:	0f 29 05 00 00 00 00 	movaps %xmm0,0x0(%rip)        # 31d9d <bssl::EC_group_sm2_init()+0x1ad>	31d99: R_X86_64_PC32	.bss+0x3fc
+   31d9d:	66 0f 6f 05 00 00 00 00 	movdqa 0x0(%rip),%xmm0        # 31da5 <bssl::EC_group_sm2_init()+0x1b5>	31da1: R_X86_64_PC32	.rodata+0x3a0ec
+   31da5:	0f 29 05 00 00 00 00 	movaps %xmm0,0x0(%rip)        # 31dac <bssl::EC_group_sm2_init()+0x1bc>	31da8: R_X86_64_PC32	.bss+0x40c
+   31dac:	66 0f 6f 05 00 00 00 00 	movdqa 0x0(%rip),%xmm0        # 31db4 <bssl::EC_group_sm2_init()+0x1c4>	31db0: R_X86_64_PC32	.rodata+0x3a07c
+   31db4:	0f 29 05 00 00 00 00 	movaps %xmm0,0x0(%rip)        # 31dbb <bssl::EC_group_sm2_init()+0x1cb>	31db7: R_X86_64_PC32	.bss+0x4fc
+   31dbb:	66 0f 6f 05 00 00 00 00 	movdqa 0x0(%rip),%xmm0        # 31dc3 <bssl::EC_group_sm2_init()+0x1d3>	31dbf: R_X86_64_PC32	.rodata+0x3a08c
+   31dc3:	0f 29 05 00 00 00 00 	movaps %xmm0,0x0(%rip)        # 31dca <bssl::EC_group_sm2_init()+0x1da>	31dc6: R_X86_64_PC32	.bss+0x50c
+   31dca:	45 85 c9             	test   %r9d,%r9d
+   31dcd:	0f 8e f5 01 00 00    	jle    31fc8 <bssl::EC_group_sm2_init()+0x3d8>
+   31dd3:	41 83 f9 01          	cmp    $0x1,%r9d
+   31dd7:	0f 84 c7 02 00 00    	je     320a4 <bssl::EC_group_sm2_init()+0x4b4>
+   31ddd:	44 89 ca             	mov    %r9d,%edx
+   31de0:	d1 ea                	shr    $1,%edx
+   31de2:	83 fa 01             	cmp    $0x1,%edx
+   31de5:	0f 84 a5 02 00 00    	je     32090 <bssl::EC_group_sm2_init()+0x4a0>
+   31deb:	66 0f 6f 05 00 00 00 00 	movdqa 0x0(%rip),%xmm0        # 31df3 <bssl::EC_group_sm2_init()+0x203>	31def: R_X86_64_PC32	.LC178-0x4
+   31df3:	83 fa 02             	cmp    $0x2,%edx
+   31df6:	74 3a                	je     31e32 <bssl::EC_group_sm2_init()+0x242>
+   31df8:	66 0f eb 05 00 00 00 00 	por    0x0(%rip),%xmm0        # 31e00 <bssl::EC_group_sm2_init()+0x210>	31dfc: R_X86_64_PC32	.bss+0x41c
+   31e00:	83 fa 03             	cmp    $0x3,%edx
+   31e03:	74 2d                	je     31e32 <bssl::EC_group_sm2_init()+0x242>
+   31e05:	66 0f eb 05 00 00 00 00 	por    0x0(%rip),%xmm0        # 31e0d <bssl::EC_group_sm2_init()+0x21d>	31e09: R_X86_64_PC32	.bss+0x42c
+   31e0d:	83 fa 04             	cmp    $0x4,%edx
+   31e10:	74 20                	je     31e32 <bssl::EC_group_sm2_init()+0x242>
+   31e12:	31 c0                	xor    %eax,%eax
+   31e14:	48 8d 35 00 00 00 00 	lea    0x0(%rip),%rsi        # 31e1b <bssl::EC_group_sm2_init()+0x22b>	31e17: R_X86_64_PC32	.bss+0x43c
+   31e1b:	48 89 c1             	mov    %rax,%rcx
+   31e1e:	48 83 c0 01          	add    $0x1,%rax
+   31e22:	48 c1 e1 04          	shl    $0x4,%rcx
+   31e26:	66 0f eb 04 0e       	por    (%rsi,%rcx,1),%xmm0
+   31e2b:	8d 48 04             	lea    0x4(%rax),%ecx
+   31e2e:	39 d1                	cmp    %edx,%ecx
+   31e30:	72 e9                	jb     31e1b <bssl::EC_group_sm2_init()+0x22b>
+   31e32:	66 0f 6f c8          	movdqa %xmm0,%xmm1
+   31e36:	66 0f 73 d9 08       	psrldq $0x8,%xmm1
+   31e3b:	66 0f eb c1          	por    %xmm1,%xmm0
+   31e3f:	66 48 0f 7e c0       	movq   %xmm0,%rax
+   31e44:	41 f6 c1 01          	test   $0x1,%r9b
+   31e48:	0f 84 22 02 00 00    	je     32070 <bssl::EC_group_sm2_init()+0x480>
+   31e4e:	44 89 ca             	mov    %r9d,%edx
+   31e51:	83 e2 fe             	and    $0xfffffffe,%edx
+   31e54:	48 63 d2             	movslq %edx,%rdx
+   31e57:	4c 8b 15 00 00 00 00 	mov    0x0(%rip),%r10        # 31e5e <bssl::EC_group_sm2_init()+0x26e>	31e5a: R_X86_64_PC32	.bss+0x494
+   31e5e:	48 0b 84 d3 a0 00 00 00 	or     0xa0(%rbx,%rdx,8),%rax
+   31e66:	48 89 c2             	mov    %rax,%rdx
+   31e69:	48 83 e8 01          	sub    $0x1,%rax
+   31e6d:	48 f7 d2             	not    %rdx
+   31e70:	48 21 c2             	and    %rax,%rdx
+   31e73:	48 c1 fa 3f          	sar    $0x3f,%rdx
+   31e77:	48 f7 d2             	not    %rdx
+   31e7a:	48 8d 3d 00 00 00 00 	lea    0x0(%rip),%rdi        # 31e81 <bssl::EC_group_sm2_init()+0x291>	31e7d: R_X86_64_PC32	.bss+0x4b4
+   31e81:	4c 89 c9             	mov    %r9,%rcx
+   31e84:	31 c0                	xor    %eax,%eax
+   31e86:	48 8d af 48 ff ff ff 	lea    -0xb8(%rdi),%rbp
+   31e8d:	48 29 f6             	sub    %rsi,%rsi
+   31e90:	eb 0e                	jmp    31ea0 <bssl::EC_group_sm2_init()+0x2b0>
+   31e92:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   31e9d:	0f 1f 00             	nopl   (%rax)
+   31ea0:	49 8b 34 c2          	mov    (%r10,%rax,8),%rsi
+   31ea4:	48 1b 74 c5 00       	sbb    0x0(%rbp,%rax,8),%rsi
+   31ea9:	48 89 34 c7          	mov    %rsi,(%rdi,%rax,8)
+   31ead:	48 8d 40 01          	lea    0x1(%rax),%rax
+   31eb1:	48 ff c9             	dec    %rcx
+   31eb4:	75 ea                	jne    31ea0 <bssl::EC_group_sm2_init()+0x2b0>
+   31eb6:	48 19 f6             	sbb    %rsi,%rsi
+   31eb9:	8b 05 00 00 00 00    	mov    0x0(%rip),%eax        # 31ebf <bssl::EC_group_sm2_init()+0x2cf>	31ebb: R_X86_64_PC32	.bss+0x49c
+   31ebf:	4c 8b 15 00 00 00 00 	mov    0x0(%rip),%r10        # 31ec6 <bssl::EC_group_sm2_init()+0x2d6>	31ec2: R_X86_64_PC32	.bss+0x494
+   31ec6:	85 c0                	test   %eax,%eax
+   31ec8:	0f 8e ad 00 00 00    	jle    31f7b <bssl::EC_group_sm2_init()+0x38b>
+   31ece:	83 f8 01             	cmp    $0x1,%eax
+   31ed1:	0f 84 c6 01 00 00    	je     3209d <bssl::EC_group_sm2_init()+0x4ad>
+   31ed7:	f3 0f 6f 05 00 00 00 00 	movdqu 0x0(%rip),%xmm0        # 31edf <bssl::EC_group_sm2_init()+0x2ef>	31edb: R_X86_64_PC32	.bss+0x4b4
+   31edf:	66 48 0f 6e ca       	movq   %rdx,%xmm1
+   31ee4:	89 c6                	mov    %eax,%esi
+   31ee6:	66 0f 6c c9          	punpcklqdq %xmm1,%xmm1
+   31eea:	d1 ee                	shr    $1,%esi
+   31eec:	66 0f db c1          	pand   %xmm1,%xmm0
+   31ef0:	0f 11 05 00 00 00 00 	movups %xmm0,0x0(%rip)        # 31ef7 <bssl::EC_group_sm2_init()+0x307>	31ef3: R_X86_64_PC32	.bss+0x4b4
+   31ef7:	83 fe 01             	cmp    $0x1,%esi
+   31efa:	74 6b                	je     31f67 <bssl::EC_group_sm2_init()+0x377>
+   31efc:	f3 0f 6f 05 00 00 00 00 	movdqu 0x0(%rip),%xmm0        # 31f04 <bssl::EC_group_sm2_init()+0x314>	31f00: R_X86_64_PC32	.bss+0x4c4
+   31f04:	66 0f db c1          	pand   %xmm1,%xmm0
+   31f08:	0f 11 05 00 00 00 00 	movups %xmm0,0x0(%rip)        # 31f0f <bssl::EC_group_sm2_init()+0x31f>	31f0b: R_X86_64_PC32	.bss+0x4c4
+   31f0f:	83 fe 02             	cmp    $0x2,%esi
+   31f12:	74 53                	je     31f67 <bssl::EC_group_sm2_init()+0x377>
+   31f14:	f3 0f 6f 05 00 00 00 00 	movdqu 0x0(%rip),%xmm0        # 31f1c <bssl::EC_group_sm2_init()+0x32c>	31f18: R_X86_64_PC32	.bss+0x4d4
+   31f1c:	66 0f db c1          	pand   %xmm1,%xmm0
+   31f20:	0f 11 05 00 00 00 00 	movups %xmm0,0x0(%rip)        # 31f27 <bssl::EC_group_sm2_init()+0x337>	31f23: R_X86_64_PC32	.bss+0x4d4
+   31f27:	83 fe 03             	cmp    $0x3,%esi
+   31f2a:	74 3b                	je     31f67 <bssl::EC_group_sm2_init()+0x377>
+   31f2c:	f3 0f 6f 05 00 00 00 00 	movdqu 0x0(%rip),%xmm0        # 31f34 <bssl::EC_group_sm2_init()+0x344>	31f30: R_X86_64_PC32	.bss+0x4e4
+   31f34:	66 0f db c1          	pand   %xmm1,%xmm0
+   31f38:	0f 11 05 00 00 00 00 	movups %xmm0,0x0(%rip)        # 31f3f <bssl::EC_group_sm2_init()+0x34f>	31f3b: R_X86_64_PC32	.bss+0x4e4
+   31f3f:	83 fe 04             	cmp    $0x4,%esi
+   31f42:	74 23                	je     31f67 <bssl::EC_group_sm2_init()+0x377>
+   31f44:	48 8d 4f 40          	lea    0x40(%rdi),%rcx
+   31f48:	41 b8 04 00 00 00    	mov    $0x4,%r8d
+   31f4e:	f3 0f 6f 01          	movdqu (%rcx),%xmm0
+   31f52:	41 83 c0 01          	add    $0x1,%r8d
+   31f56:	48 83 c1 10          	add    $0x10,%rcx
+   31f5a:	66 0f db c1          	pand   %xmm1,%xmm0
+   31f5e:	0f 11 41 f0          	movups %xmm0,-0x10(%rcx)
+   31f62:	41 39 f0             	cmp    %esi,%r8d
+   31f65:	75 e7                	jne    31f4e <bssl::EC_group_sm2_init()+0x35e>
+   31f67:	a8 01                	test   $0x1,%al
+   31f69:	74 10                	je     31f7b <bssl::EC_group_sm2_init()+0x38b>
+   31f6b:	89 c1                	mov    %eax,%ecx
+   31f6d:	83 e1 fe             	and    $0xfffffffe,%ecx
+   31f70:	48 63 c9             	movslq %ecx,%rcx
+   31f73:	48 21 94 cb 58 01 00 00 	and    %rdx,0x158(%rbx,%rcx,8)
+   31f7b:	4c 63 c8             	movslq %eax,%r9
+   31f7e:	4c 8d 44 24 10       	lea    0x10(%rsp),%r8
+   31f83:	4c 89 d1             	mov    %r10,%rcx
+   31f86:	48 89 ea             	mov    %rbp,%rdx
+   31f89:	48 89 fe             	mov    %rdi,%rsi
+   31f8c:	e8 00 00 00 00       	call   31f91 <bssl::EC_group_sm2_init()+0x3a1>	31f8d: R_X86_64_PLT32	bssl::bn_mod_sub_words(unsigned long*, unsigned long const*, unsigned long const*, unsigned long const*, unsigned long*, unsigned long)-0x4
+   31f91:	4c 63 0d 00 00 00 00 	movslq 0x0(%rip),%r9        # 31f98 <bssl::EC_group_sm2_init()+0x3a8>	31f94: R_X86_64_PC32	.bss+0x49c
+   31f98:	48 89 ea             	mov    %rbp,%rdx
+   31f9b:	48 89 fe             	mov    %rdi,%rsi
+   31f9e:	48 8b 0d 00 00 00 00 	mov    0x0(%rip),%rcx        # 31fa5 <bssl::EC_group_sm2_init()+0x3b5>	31fa1: R_X86_64_PC32	.bss+0x494
+   31fa5:	e8 00 00 00 00       	call   31faa <bssl::EC_group_sm2_init()+0x3ba>	31fa6: R_X86_64_PLT32	bssl::bn_mod_sub_words(unsigned long*, unsigned long const*, unsigned long const*, unsigned long const*, unsigned long*, unsigned long)-0x4
+   31faa:	b8 01 01 00 00       	mov    $0x101,%eax
+   31faf:	c6 05 00 00 00 00 01 	movb   $0x1,0x0(%rip)        # 31fb6 <bssl::EC_group_sm2_init()+0x3c6>	31fb1: R_X86_64_PC32	.bss+0x55c
+   31fb6:	66 89 05 00 00 00 00 	mov    %ax,0x0(%rip)        # 31fbd <bssl::EC_group_sm2_init()+0x3cd>	31fb9: R_X86_64_PC32	.bss+0x55b
+   31fbd:	48 83 c4 68          	add    $0x68,%rsp
+   31fc1:	5b                   	pop    %rbx
+   31fc2:	5d                   	pop    %rbp
+   31fc3:	c3                   	ret
+   31fc4:	0f 1f 40 00          	nopl   0x0(%rax)
+   31fc8:	4c 8b 15 00 00 00 00 	mov    0x0(%rip),%r10        # 31fcf <bssl::EC_group_sm2_init()+0x3df>	31fcb: R_X86_64_PC32	.bss+0x494
+   31fcf:	4d 85 c9             	test   %r9,%r9
+   31fd2:	0f 85 d5 00 00 00    	jne    320ad <bssl::EC_group_sm2_init()+0x4bd>
+   31fd8:	48 8d 3d 00 00 00 00 	lea    0x0(%rip),%rdi        # 31fdf <bssl::EC_group_sm2_init()+0x3ef>	31fdb: R_X86_64_PC32	.bss+0x4b4
+   31fdf:	48 8d af 48 ff ff ff 	lea    -0xb8(%rdi),%rbp
+   31fe6:	eb 96                	jmp    31f7e <bssl::EC_group_sm2_init()+0x38e>
+   31fe8:	0f 1f 84 00 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+   31ff0:	48 8b 3d 00 00 00 00 	mov    0x0(%rip),%rdi        # 31ff7 <bssl::EC_group_sm2_init()+0x407>	31ff3: R_X86_64_PC32	.bss+0x444
+   31ff7:	e8 00 00 00 00       	call   31ffc <bssl::EC_group_sm2_init()+0x40c>	31ff8: R_X86_64_PLT32	OPENSSL_free-0x4
+   31ffc:	8b 05 00 00 00 00    	mov    0x0(%rip),%eax        # 32002 <bssl::EC_group_sm2_init()+0x412>	31ffe: R_X86_64_PC32	.bss+0x458
+   32002:	e9 e5 fc ff ff       	jmp    31cec <bssl::EC_group_sm2_init()+0xfc>
+   32007:	66 0f 1f 84 00 00 00 00 00 	nopw   0x0(%rax,%rax,1)
+   32010:	48 8b 3d 00 00 00 00 	mov    0x0(%rip),%rdi        # 32017 <bssl::EC_group_sm2_init()+0x427>	32013: R_X86_64_PC32	.bss+0x45c
+   32017:	e8 00 00 00 00       	call   3201c <bssl::EC_group_sm2_init()+0x42c>	32018: R_X86_64_PLT32	OPENSSL_free-0x4
+   3201c:	8b 05 00 00 00 00    	mov    0x0(%rip),%eax        # 32022 <bssl::EC_group_sm2_init()+0x432>	3201e: R_X86_64_PC32	.bss+0x470
+   32022:	e9 8f fc ff ff       	jmp    31cb6 <bssl::EC_group_sm2_init()+0xc6>
+   32027:	66 0f 1f 84 00 00 00 00 00 	nopw   0x0(%rax,%rax,1)
+   32030:	48 8b 3d 00 00 00 00 	mov    0x0(%rip),%rdi        # 32037 <bssl::EC_group_sm2_init()+0x447>	32033: R_X86_64_PC32	.bss+0x47c
+   32037:	e8 00 00 00 00       	call   3203c <bssl::EC_group_sm2_init()+0x44c>	32038: R_X86_64_PLT32	OPENSSL_free-0x4
+   3203c:	8b 05 00 00 00 00    	mov    0x0(%rip),%eax        # 32042 <bssl::EC_group_sm2_init()+0x452>	3203e: R_X86_64_PC32	.bss+0x490
+   32042:	e9 2e fc ff ff       	jmp    31c75 <bssl::EC_group_sm2_init()+0x85>
+   32047:	66 0f 1f 84 00 00 00 00 00 	nopw   0x0(%rax,%rax,1)
+   32050:	48 8b 3d 00 00 00 00 	mov    0x0(%rip),%rdi        # 32057 <bssl::EC_group_sm2_init()+0x467>	32053: R_X86_64_PC32	.bss+0x494
+   32057:	e8 00 00 00 00       	call   3205c <bssl::EC_group_sm2_init()+0x46c>	32058: R_X86_64_PLT32	OPENSSL_free-0x4
+   3205c:	8b 05 00 00 00 00    	mov    0x0(%rip),%eax        # 32062 <bssl::EC_group_sm2_init()+0x472>	3205e: R_X86_64_PC32	.bss+0x4a8
+   32062:	e9 d1 fb ff ff       	jmp    31c38 <bssl::EC_group_sm2_init()+0x48>
+   32067:	66 0f 1f 84 00 00 00 00 00 	nopw   0x0(%rax,%rax,1)
+   32070:	48 8d 50 ff          	lea    -0x1(%rax),%rdx
+   32074:	48 f7 d0             	not    %rax
+   32077:	4c 8b 15 00 00 00 00 	mov    0x0(%rip),%r10        # 3207e <bssl::EC_group_sm2_init()+0x48e>	3207a: R_X86_64_PC32	.bss+0x494
+   3207e:	48 21 c2             	and    %rax,%rdx
+   32081:	48 c1 fa 3f          	sar    $0x3f,%rdx
+   32085:	48 f7 d2             	not    %rdx
+   32088:	e9 ed fd ff ff       	jmp    31e7a <bssl::EC_group_sm2_init()+0x28a>
+   3208d:	0f 1f 00             	nopl   (%rax)
+   32090:	66 0f 6f 05 00 00 00 00 	movdqa 0x0(%rip),%xmm0        # 32098 <bssl::EC_group_sm2_init()+0x4a8>	32094: R_X86_64_PC32	.LC177-0x4
+   32098:	e9 95 fd ff ff       	jmp    31e32 <bssl::EC_group_sm2_init()+0x242>
+   3209d:	31 c9                	xor    %ecx,%ecx
+   3209f:	e9 cc fe ff ff       	jmp    31f70 <bssl::EC_group_sm2_init()+0x380>
+   320a4:	31 c0                	xor    %eax,%eax
+   320a6:	31 d2                	xor    %edx,%edx
+   320a8:	e9 a7 fd ff ff       	jmp    31e54 <bssl::EC_group_sm2_init()+0x264>
+   320ad:	31 d2                	xor    %edx,%edx
+   320af:	e9 c6 fd ff ff       	jmp    31e7a <bssl::EC_group_sm2_init()+0x28a>
+
+$ objdump -drwC --start-address=0xd90 --stop-address=0xe59 bcm.cc.o
+
+/tmp/test-run-06/bcm.cc.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000d90 <bssl::EC_GFp_mont_method_init()>:
+     d90:	f3 0f 7e 05 00 00 00 00 	movq   0x0(%rip),%xmm0        # d98 <bssl::EC_GFp_mont_method_init()+0x8>	d94: R_X86_64_PC32	.data.rel.ro.local+0x44
+     d98:	48 8d 05 e1 67 03 00 	lea    0x367e1(%rip),%rax        # 37580 <ec_GFp_mont_jacobian_to_affine_batch(ec_group_st const*, bssl::EC_AFFINE*, bssl::EC_JACOBIAN const*, unsigned long)>
+     d9f:	66 48 0f 6e c8       	movq   %rax,%xmm1
+     da4:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # dab <bssl::EC_GFp_mont_method_init()+0x1b>	da7: R_X86_64_PC32	bssl::ec_GFp_mont_dbl(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*)-0x4
+     dab:	66 0f 6c c1          	punpcklqdq %xmm1,%xmm0
+     daf:	66 48 0f 6e d0       	movq   %rax,%xmm2
+     db4:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # dbb <bssl::EC_GFp_mont_method_init()+0x2b>	db7: R_X86_64_PC32	bssl::ec_GFp_mont_mul_base(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_SCALAR const*)-0x4
+     dbb:	0f 29 05 00 00 00 00 	movaps %xmm0,0x0(%rip)        # dc2 <bssl::EC_GFp_mont_method_init()+0x32>	dbe: R_X86_64_PC32	.bss+0x27c
+     dc2:	66 48 0f 6e d8       	movq   %rax,%xmm3
+     dc7:	f3 0f 7e 05 00 00 00 00 	movq   0x0(%rip),%xmm0        # dcf <bssl::EC_GFp_mont_method_init()+0x3f>	dcb: R_X86_64_PC32	.data.rel.ro.local+0x4c
+     dcf:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # dd6 <bssl::EC_GFp_mont_method_init()+0x46>	dd2: R_X86_64_PC32	bssl::ec_GFp_mont_mul_batch(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)-0x4
+     dd6:	48 89 05 00 00 00 00 	mov    %rax,0x0(%rip)        # ddd <bssl::EC_GFp_mont_method_init()+0x4d>	dd9: R_X86_64_PC32	.bss+0x2ac
+     ddd:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # de4 <bssl::EC_GFp_mont_method_init()+0x54>	de0: R_X86_64_PC32	bssl::ec_GFp_mont_init_precomp(ec_group_st const*, bssl::EC_PRECOMP*, bssl::EC_JACOBIAN const*)-0x4
+     de4:	66 0f 6c c2          	punpcklqdq %xmm2,%xmm0
+     de8:	66 48 0f 6e e0       	movq   %rax,%xmm4
+     ded:	48 8d 05 00 00 00 00 	lea    0x0(%rip),%rax        # df4 <bssl::EC_GFp_mont_method_init()+0x64>	df0: R_X86_64_PC32	bssl::ec_simple_scalar_inv0_montgomery(ec_group_st const*, bssl::EC_SCALAR*, bssl::EC_SCALAR const*)-0x4
+     df4:	0f 29 05 00 00 00 00 	movaps %xmm0,0x0(%rip)        # dfb <bssl::EC_GFp_mont_method_init()+0x6b>	df7: R_X86_64_PC32	.bss+0x28c
+     dfb:	66 48 0f 6e e8       	movq   %rax,%xmm5
+     e00:	f3 0f 7e 05 00 00 00 00 	movq   0x0(%rip),%xmm0        # e08 <bssl::EC_GFp_mont_method_init()+0x78>	e04: R_X86_64_PC32	.data.rel.ro.local+0x54
+     e08:	48 8d 05 31 5a 04 00 	lea    0x45a31(%rip),%rax        # 46840 <ec_GFp_mont_cmp_x_coordinate(ec_group_st const*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)>
+     e0f:	66 48 0f 6e f0       	movq   %rax,%xmm6
+     e14:	66 0f 6c c3          	punpcklqdq %xmm3,%xmm0
+     e18:	0f 29 05 00 00 00 00 	movaps %xmm0,0x0(%rip)        # e1f <bssl::EC_GFp_mont_method_init()+0x8f>	e1b: R_X86_64_PC32	.bss+0x29c
+     e1f:	f3 0f 7e 05 00 00 00 00 	movq   0x0(%rip),%xmm0        # e27 <bssl::EC_GFp_mont_method_init()+0x97>	e23: R_X86_64_PC32	.data.rel.ro.local+0x5c
+     e27:	66 0f 6c c4          	punpcklqdq %xmm4,%xmm0
+     e2b:	0f 29 05 00 00 00 00 	movaps %xmm0,0x0(%rip)        # e32 <bssl::EC_GFp_mont_method_init()+0xa2>	e2e: R_X86_64_PC32	.bss+0x2bc
+     e32:	f3 0f 7e 05 00 00 00 00 	movq   0x0(%rip),%xmm0        # e3a <bssl::EC_GFp_mont_method_init()+0xaa>	e36: R_X86_64_PC32	.data.rel.ro.local+0x64
+     e3a:	66 0f 6c c5          	punpcklqdq %xmm5,%xmm0
+     e3e:	0f 29 05 00 00 00 00 	movaps %xmm0,0x0(%rip)        # e45 <bssl::EC_GFp_mont_method_init()+0xb5>	e41: R_X86_64_PC32	.bss+0x2cc
+     e45:	f3 0f 7e 05 00 00 00 00 	movq   0x0(%rip),%xmm0        # e4d <bssl::EC_GFp_mont_method_init()+0xbd>	e49: R_X86_64_PC32	.data.rel.ro.local+0x6c
+     e4d:	66 0f 6c c6          	punpcklqdq %xmm6,%xmm0
+     e51:	0f 29 05 00 00 00 00 	movaps %xmm0,0x0(%rip)        # e58 <bssl::EC_GFp_mont_method_init()+0xc8>	e54: R_X86_64_PC32	.bss+0x2dc
+     e58:	c3                   	ret
+
+$ objdump -drwC --start-address=0x45130 --stop-address=0x4565b bcm.cc.o
+
+/tmp/test-run-06/bcm.cc.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000045130 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)>:
+   45130:	41 57                	push   %r15
+   45132:	66 0f ef c0          	pxor   %xmm0,%xmm0
+   45136:	41 56                	push   %r14
+   45138:	41 55                	push   %r13
+   4513a:	49 89 f5             	mov    %rsi,%r13
+   4513d:	41 54                	push   %r12
+   4513f:	55                   	push   %rbp
+   45140:	48 89 fd             	mov    %rdi,%rbp
+   45143:	53                   	push   %rbx
+   45144:	bb 02 00 00 00       	mov    $0x2,%ebx
+   45149:	48 81 ec 08 1c 00 00 	sub    $0x1c08,%rsp
+   45150:	0f 29 84 24 00 01 00 00 	movaps %xmm0,0x100(%rsp)
+   45158:	4c 8d b4 24 b0 02 00 00 	lea    0x2b0(%rsp),%r14
+   45160:	4c 8d bc 24 d8 01 00 00 	lea    0x1d8(%rsp),%r15
+   45168:	0f 29 84 24 10 01 00 00 	movaps %xmm0,0x110(%rsp)
+   45170:	4c 8d a4 24 00 01 00 00 	lea    0x100(%rsp),%r12
+   45178:	0f 29 84 24 20 01 00 00 	movaps %xmm0,0x120(%rsp)
+   45180:	0f 29 84 24 30 01 00 00 	movaps %xmm0,0x130(%rsp)
+   45188:	0f 11 84 24 48 01 00 00 	movups %xmm0,0x148(%rsp)
+   45190:	0f 11 84 24 58 01 00 00 	movups %xmm0,0x158(%rsp)
+   45198:	0f 11 84 24 68 01 00 00 	movups %xmm0,0x168(%rsp)
+   451a0:	0f 11 84 24 78 01 00 00 	movups %xmm0,0x178(%rsp)
+   451a8:	0f 29 84 24 90 01 00 00 	movaps %xmm0,0x190(%rsp)
+   451b0:	0f 29 84 24 a0 01 00 00 	movaps %xmm0,0x1a0(%rsp)
+   451b8:	0f 29 84 24 b0 01 00 00 	movaps %xmm0,0x1b0(%rsp)
+   451c0:	0f 29 84 24 c0 01 00 00 	movaps %xmm0,0x1c0(%rsp)
+   451c8:	f3 0f 6f 02          	movdqu (%rdx),%xmm0
+   451cc:	48 89 4c 24 08       	mov    %rcx,0x8(%rsp)
+   451d1:	48 c7 84 24 40 01 00 00 00 00 00 00 	movq   $0x0,0x140(%rsp)
+   451dd:	48 c7 84 24 88 01 00 00 00 00 00 00 	movq   $0x0,0x188(%rsp)
+   451e9:	48 c7 84 24 d0 01 00 00 00 00 00 00 	movq   $0x0,0x1d0(%rsp)
+   451f5:	0f 11 84 24 d8 01 00 00 	movups %xmm0,0x1d8(%rsp)
+   451fd:	f3 0f 6f 42 10       	movdqu 0x10(%rdx),%xmm0
+   45202:	48 8b 42 40          	mov    0x40(%rdx),%rax
+   45206:	0f 11 84 24 e8 01 00 00 	movups %xmm0,0x1e8(%rsp)
+   4520e:	f3 0f 6f 42 20       	movdqu 0x20(%rdx),%xmm0
+   45213:	48 89 84 24 18 02 00 00 	mov    %rax,0x218(%rsp)
+   4521b:	48 8b 82 88 00 00 00 	mov    0x88(%rdx),%rax
+   45222:	0f 11 84 24 f8 01 00 00 	movups %xmm0,0x1f8(%rsp)
+   4522a:	f3 0f 6f 42 30       	movdqu 0x30(%rdx),%xmm0
+   4522f:	48 89 84 24 60 02 00 00 	mov    %rax,0x260(%rsp)
+   45237:	48 8b 82 d0 00 00 00 	mov    0xd0(%rdx),%rax
+   4523e:	0f 11 84 24 08 02 00 00 	movups %xmm0,0x208(%rsp)
+   45246:	f3 0f 6f 42 48       	movdqu 0x48(%rdx),%xmm0
+   4524b:	48 89 84 24 a8 02 00 00 	mov    %rax,0x2a8(%rsp)
+   45253:	0f 29 84 24 20 02 00 00 	movaps %xmm0,0x220(%rsp)
+   4525b:	f3 0f 6f 42 58       	movdqu 0x58(%rdx),%xmm0
+   45260:	0f 29 84 24 30 02 00 00 	movaps %xmm0,0x230(%rsp)
+   45268:	f3 0f 6f 42 68       	movdqu 0x68(%rdx),%xmm0
+   4526d:	0f 29 84 24 40 02 00 00 	movaps %xmm0,0x240(%rsp)
+   45275:	f3 0f 6f 42 78       	movdqu 0x78(%rdx),%xmm0
+   4527a:	0f 29 84 24 50 02 00 00 	movaps %xmm0,0x250(%rsp)
+   45282:	f3 0f 6f 82 90 00 00 00 	movdqu 0x90(%rdx),%xmm0
+   4528a:	0f 11 84 24 68 02 00 00 	movups %xmm0,0x268(%rsp)
+   45292:	f3 0f 6f 82 a0 00 00 00 	movdqu 0xa0(%rdx),%xmm0
+   4529a:	0f 11 84 24 78 02 00 00 	movups %xmm0,0x278(%rsp)
+   452a2:	f3 0f 6f 82 b0 00 00 00 	movdqu 0xb0(%rdx),%xmm0
+   452aa:	0f 11 84 24 88 02 00 00 	movups %xmm0,0x288(%rsp)
+   452b2:	f3 0f 6f 82 c0 00 00 00 	movdqu 0xc0(%rdx),%xmm0
+   452ba:	0f 11 84 24 98 02 00 00 	movups %xmm0,0x298(%rsp)
+   452c2:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   452cd:	0f 1f 00             	nopl   (%rax)
+   452d0:	f6 c3 01             	test   $0x1,%bl
+   452d3:	0f 84 d7 00 00 00    	je     453b0 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x280>
+   452d9:	49 8d 8e 28 ff ff ff 	lea    -0xd8(%r14),%rcx
+   452e0:	4c 89 f6             	mov    %r14,%rsi
+   452e3:	4c 89 fa             	mov    %r15,%rdx
+   452e6:	48 89 ef             	mov    %rbp,%rdi
+   452e9:	e8 00 00 00 00       	call   452ee <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x1be>	452ea: R_X86_64_PLT32	bssl::ec_GFp_mont_add(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_JACOBIAN const*)-0x4
+   452ee:	48 83 c3 01          	add    $0x1,%rbx
+   452f2:	49 81 c6 d8 00 00 00 	add    $0xd8,%r14
+   452f9:	48 83 fb 20          	cmp    $0x20,%rbx
+   452fd:	75 d1                	jne    452d0 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x1a0>
+   452ff:	48 8d bd 00 01 00 00 	lea    0x100(%rbp),%rdi
+   45306:	e8 00 00 00 00       	call   4530b <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x1db>	45307: R_X86_64_PLT32	BN_num_bits-0x4
+   4530b:	41 89 c0             	mov    %eax,%r8d
+   4530e:	89 c6                	mov    %eax,%esi
+   45310:	41 83 c0 ff          	add    $0xffffffff,%r8d
+   45314:	45 89 c7             	mov    %r8d,%r15d
+   45317:	73 1b                	jae    45334 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x204>
+   45319:	41 69 c7 cd cc cc cc 	imul   $0xcccccccd,%r15d,%eax
+   45320:	3d 33 33 33 33       	cmp    $0x33333333,%eax
+   45325:	0f 86 bd 00 00 00    	jbe    453e8 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x2b8>
+   4532b:	41 83 ef 01          	sub    $0x1,%r15d
+   4532f:	41 39 f7             	cmp    %esi,%r15d
+   45332:	72 e5                	jb     45319 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x1e9>
+   45334:	49 c7 45 40 00 00 00 00 	movq   $0x0,0x40(%r13)
+   4533c:	66 0f ef c0          	pxor   %xmm0,%xmm0
+   45340:	49 c7 85 88 00 00 00 00 00 00 00 	movq   $0x0,0x88(%r13)
+   4534b:	49 c7 85 d0 00 00 00 00 00 00 00 	movq   $0x0,0xd0(%r13)
+   45356:	41 0f 11 45 00       	movups %xmm0,0x0(%r13)
+   4535b:	41 0f 11 45 10       	movups %xmm0,0x10(%r13)
+   45360:	41 0f 11 45 20       	movups %xmm0,0x20(%r13)
+   45365:	41 0f 11 45 30       	movups %xmm0,0x30(%r13)
+   4536a:	41 0f 11 45 48       	movups %xmm0,0x48(%r13)
+   4536f:	41 0f 11 45 58       	movups %xmm0,0x58(%r13)
+   45374:	41 0f 11 45 68       	movups %xmm0,0x68(%r13)
+   45379:	41 0f 11 45 78       	movups %xmm0,0x78(%r13)
+   4537e:	41 0f 11 85 90 00 00 00 	movups %xmm0,0x90(%r13)
+   45386:	41 0f 11 85 a0 00 00 00 	movups %xmm0,0xa0(%r13)
+   4538e:	41 0f 11 85 b0 00 00 00 	movups %xmm0,0xb0(%r13)
+   45396:	41 0f 11 85 c0 00 00 00 	movups %xmm0,0xc0(%r13)
+   4539e:	48 81 c4 08 1c 00 00 	add    $0x1c08,%rsp
+   453a5:	5b                   	pop    %rbx
+   453a6:	5d                   	pop    %rbp
+   453a7:	41 5c                	pop    %r12
+   453a9:	41 5d                	pop    %r13
+   453ab:	41 5e                	pop    %r14
+   453ad:	41 5f                	pop    %r15
+   453af:	c3                   	ret
+   453b0:	48 89 da             	mov    %rbx,%rdx
+   453b3:	48 89 d8             	mov    %rbx,%rax
+   453b6:	4c 89 f6             	mov    %r14,%rsi
+   453b9:	48 89 ef             	mov    %rbp,%rdi
+   453bc:	48 d1 ea             	shr    $1,%rdx
+   453bf:	48 83 e0 fe          	and    $0xfffffffffffffffe,%rax
+   453c3:	48 83 c3 01          	add    $0x1,%rbx
+   453c7:	49 81 c6 d8 00 00 00 	add    $0xd8,%r14
+   453ce:	48 01 d0             	add    %rdx,%rax
+   453d1:	48 8d 04 c0          	lea    (%rax,%rax,8),%rax
+   453d5:	49 8d 14 c4          	lea    (%r12,%rax,8),%rdx
+   453d9:	e8 00 00 00 00       	call   453de <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x2ae>	453da: R_X86_64_PLT32	bssl::ec_GFp_mont_dbl(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*)-0x4
+   453de:	e9 ed fe ff ff       	jmp    452d0 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x1a0>
+   453e3:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   453e8:	48 8d 84 24 00 01 00 00 	lea    0x100(%rsp),%rax
+   453f0:	89 74 24 14          	mov    %esi,0x14(%rsp)
+   453f4:	48 8d 5c 24 20       	lea    0x20(%rsp),%rbx
+   453f9:	c7 44 24 10 01 00 00 00 	movl   $0x1,0x10(%rsp)
+   45401:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+   45406:	4c 89 e8             	mov    %r13,%rax
+   45409:	45 89 fd             	mov    %r15d,%r13d
+   4540c:	49 89 c7             	mov    %rax,%r15
+   4540f:	41 8d 55 04          	lea    0x4(%r13),%edx
+   45413:	48 63 85 08 01 00 00 	movslq 0x108(%rbp),%rax
+   4541a:	45 31 e4             	xor    %r12d,%r12d
+   4541d:	48 89 d1             	mov    %rdx,%rcx
+   45420:	48 c1 ea 06          	shr    $0x6,%rdx
+   45424:	48 39 c2             	cmp    %rax,%rdx
+   45427:	73 14                	jae    4543d <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x30d>
+   45429:	48 8b 7c 24 08       	mov    0x8(%rsp),%rdi
+   4542e:	4c 8b 24 d7          	mov    (%rdi,%rdx,8),%r12
+   45432:	49 d3 ec             	shr    %cl,%r12
+   45435:	41 83 e4 01          	and    $0x1,%r12d
+   45439:	41 c1 e4 04          	shl    $0x4,%r12d
+   4543d:	41 8d 55 03          	lea    0x3(%r13),%edx
+   45441:	48 89 d1             	mov    %rdx,%rcx
+   45444:	48 c1 ea 06          	shr    $0x6,%rdx
+   45448:	48 39 c2             	cmp    %rax,%rdx
+   4544b:	73 15                	jae    45462 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x332>
+   4544d:	48 8b 7c 24 08       	mov    0x8(%rsp),%rdi
+   45452:	48 8b 14 d7          	mov    (%rdi,%rdx,8),%rdx
+   45456:	48 d3 ea             	shr    %cl,%rdx
+   45459:	83 e2 01             	and    $0x1,%edx
+   4545c:	c1 e2 03             	shl    $0x3,%edx
+   4545f:	41 09 d4             	or     %edx,%r12d
+   45462:	41 8d 55 02          	lea    0x2(%r13),%edx
+   45466:	48 89 d1             	mov    %rdx,%rcx
+   45469:	48 c1 ea 06          	shr    $0x6,%rdx
+   4546d:	48 39 c2             	cmp    %rax,%rdx
+   45470:	73 15                	jae    45487 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x357>
+   45472:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+   45477:	48 8b 14 d6          	mov    (%rsi,%rdx,8),%rdx
+   4547b:	48 d3 ea             	shr    %cl,%rdx
+   4547e:	83 e2 01             	and    $0x1,%edx
+   45481:	c1 e2 02             	shl    $0x2,%edx
+   45484:	41 09 d4             	or     %edx,%r12d
+   45487:	41 8d 55 01          	lea    0x1(%r13),%edx
+   4548b:	48 89 d1             	mov    %rdx,%rcx
+   4548e:	48 c1 ea 06          	shr    $0x6,%rdx
+   45492:	48 39 c2             	cmp    %rax,%rdx
+   45495:	73 14                	jae    454ab <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x37b>
+   45497:	48 8b 7c 24 08       	mov    0x8(%rsp),%rdi
+   4549c:	48 8b 14 d7          	mov    (%rdi,%rdx,8),%rdx
+   454a0:	48 d3 ea             	shr    %cl,%rdx
+   454a3:	83 e2 01             	and    $0x1,%edx
+   454a6:	01 d2                	add    %edx,%edx
+   454a8:	41 09 d4             	or     %edx,%r12d
+   454ab:	44 89 ea             	mov    %r13d,%edx
+   454ae:	48 c1 ea 06          	shr    $0x6,%rdx
+   454b2:	48 39 c2             	cmp    %rax,%rdx
+   454b5:	73 15                	jae    454cc <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x39c>
+   454b7:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+   454bc:	44 89 e9             	mov    %r13d,%ecx
+   454bf:	48 8b 04 d0          	mov    (%rax,%rdx,8),%rax
+   454c3:	48 d3 e8             	shr    %cl,%rax
+   454c6:	83 e0 01             	and    $0x1,%eax
+   454c9:	41 09 c4             	or     %eax,%r12d
+   454cc:	b9 1b 00 00 00       	mov    $0x1b,%ecx
+   454d1:	48 89 df             	mov    %rbx,%rdi
+   454d4:	31 c0                	xor    %eax,%eax
+   454d6:	4d 0f be e4          	movsbq %r12b,%r12
+   454da:	f3 48 ab             	rep stos %rax,%es:(%rdi)
+   454dd:	48 8b 4c 24 18       	mov    0x18(%rsp),%rcx
+   454e2:	45 31 f6             	xor    %r14d,%r14d
+   454e5:	49 89 d8             	mov    %rbx,%r8
+   454e8:	0f 1f 84 00 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+   454f0:	4c 89 f0             	mov    %r14,%rax
+   454f3:	4c 89 c6             	mov    %r8,%rsi
+   454f6:	48 89 ef             	mov    %rbp,%rdi
+   454f9:	49 83 c6 01          	add    $0x1,%r14
+   454fd:	4c 31 e0             	xor    %r12,%rax
+   45500:	48 89 c2             	mov    %rax,%rdx
+   45503:	48 83 e8 01          	sub    $0x1,%rax
+   45507:	48 f7 d2             	not    %rdx
+   4550a:	48 21 c2             	and    %rax,%rdx
+   4550d:	48 c1 fa 3f          	sar    $0x3f,%rdx
+   45511:	e8 00 00 00 00       	call   45516 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x3e6>	45512: R_X86_64_PLT32	bssl::ec_point_select(ec_group_st const*, bssl::EC_JACOBIAN*, unsigned long, bssl::EC_JACOBIAN const*, bssl::EC_JACOBIAN const*)-0x4
+   45516:	48 81 c1 d8 00 00 00 	add    $0xd8,%rcx
+   4551d:	49 83 fe 20          	cmp    $0x20,%r14
+   45521:	75 cd                	jne    454f0 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x3c0>
+   45523:	8b 44 24 10          	mov    0x10(%rsp),%eax
+   45527:	4c 89 c3             	mov    %r8,%rbx
+   4552a:	85 c0                	test   %eax,%eax
+   4552c:	0f 84 16 01 00 00    	je     45648 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x518>
+   45532:	66 41 0f 6f 00       	movdqa (%r8),%xmm0
+   45537:	48 8b 94 24 a8 00 00 00 	mov    0xa8(%rsp),%rdx
+   4553f:	49 8b 40 40          	mov    0x40(%r8),%rax
+   45543:	41 0f 11 07          	movups %xmm0,(%r15)
+   45547:	66 41 0f 6f 40 10    	movdqa 0x10(%r8),%xmm0
+   4554d:	49 89 97 88 00 00 00 	mov    %rdx,0x88(%r15)
+   45554:	48 8b 94 24 f0 00 00 00 	mov    0xf0(%rsp),%rdx
+   4555c:	41 0f 11 47 10       	movups %xmm0,0x10(%r15)
+   45561:	66 41 0f 6f 40 20    	movdqa 0x20(%r8),%xmm0
+   45567:	49 89 47 40          	mov    %rax,0x40(%r15)
+   4556b:	41 0f 11 47 20       	movups %xmm0,0x20(%r15)
+   45570:	66 41 0f 6f 40 30    	movdqa 0x30(%r8),%xmm0
+   45576:	49 89 97 d0 00 00 00 	mov    %rdx,0xd0(%r15)
+   4557d:	41 0f 11 47 30       	movups %xmm0,0x30(%r15)
+   45582:	f3 0f 6f 44 24 68    	movdqu 0x68(%rsp),%xmm0
+   45588:	41 0f 11 47 48       	movups %xmm0,0x48(%r15)
+   4558d:	f3 0f 6f 44 24 78    	movdqu 0x78(%rsp),%xmm0
+   45593:	41 0f 11 47 58       	movups %xmm0,0x58(%r15)
+   45598:	f3 0f 6f 84 24 88 00 00 00 	movdqu 0x88(%rsp),%xmm0
+   455a1:	41 0f 11 47 68       	movups %xmm0,0x68(%r15)
+   455a6:	f3 0f 6f 84 24 98 00 00 00 	movdqu 0x98(%rsp),%xmm0
+   455af:	41 0f 11 47 78       	movups %xmm0,0x78(%r15)
+   455b4:	66 0f 6f 84 24 b0 00 00 00 	movdqa 0xb0(%rsp),%xmm0
+   455bd:	41 0f 11 87 90 00 00 00 	movups %xmm0,0x90(%r15)
+   455c5:	66 0f 6f 84 24 c0 00 00 00 	movdqa 0xc0(%rsp),%xmm0
+   455ce:	41 0f 11 87 a0 00 00 00 	movups %xmm0,0xa0(%r15)
+   455d6:	66 0f 6f 84 24 d0 00 00 00 	movdqa 0xd0(%rsp),%xmm0
+   455df:	41 0f 11 87 b0 00 00 00 	movups %xmm0,0xb0(%r15)
+   455e7:	66 0f 6f 84 24 e0 00 00 00 	movdqa 0xe0(%rsp),%xmm0
+   455f0:	41 0f 11 87 c0 00 00 00 	movups %xmm0,0xc0(%r15)
+   455f8:	8b 44 24 14          	mov    0x14(%rsp),%eax
+   455fc:	41 83 ed 01          	sub    $0x1,%r13d
+   45600:	41 39 c5             	cmp    %eax,%r13d
+   45603:	0f 83 95 fd ff ff    	jae    4539e <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x26e>
+   45609:	c7 44 24 10 00 00 00 00 	movl   $0x0,0x10(%rsp)
+   45611:	4c 89 fa             	mov    %r15,%rdx
+   45614:	4c 89 fe             	mov    %r15,%rsi
+   45617:	48 89 ef             	mov    %rbp,%rdi
+   4561a:	e8 00 00 00 00       	call   4561f <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x4ef>	4561b: R_X86_64_PLT32	bssl::ec_GFp_mont_dbl(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*)-0x4
+   4561f:	41 69 c5 cd cc cc cc 	imul   $0xcccccccd,%r13d,%eax
+   45626:	3d 33 33 33 33       	cmp    $0x33333333,%eax
+   4562b:	0f 86 de fd ff ff    	jbe    4540f <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x2df>
+   45631:	8b 44 24 14          	mov    0x14(%rsp),%eax
+   45635:	41 83 ed 01          	sub    $0x1,%r13d
+   45639:	41 39 c5             	cmp    %eax,%r13d
+   4563c:	72 d3                	jb     45611 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x4e1>
+   4563e:	e9 5b fd ff ff       	jmp    4539e <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x26e>
+   45643:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   45648:	4c 89 c1             	mov    %r8,%rcx
+   4564b:	4c 89 fa             	mov    %r15,%rdx
+   4564e:	4c 89 fe             	mov    %r15,%rsi
+   45651:	48 89 ef             	mov    %rbp,%rdi
+   45654:	e8 00 00 00 00       	call   45659 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x529>	45655: R_X86_64_PLT32	bssl::ec_GFp_mont_add(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_JACOBIAN const*)-0x4
+   45659:	eb 9d                	jmp    455f8 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)+0x4c8>
+
+$ objdump -drwC --start-address=0x45060 --stop-address=0x4512c bcm.cc.o
+
+/tmp/test-run-06/bcm.cc.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000045060 <bssl::ec_point_select(ec_group_st const*, bssl::EC_JACOBIAN*, unsigned long, bssl::EC_JACOBIAN const*, bssl::EC_JACOBIAN const*)>:
+   45060:	53                   	push   %rbx
+   45061:	48 63 9f 40 01 00 00 	movslq 0x140(%rdi),%rbx
+   45068:	48 85 db             	test   %rbx,%rbx
+   4506b:	0f 84 b9 00 00 00    	je     4512a <bssl::ec_point_select(ec_group_st const*, bssl::EC_JACOBIAN*, unsigned long, bssl::EC_JACOBIAN const*, bssl::EC_JACOBIAN const*)+0xca>
+   45071:	49 89 d1             	mov    %rdx,%r9
+   45074:	31 c0                	xor    %eax,%eax
+   45076:	49 89 d3             	mov    %rdx,%r11
+   45079:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   45080:	4d 8b 14 c0          	mov    (%r8,%rax,8),%r10
+   45084:	48 8b 14 c1          	mov    (%rcx,%rax,8),%rdx
+   45088:	4c 31 d2             	xor    %r10,%rdx
+   4508b:	4c 21 da             	and    %r11,%rdx
+   4508e:	4c 31 d2             	xor    %r10,%rdx
+   45091:	48 89 14 c6          	mov    %rdx,(%rsi,%rax,8)
+   45095:	48 83 c0 01          	add    $0x1,%rax
+   45099:	48 39 c3             	cmp    %rax,%rbx
+   4509c:	75 e2                	jne    45080 <bssl::ec_point_select(ec_group_st const*, bssl::EC_JACOBIAN*, unsigned long, bssl::EC_JACOBIAN const*, bssl::EC_JACOBIAN const*)+0x20>
+   4509e:	48 63 9f 40 01 00 00 	movslq 0x140(%rdi),%rbx
+   450a5:	48 85 db             	test   %rbx,%rbx
+   450a8:	0f 84 7c 00 00 00    	je     4512a <bssl::ec_point_select(ec_group_st const*, bssl::EC_JACOBIAN*, unsigned long, bssl::EC_JACOBIAN const*, bssl::EC_JACOBIAN const*)+0xca>
+   450ae:	31 c0                	xor    %eax,%eax
+   450b0:	4d 89 cb             	mov    %r9,%r11
+   450b3:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   450be:	66 90                	xchg   %ax,%ax
+   450c0:	4d 8b 54 c0 48       	mov    0x48(%r8,%rax,8),%r10
+   450c5:	48 8b 54 c1 48       	mov    0x48(%rcx,%rax,8),%rdx
+   450ca:	4c 31 d2             	xor    %r10,%rdx
+   450cd:	4c 21 da             	and    %r11,%rdx
+   450d0:	4c 31 d2             	xor    %r10,%rdx
+   450d3:	48 89 54 c6 48       	mov    %rdx,0x48(%rsi,%rax,8)
+   450d8:	48 83 c0 01          	add    $0x1,%rax
+   450dc:	48 39 c3             	cmp    %rax,%rbx
+   450df:	75 df                	jne    450c0 <bssl::ec_point_select(ec_group_st const*, bssl::EC_JACOBIAN*, unsigned long, bssl::EC_JACOBIAN const*, bssl::EC_JACOBIAN const*)+0x60>
+   450e1:	4c 63 97 40 01 00 00 	movslq 0x140(%rdi),%r10
+   450e8:	4d 85 d2             	test   %r10,%r10
+   450eb:	74 3d                	je     4512a <bssl::ec_point_select(ec_group_st const*, bssl::EC_JACOBIAN*, unsigned long, bssl::EC_JACOBIAN const*, bssl::EC_JACOBIAN const*)+0xca>
+   450ed:	31 c0                	xor    %eax,%eax
+   450ef:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   450fa:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   45100:	49 8b bc c0 90 00 00 00 	mov    0x90(%r8,%rax,8),%rdi
+   45108:	48 8b 94 c1 90 00 00 00 	mov    0x90(%rcx,%rax,8),%rdx
+   45110:	48 31 fa             	xor    %rdi,%rdx
+   45113:	4c 21 ca             	and    %r9,%rdx
+   45116:	48 31 fa             	xor    %rdi,%rdx
+   45119:	48 89 94 c6 90 00 00 00 	mov    %rdx,0x90(%rsi,%rax,8)
+   45121:	48 83 c0 01          	add    $0x1,%rax
+   45125:	49 39 c2             	cmp    %rax,%r10
+   45128:	75 d6                	jne    45100 <bssl::ec_point_select(ec_group_st const*, bssl::EC_JACOBIAN*, unsigned long, bssl::EC_JACOBIAN const*, bssl::EC_JACOBIAN const*)+0xa0>
+   4512a:	5b                   	pop    %rbx
+   4512b:	c3                   	ret
+
+$ objdump -drwC --start-address=0x45660 --stop-address=0x4566c bcm.cc.o
+
+/tmp/test-run-06/bcm.cc.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000045660 <bssl::ec_GFp_mont_mul_base(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_SCALAR const*)>:
+   45660:	48 89 d1             	mov    %rdx,%rcx
+   45663:	48 8d 57 10          	lea    0x10(%rdi),%rdx
+   45667:	e9 c4 fa ff ff       	jmp    45130 <bssl::ec_GFp_mont_mul(ec_group_st const*, bssl::EC_JACOBIAN*, bssl::EC_JACOBIAN const*, bssl::EC_SCALAR const*)>
+
+$ objdump -drwC --start-address=0x492b0 --stop-address=0x4943a bcm.cc.o
+
+/tmp/test-run-06/bcm.cc.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000492b0 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)>:
+   492b0:	41 54                	push   %r12
+   492b2:	49 89 d4             	mov    %rdx,%r12
+   492b5:	55                   	push   %rbp
+   492b6:	48 89 fd             	mov    %rdi,%rbp
+   492b9:	53                   	push   %rbx
+   492ba:	41 8b 44 24 10       	mov    0x10(%r12),%eax
+   492bf:	48 63 97 08 01 00 00 	movslq 0x108(%rdi),%rdx
+   492c6:	85 c0                	test   %eax,%eax
+   492c8:	0f 85 fa 00 00 00    	jne    493c8 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x118>
+   492ce:	49 63 5c 24 08       	movslq 0x8(%r12),%rbx
+   492d3:	48 89 f7             	mov    %rsi,%rdi
+   492d6:	48 39 da             	cmp    %rbx,%rdx
+   492d9:	0f 83 80 00 00 00    	jae    4935f <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0xaf>
+   492df:	48 29 d3             	sub    %rdx,%rbx
+   492e2:	49 8b 34 24          	mov    (%r12),%rsi
+   492e6:	48 83 fb 01          	cmp    $0x1,%rbx
+   492ea:	0f 84 40 01 00 00    	je     49430 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x180>
+   492f0:	48 89 d9             	mov    %rbx,%rcx
+   492f3:	48 8d 04 d6          	lea    (%rsi,%rdx,8),%rax
+   492f7:	66 0f ef c0          	pxor   %xmm0,%xmm0
+   492fb:	48 d1 e9             	shr    $1,%rcx
+   492fe:	48 c1 e1 04          	shl    $0x4,%rcx
+   49302:	48 01 c1             	add    %rax,%rcx
+   49305:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   49310:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   4931b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   49320:	f3 0f 6f 10          	movdqu (%rax),%xmm2
+   49324:	48 83 c0 10          	add    $0x10,%rax
+   49328:	66 0f eb c2          	por    %xmm2,%xmm0
+   4932c:	48 39 c1             	cmp    %rax,%rcx
+   4932f:	75 ef                	jne    49320 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x70>
+   49331:	66 0f 6f c8          	movdqa %xmm0,%xmm1
+   49335:	66 0f 73 d9 08       	psrldq $0x8,%xmm1
+   4933a:	66 0f eb c1          	por    %xmm1,%xmm0
+   4933e:	66 48 0f 7e c0       	movq   %xmm0,%rax
+   49343:	f6 c3 01             	test   $0x1,%bl
+   49346:	74 0b                	je     49353 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0xa3>
+   49348:	48 83 e3 fe          	and    $0xfffffffffffffffe,%rbx
+   4934c:	48 01 d3             	add    %rdx,%rbx
+   4934f:	48 0b 04 de          	or     (%rsi,%rbx,8),%rax
+   49353:	48 89 d3             	mov    %rdx,%rbx
+   49356:	48 85 c0             	test   %rax,%rax
+   49359:	0f 85 b1 00 00 00    	jne    49410 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x160>
+   4935f:	48 c1 e2 03          	shl    $0x3,%rdx
+   49363:	75 4b                	jne    493b0 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x100>
+   49365:	48 c1 e3 03          	shl    $0x3,%rbx
+   49369:	75 2d                	jne    49398 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0xe8>
+   4936b:	48 63 b5 08 01 00 00 	movslq 0x108(%rbp),%rsi
+   49372:	48 8b 95 00 01 00 00 	mov    0x100(%rbp),%rdx
+   49379:	48 89 f1             	mov    %rsi,%rcx
+   4937c:	e8 3f 73 fb ff       	call   6c0 <bn_cmp_words_consttime(unsigned long const*, unsigned long, unsigned long const*, unsigned long)>
+   49381:	ba 01 00 00 00       	mov    $0x1,%edx
+   49386:	c1 e8 1f             	shr    $0x1f,%eax
+   49389:	85 c0                	test   %eax,%eax
+   4938b:	74 59                	je     493e6 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x136>
+   4938d:	5b                   	pop    %rbx
+   4938e:	89 d0                	mov    %edx,%eax
+   49390:	5d                   	pop    %rbp
+   49391:	41 5c                	pop    %r12
+   49393:	c3                   	ret
+   49394:	0f 1f 40 00          	nopl   0x0(%rax)
+   49398:	49 8b 34 24          	mov    (%r12),%rsi
+   4939c:	48 89 da             	mov    %rbx,%rdx
+   4939f:	e8 00 00 00 00       	call   493a4 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0xf4>	493a0: R_X86_64_PLT32	memcpy-0x4
+   493a4:	48 89 c7             	mov    %rax,%rdi
+   493a7:	eb c2                	jmp    4936b <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0xbb>
+   493a9:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   493b0:	31 f6                	xor    %esi,%esi
+   493b2:	e8 00 00 00 00       	call   493b7 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x107>	493b3: R_X86_64_PLT32	memset-0x4
+   493b7:	48 c1 e3 03          	shl    $0x3,%rbx
+   493bb:	48 89 c7             	mov    %rax,%rdi
+   493be:	74 ab                	je     4936b <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0xbb>
+   493c0:	eb d6                	jmp    49398 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0xe8>
+   493c2:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+   493c8:	41 b8 0c 01 00 00    	mov    $0x10c,%r8d
+   493ce:	48 8d 0d 00 00 00 00 	lea    0x0(%rip),%rcx        # 493d5 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x125>	493d1: R_X86_64_PC32	.LC160-0x4
+   493d5:	ba 6d 00 00 00       	mov    $0x6d,%edx
+   493da:	31 f6                	xor    %esi,%esi
+   493dc:	bf 03 00 00 00       	mov    $0x3,%edi
+   493e1:	e8 00 00 00 00       	call   493e6 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x136>	493e2: R_X86_64_PLT32	ERR_put_error-0x4
+   493e6:	ba 85 00 00 00       	mov    $0x85,%edx
+   493eb:	41 b8 22 00 00 00    	mov    $0x22,%r8d
+   493f1:	31 f6                	xor    %esi,%esi
+   493f3:	bf 0f 00 00 00       	mov    $0xf,%edi
+   493f8:	48 8d 0d 00 00 00 00 	lea    0x0(%rip),%rcx        # 493ff <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x14f>	493fb: R_X86_64_PC32	.LC247-0x4
+   493ff:	e8 00 00 00 00       	call   49404 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x154>	49400: R_X86_64_PLT32	ERR_put_error-0x4
+   49404:	31 d2                	xor    %edx,%edx
+   49406:	5b                   	pop    %rbx
+   49407:	5d                   	pop    %rbp
+   49408:	89 d0                	mov    %edx,%eax
+   4940a:	41 5c                	pop    %r12
+   4940c:	c3                   	ret
+   4940d:	0f 1f 00             	nopl   (%rax)
+   49410:	41 b8 13 01 00 00    	mov    $0x113,%r8d
+   49416:	48 8d 0d 00 00 00 00 	lea    0x0(%rip),%rcx        # 4941d <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x16d>	49419: R_X86_64_PC32	.LC160-0x4
+   4941d:	ba 66 00 00 00       	mov    $0x66,%edx
+   49422:	31 f6                	xor    %esi,%esi
+   49424:	bf 03 00 00 00       	mov    $0x3,%edi
+   49429:	e8 00 00 00 00       	call   4942e <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x17e>	4942a: R_X86_64_PLT32	ERR_put_error-0x4
+   4942e:	eb b6                	jmp    493e6 <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x136>
+   49430:	48 89 d3             	mov    %rdx,%rbx
+   49433:	31 c0                	xor    %eax,%eax
+   49435:	e9 15 ff ff ff       	jmp    4934f <bssl::ec_bignum_to_scalar(ec_group_st const*, bssl::EC_SCALAR*, bignum_st const*)+0x9f>
+
+$ objdump -drwC --start-address=0xb7720 --stop-address=0xb7778 bcm.cc.o
+
+/tmp/test-run-06/bcm.cc.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000b7720 <BN_rand_range_ex>:
+   b7720:	41 54                	push   %r12
+   b7722:	49 89 f4             	mov    %rsi,%r12
+   b7725:	55                   	push   %rbp
+   b7726:	48 89 fd             	mov    %rdi,%rbp
+   b7729:	53                   	push   %rbx
+   b772a:	48 63 72 08          	movslq 0x8(%rdx),%rsi
+   b772e:	48 89 d3             	mov    %rdx,%rbx
+   b7731:	e8 00 00 00 00       	call   b7736 <BN_rand_range_ex+0x16>	b7732: R_X86_64_PLT32	bssl::bn_wexpand(bignum_st*, unsigned long)-0x4
+   b7736:	85 c0                	test   %eax,%eax
+   b7738:	75 0e                	jne    b7748 <BN_rand_range_ex+0x28>
+   b773a:	5b                   	pop    %rbx
+   b773b:	31 c0                	xor    %eax,%eax
+   b773d:	5d                   	pop    %rbp
+   b773e:	41 5c                	pop    %r12
+   b7740:	c3                   	ret
+   b7741:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   b7748:	48 63 4b 08          	movslq 0x8(%rbx),%rcx
+   b774c:	48 8b 13             	mov    (%rbx),%rdx
+   b774f:	4c 89 e6             	mov    %r12,%rsi
+   b7752:	4c 8d 05 00 00 00 00 	lea    0x0(%rip),%r8        # b7759 <BN_rand_range_ex+0x39>	b7755: R_X86_64_PC32	.rodata+0x3abfc
+   b7759:	48 8b 7d 00          	mov    0x0(%rbp),%rdi
+   b775d:	e8 00 00 00 00       	call   b7762 <BN_rand_range_ex+0x42>	b775e: R_X86_64_PLT32	bssl::bn_rand_range_words(unsigned long*, unsigned long, unsigned long const*, unsigned long, unsigned char const*)-0x4
+   b7762:	85 c0                	test   %eax,%eax
+   b7764:	74 d4                	je     b773a <BN_rand_range_ex+0x1a>
+   b7766:	c7 45 10 00 00 00 00 	movl   $0x0,0x10(%rbp)
+   b776d:	8b 53 08             	mov    0x8(%rbx),%edx
+   b7770:	89 55 08             	mov    %edx,0x8(%rbp)
+   b7773:	5b                   	pop    %rbx
+   b7774:	5d                   	pop    %rbp
+   b7775:	41 5c                	pop    %r12
+   b7777:	c3                   	ret
+
+$ objdump -drwC --start-address=0x2fe10 --stop-address=0x2ffed bcm.cc.o
+
+/tmp/test-run-06/bcm.cc.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000002fe10 <BN_bin2bn>:
+   2fe10:	41 56                	push   %r14
+   2fe12:	45 31 f6             	xor    %r14d,%r14d
+   2fe15:	41 55                	push   %r13
+   2fe17:	49 89 fd             	mov    %rdi,%r13
+   2fe1a:	41 54                	push   %r12
+   2fe1c:	55                   	push   %rbp
+   2fe1d:	48 89 f5             	mov    %rsi,%rbp
+   2fe20:	53                   	push   %rbx
+   2fe21:	48 89 d3             	mov    %rdx,%rbx
+   2fe24:	48 85 d2             	test   %rdx,%rdx
+   2fe27:	0f 84 7b 01 00 00    	je     2ffa8 <BN_bin2bn+0x198>
+   2fe2d:	48 85 ed             	test   %rbp,%rbp
+   2fe30:	75 1e                	jne    2fe50 <BN_bin2bn+0x40>
+   2fe32:	c7 43 08 00 00 00 00 	movl   $0x0,0x8(%rbx)
+   2fe39:	c7 43 10 00 00 00 00 	movl   $0x0,0x10(%rbx)
+   2fe40:	48 89 d8             	mov    %rbx,%rax
+   2fe43:	5b                   	pop    %rbx
+   2fe44:	5d                   	pop    %rbp
+   2fe45:	41 5c                	pop    %r12
+   2fe47:	41 5d                	pop    %r13
+   2fe49:	41 5e                	pop    %r14
+   2fe4b:	c3                   	ret
+   2fe4c:	0f 1f 40 00          	nopl   0x0(%rax)
+   2fe50:	4c 8d 65 ff          	lea    -0x1(%rbp),%r12
+   2fe54:	48 89 df             	mov    %rbx,%rdi
+   2fe57:	49 c1 ec 03          	shr    $0x3,%r12
+   2fe5b:	49 83 c4 01          	add    $0x1,%r12
+   2fe5f:	4c 89 e6             	mov    %r12,%rsi
+   2fe62:	e8 00 00 00 00       	call   2fe67 <BN_bin2bn+0x57>	2fe63: R_X86_64_PLT32	bssl::bn_wexpand(bignum_st*, unsigned long)-0x4
+   2fe67:	85 c0                	test   %eax,%eax
+   2fe69:	0f 84 51 01 00 00    	je     2ffc0 <BN_bin2bn+0x1b0>
+   2fe6f:	44 89 63 08          	mov    %r12d,0x8(%rbx)
+   2fe73:	4d 63 e4             	movslq %r12d,%r12
+   2fe76:	48 8b 3b             	mov    (%rbx),%rdi
+   2fe79:	4a 8d 04 e5 00 00 00 00 	lea    0x0(,%r12,8),%rax
+   2fe81:	c7 43 10 00 00 00 00 	movl   $0x0,0x10(%rbx)
+   2fe88:	48 39 e8             	cmp    %rbp,%rax
+   2fe8b:	0f 82 00 00 00 00    	jb     2fe91 <BN_bin2bn+0x81>	2fe8d: R_X86_64_PC32	.text.unlikely+0x63
+   2fe91:	48 89 fe             	mov    %rdi,%rsi
+   2fe94:	48 89 ea             	mov    %rbp,%rdx
+   2fe97:	48 83 fd 07          	cmp    $0x7,%rbp
+   2fe9b:	0f 86 2f 01 00 00    	jbe    2ffd0 <BN_bin2bn+0x1c0>
+   2fea1:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   2feac:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   2feb7:	66 0f 1f 84 00 00 00 00 00 	nopw   0x0(%rax,%rax,1)
+   2fec0:	48 83 ea 08          	sub    $0x8,%rdx
+   2fec4:	48 83 c6 08          	add    $0x8,%rsi
+   2fec8:	49 8b 4c 15 00       	mov    0x0(%r13,%rdx,1),%rcx
+   2fecd:	48 0f c9             	bswap  %rcx
+   2fed0:	48 89 4e f8          	mov    %rcx,-0x8(%rsi)
+   2fed4:	48 83 fa 07          	cmp    $0x7,%rdx
+   2fed8:	77 e6                	ja     2fec0 <BN_bin2bn+0xb0>
+   2feda:	48 8d 45 f8          	lea    -0x8(%rbp),%rax
+   2fede:	48 89 c2             	mov    %rax,%rdx
+   2fee1:	48 83 e0 f8          	and    $0xfffffffffffffff8,%rax
+   2fee5:	48 c1 ea 03          	shr    $0x3,%rdx
+   2fee9:	48 8d 7c 07 08       	lea    0x8(%rdi,%rax,1),%rdi
+   2feee:	49 29 d4             	sub    %rdx,%r12
+   2fef1:	49 83 ec 01          	sub    $0x1,%r12
+   2fef5:	83 e5 07             	and    $0x7,%ebp
+   2fef8:	75 1e                	jne    2ff18 <BN_bin2bn+0x108>
+   2fefa:	49 c1 e4 03          	shl    $0x3,%r12
+   2fefe:	0f 84 3c ff ff ff    	je     2fe40 <BN_bin2bn+0x30>
+   2ff04:	4c 89 e2             	mov    %r12,%rdx
+   2ff07:	31 f6                	xor    %esi,%esi
+   2ff09:	e8 00 00 00 00       	call   2ff0e <BN_bin2bn+0xfe>	2ff0a: R_X86_64_PLT32	memset-0x4
+   2ff0e:	e9 2d ff ff ff       	jmp    2fe40 <BN_bin2bn+0x30>
+   2ff13:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   2ff18:	41 0f b6 45 00       	movzbl 0x0(%r13),%eax
+   2ff1d:	48 83 fd 01          	cmp    $0x1,%rbp
+   2ff21:	74 66                	je     2ff89 <BN_bin2bn+0x179>
+   2ff23:	41 0f b6 55 01       	movzbl 0x1(%r13),%edx
+   2ff28:	48 c1 e0 08          	shl    $0x8,%rax
+   2ff2c:	48 09 d0             	or     %rdx,%rax
+   2ff2f:	48 83 fd 02          	cmp    $0x2,%rbp
+   2ff33:	74 54                	je     2ff89 <BN_bin2bn+0x179>
+   2ff35:	41 0f b6 55 02       	movzbl 0x2(%r13),%edx
+   2ff3a:	48 c1 e0 08          	shl    $0x8,%rax
+   2ff3e:	48 09 d0             	or     %rdx,%rax
+   2ff41:	48 83 fd 03          	cmp    $0x3,%rbp
+   2ff45:	74 42                	je     2ff89 <BN_bin2bn+0x179>
+   2ff47:	41 0f b6 55 03       	movzbl 0x3(%r13),%edx
+   2ff4c:	48 c1 e0 08          	shl    $0x8,%rax
+   2ff50:	48 09 d0             	or     %rdx,%rax
+   2ff53:	48 83 fd 04          	cmp    $0x4,%rbp
+   2ff57:	74 30                	je     2ff89 <BN_bin2bn+0x179>
+   2ff59:	41 0f b6 55 04       	movzbl 0x4(%r13),%edx
+   2ff5e:	48 c1 e0 08          	shl    $0x8,%rax
+   2ff62:	48 09 d0             	or     %rdx,%rax
+   2ff65:	48 83 fd 05          	cmp    $0x5,%rbp
+   2ff69:	74 1e                	je     2ff89 <BN_bin2bn+0x179>
+   2ff6b:	41 0f b6 55 05       	movzbl 0x5(%r13),%edx
+   2ff70:	48 c1 e0 08          	shl    $0x8,%rax
+   2ff74:	48 09 d0             	or     %rdx,%rax
+   2ff77:	48 83 fd 07          	cmp    $0x7,%rbp
+   2ff7b:	75 0c                	jne    2ff89 <BN_bin2bn+0x179>
+   2ff7d:	41 0f b6 55 06       	movzbl 0x6(%r13),%edx
+   2ff82:	48 c1 e0 08          	shl    $0x8,%rax
+   2ff86:	48 09 d0             	or     %rdx,%rax
+   2ff89:	49 83 ec 01          	sub    $0x1,%r12
+   2ff8d:	48 89 07             	mov    %rax,(%rdi)
+   2ff90:	48 83 c7 08          	add    $0x8,%rdi
+   2ff94:	49 c1 e4 03          	shl    $0x3,%r12
+   2ff98:	0f 84 a2 fe ff ff    	je     2fe40 <BN_bin2bn+0x30>
+   2ff9e:	e9 61 ff ff ff       	jmp    2ff04 <BN_bin2bn+0xf4>
+   2ffa3:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   2ffa8:	e8 00 00 00 00       	call   2ffad <BN_bin2bn+0x19d>	2ffa9: R_X86_64_PLT32	BN_new-0x4
+   2ffad:	48 89 c3             	mov    %rax,%rbx
+   2ffb0:	48 85 c0             	test   %rax,%rax
+   2ffb3:	74 13                	je     2ffc8 <BN_bin2bn+0x1b8>
+   2ffb5:	49 89 c6             	mov    %rax,%r14
+   2ffb8:	e9 70 fe ff ff       	jmp    2fe2d <BN_bin2bn+0x1d>
+   2ffbd:	0f 1f 00             	nopl   (%rax)
+   2ffc0:	4c 89 f7             	mov    %r14,%rdi
+   2ffc3:	e8 00 00 00 00       	call   2ffc8 <BN_bin2bn+0x1b8>	2ffc4: R_X86_64_PLT32	BN_free-0x4
+   2ffc8:	31 c0                	xor    %eax,%eax
+   2ffca:	e9 74 fe ff ff       	jmp    2fe43 <BN_bin2bn+0x33>
+   2ffcf:	90                   	nop
+   2ffd0:	41 0f b6 45 00       	movzbl 0x0(%r13),%eax
+   2ffd5:	41 bc 01 00 00 00    	mov    $0x1,%r12d
+   2ffdb:	48 83 fd 01          	cmp    $0x1,%rbp
+   2ffdf:	0f 85 3e ff ff ff    	jne    2ff23 <BN_bin2bn+0x113>
+   2ffe5:	48 89 07             	mov    %rax,(%rdi)
+   2ffe8:	e9 53 fe ff ff       	jmp    2fe40 <BN_bin2bn+0x30>
+
+$ objdump -drwC --start-address=0x30160 --stop-address=0x301aa bcm.cc.o
+
+/tmp/test-run-06/bcm.cc.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000030160 <bssl::bn_words_to_big_endian(unsigned char*, unsigned long, unsigned long const*, unsigned long)>:
+   30160:	48 c1 e1 03          	shl    $0x3,%rcx
+   30164:	48 8d 44 37 ff       	lea    -0x1(%rdi,%rsi,1),%rax
+   30169:	48 39 f1             	cmp    %rsi,%rcx
+   3016c:	48 0f 47 ce          	cmova  %rsi,%rcx
+   30170:	4c 8d 0c 0a          	lea    (%rdx,%rcx,1),%r9
+   30174:	48 85 c9             	test   %rcx,%rcx
+   30177:	74 1c                	je     30195 <bssl::bn_words_to_big_endian(unsigned char*, unsigned long, unsigned long const*, unsigned long)+0x35>
+   30179:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+   30180:	44 0f b6 02          	movzbl (%rdx),%r8d
+   30184:	48 83 c2 01          	add    $0x1,%rdx
+   30188:	48 83 e8 01          	sub    $0x1,%rax
+   3018c:	44 88 40 01          	mov    %r8b,0x1(%rax)
+   30190:	4c 39 ca             	cmp    %r9,%rdx
+   30193:	75 eb                	jne    30180 <bssl::bn_words_to_big_endian(unsigned char*, unsigned long, unsigned long const*, unsigned long)+0x20>
+   30195:	48 29 ce             	sub    %rcx,%rsi
+   30198:	75 06                	jne    301a0 <bssl::bn_words_to_big_endian(unsigned char*, unsigned long, unsigned long const*, unsigned long)+0x40>
+   3019a:	c3                   	ret
+   3019b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+   301a0:	48 89 f2             	mov    %rsi,%rdx
+   301a3:	31 f6                	xor    %esi,%esi
+   301a5:	e9 00 00 00 00       	jmp    301aa <bssl::bn_words_to_big_endian(unsigned char*, unsigned long, unsigned long const*, unsigned long)+0x4a>	301a6: R_X86_64_PLT32	memset-0x4
+
+$ objdump -drwC --start-address=0x30460 --stop-address=0x3065f bcm.cc.o
+
+/tmp/test-run-06/bcm.cc.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000030460 <BN_bn2bin_padded>:
+   30460:	48 83 ec 18          	sub    $0x18,%rsp
+   30464:	49 89 f0             	mov    %rsi,%r8
+   30467:	48 63 72 08          	movslq 0x8(%rdx),%rsi
+   3046b:	48 8b 0a             	mov    (%rdx),%rcx
+   3046e:	48 c1 e6 03          	shl    $0x3,%rsi
+   30472:	49 39 f0             	cmp    %rsi,%r8
+   30475:	0f 83 75 01 00 00    	jae    305f0 <BN_bn2bin_padded+0x190>
+   3047b:	49 89 f3             	mov    %rsi,%r11
+   3047e:	4d 29 c3             	sub    %r8,%r11
+   30481:	49 8d 43 ff          	lea    -0x1(%r11),%rax
+   30485:	48 83 f8 0e          	cmp    $0xe,%rax
+   30489:	0f 86 bf 01 00 00    	jbe    3064e <BN_bn2bin_padded+0x1ee>
+   3048f:	4d 89 da             	mov    %r11,%r10
+   30492:	4a 8d 04 01          	lea    (%rcx,%r8,1),%rax
+   30496:	66 0f ef c0          	pxor   %xmm0,%xmm0
+   3049a:	49 83 e2 f0          	and    $0xfffffffffffffff0,%r10
+   3049e:	4a 8d 14 10          	lea    (%rax,%r10,1),%rdx
+   304a2:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   304ad:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   304b8:	0f 1f 84 00 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+   304c0:	f3 0f 6f 18          	movdqu (%rax),%xmm3
+   304c4:	48 83 c0 10          	add    $0x10,%rax
+   304c8:	66 0f eb c3          	por    %xmm3,%xmm0
+   304cc:	48 39 c2             	cmp    %rax,%rdx
+   304cf:	75 ef                	jne    304c0 <BN_bn2bin_padded+0x60>
+   304d1:	66 0f 6f c8          	movdqa %xmm0,%xmm1
+   304d5:	4f 8d 0c 10          	lea    (%r8,%r10,1),%r9
+   304d9:	66 0f 73 d9 08       	psrldq $0x8,%xmm1
+   304de:	66 0f eb c8          	por    %xmm0,%xmm1
+   304e2:	66 0f 6f d1          	movdqa %xmm1,%xmm2
+   304e6:	66 0f 73 da 04       	psrldq $0x4,%xmm2
+   304eb:	66 0f eb ca          	por    %xmm2,%xmm1
+   304ef:	66 0f 6f d1          	movdqa %xmm1,%xmm2
+   304f3:	66 0f 73 da 02       	psrldq $0x2,%xmm2
+   304f8:	66 0f eb ca          	por    %xmm2,%xmm1
+   304fc:	66 0f 6f d1          	movdqa %xmm1,%xmm2
+   30500:	66 0f 73 da 01       	psrldq $0x1,%xmm2
+   30505:	66 0f eb ca          	por    %xmm2,%xmm1
+   30509:	66 0f 7e c8          	movd   %xmm1,%eax
+   3050d:	66 0f 6f c8          	movdqa %xmm0,%xmm1
+   30511:	66 0f 73 d8 08       	psrldq $0x8,%xmm0
+   30516:	66 0f eb c8          	por    %xmm0,%xmm1
+   3051a:	4d 39 d3             	cmp    %r10,%r11
+   3051d:	0f 84 b6 00 00 00    	je     305d9 <BN_bn2bin_padded+0x179>
+   30523:	4d 29 d3             	sub    %r10,%r11
+   30526:	49 8d 53 ff          	lea    -0x1(%r11),%rdx
+   3052a:	48 83 fa 06          	cmp    $0x6,%rdx
+   3052e:	76 51                	jbe    30581 <BN_bn2bin_padded+0x121>
+   30530:	49 01 ca             	add    %rcx,%r10
+   30533:	f3 43 0f 7e 04 02    	movq   (%r10,%r8,1),%xmm0
+   30539:	66 0f eb c1          	por    %xmm1,%xmm0
+   3053d:	66 0f 6f c8          	movdqa %xmm0,%xmm1
+   30541:	66 0f 73 d1 20       	psrlq  $0x20,%xmm1
+   30546:	66 0f eb c1          	por    %xmm1,%xmm0
+   3054a:	66 0f 6f c8          	movdqa %xmm0,%xmm1
+   3054e:	66 0f 73 d1 10       	psrlq  $0x10,%xmm1
+   30553:	66 0f eb c1          	por    %xmm1,%xmm0
+   30557:	66 0f 6f c8          	movdqa %xmm0,%xmm1
+   3055b:	66 0f 73 d1 08       	psrlq  $0x8,%xmm1
+   30560:	66 0f eb c1          	por    %xmm1,%xmm0
+   30564:	66 48 0f 7e c2       	movq   %xmm0,%rdx
+   30569:	66 0f d6 44 24 08    	movq   %xmm0,0x8(%rsp)
+   3056f:	89 d0                	mov    %edx,%eax
+   30571:	4c 89 da             	mov    %r11,%rdx
+   30574:	48 83 e2 f8          	and    $0xfffffffffffffff8,%rdx
+   30578:	49 01 d1             	add    %rdx,%r9
+   3057b:	41 83 e3 07          	and    $0x7,%r11d
+   3057f:	74 58                	je     305d9 <BN_bn2bin_padded+0x179>
+   30581:	49 8d 51 01          	lea    0x1(%r9),%rdx
+   30585:	42 0a 04 09          	or     (%rcx,%r9,1),%al
+   30589:	48 39 f2             	cmp    %rsi,%rdx
+   3058c:	73 4b                	jae    305d9 <BN_bn2bin_padded+0x179>
+   3058e:	49 8d 51 02          	lea    0x2(%r9),%rdx
+   30592:	42 0a 44 09 01       	or     0x1(%rcx,%r9,1),%al
+   30597:	48 39 f2             	cmp    %rsi,%rdx
+   3059a:	73 3d                	jae    305d9 <BN_bn2bin_padded+0x179>
+   3059c:	49 8d 51 03          	lea    0x3(%r9),%rdx
+   305a0:	42 0a 44 09 02       	or     0x2(%rcx,%r9,1),%al
+   305a5:	48 39 f2             	cmp    %rsi,%rdx
+   305a8:	73 2f                	jae    305d9 <BN_bn2bin_padded+0x179>
+   305aa:	49 8d 51 04          	lea    0x4(%r9),%rdx
+   305ae:	42 0a 44 09 03       	or     0x3(%rcx,%r9,1),%al
+   305b3:	48 39 f2             	cmp    %rsi,%rdx
+   305b6:	73 21                	jae    305d9 <BN_bn2bin_padded+0x179>
+   305b8:	49 8d 51 05          	lea    0x5(%r9),%rdx
+   305bc:	42 0a 44 09 04       	or     0x4(%rcx,%r9,1),%al
+   305c1:	48 39 f2             	cmp    %rsi,%rdx
+   305c4:	73 13                	jae    305d9 <BN_bn2bin_padded+0x179>
+   305c6:	49 8d 51 06          	lea    0x6(%r9),%rdx
+   305ca:	42 0a 44 09 05       	or     0x5(%rcx,%r9,1),%al
+   305cf:	48 39 f2             	cmp    %rsi,%rdx
+   305d2:	73 05                	jae    305d9 <BN_bn2bin_padded+0x179>
+   305d4:	42 0a 44 09 06       	or     0x6(%rcx,%r9,1),%al
+   305d9:	31 d2                	xor    %edx,%edx
+   305db:	84 c0                	test   %al,%al
+   305dd:	74 11                	je     305f0 <BN_bn2bin_padded+0x190>
+   305df:	89 d0                	mov    %edx,%eax
+   305e1:	48 83 c4 18          	add    $0x18,%rsp
+   305e5:	c3                   	ret
+   305e6:	66 2e 0f 1f 84 00 00 00 00 00 	cs nopw 0x0(%rax,%rax,1)
+   305f0:	49 39 f0             	cmp    %rsi,%r8
+   305f3:	49 0f 46 f0          	cmovbe %r8,%rsi
+   305f7:	48 85 f6             	test   %rsi,%rsi
+   305fa:	74 37                	je     30633 <BN_bn2bin_padded+0x1d3>
+   305fc:	48 89 c8             	mov    %rcx,%rax
+   305ff:	4a 8d 54 07 ff       	lea    -0x1(%rdi,%r8,1),%rdx
+   30604:	4c 8d 0c 31          	lea    (%rcx,%rsi,1),%r9
+   30608:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   30613:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+   3061e:	66 90                	xchg   %ax,%ax
+   30620:	0f b6 08             	movzbl (%rax),%ecx
+   30623:	48 83 c0 01          	add    $0x1,%rax
+   30627:	48 83 ea 01          	sub    $0x1,%rdx
+   3062b:	88 4a 01             	mov    %cl,0x1(%rdx)
+   3062e:	49 39 c1             	cmp    %rax,%r9
+   30631:	75 ed                	jne    30620 <BN_bn2bin_padded+0x1c0>
+   30633:	49 29 f0             	sub    %rsi,%r8
+   30636:	74 0a                	je     30642 <BN_bn2bin_padded+0x1e2>
+   30638:	4c 89 c2             	mov    %r8,%rdx
+   3063b:	31 f6                	xor    %esi,%esi
+   3063d:	e8 00 00 00 00       	call   30642 <BN_bn2bin_padded+0x1e2>	3063e: R_X86_64_PLT32	memset-0x4
+   30642:	ba 01 00 00 00       	mov    $0x1,%edx
+   30647:	48 83 c4 18          	add    $0x18,%rsp
+   3064b:	89 d0                	mov    %edx,%eax
+   3064d:	c3                   	ret
+   3064e:	4d 89 c1             	mov    %r8,%r9
+   30651:	66 0f ef c9          	pxor   %xmm1,%xmm1
+   30655:	45 31 d2             	xor    %r10d,%r10d
+   30658:	31 c0                	xor    %eax,%eax
+   3065a:	e9 c4 fe ff ff       	jmp    30523 <BN_bn2bin_padded+0xc3>

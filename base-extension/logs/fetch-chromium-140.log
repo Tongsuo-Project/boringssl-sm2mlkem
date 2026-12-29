@@ -1,0 +1,41 @@
++ dir=work/boringssl-chromium-140
++ mkdir -p work/boringssl-chromium-140
++ git -C work/boringssl-chromium-140 init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /path/to/build-workspace/work/boringssl-chromium-140/.git/
++ git -C work/boringssl-chromium-140 remote add origin https://github.com/google/boringssl.git
++ git -c http.sslCAInfo=/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem -C work/boringssl-chromium-140 fetch --no-tags --depth=1 origin 0a0009998fa180695f3e2071805dc03c9a5f3124
+From https://github.com/google/boringssl
+ * branch            0a0009998fa180695f3e2071805dc03c9a5f3124 -> FETCH_HEAD
++ git -C work/boringssl-chromium-140 checkout --detach FETCH_HEAD
+HEAD is now at 0a00099 Run Rust recipe steps on Mac CI/CQ builders and 32-bit Linux
+++ git -C work/boringssl-chromium-140 rev-parse HEAD
++ test 0a0009998fa180695f3e2071805dc03c9a5f3124 = 0a0009998fa180695f3e2071805dc03c9a5f3124
++ git -C work/boringssl-chromium-140 show --no-patch --format=fuller HEAD
+commit 0a0009998fa180695f3e2071805dc03c9a5f3124
+Author:     Lily Chen <chlily@google.com>
+AuthorDate: Mon Aug 4 11:42:52 2025 -0400
+Commit:     Boringssl LUCI CQ <boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com>
+CommitDate: Mon Aug 4 09:41:55 2025 -0700
+
+    Run Rust recipe steps on Mac CI/CQ builders and 32-bit Linux
+    
+    For completeness' sake. Will revert any that don't just work.
+    
+    Change-Id: I58ccbf971e573c8886320c4e7301026ab12748ca
+    Bug: 42290446
+    Reviewed-on: https://boringssl-review.googlesource.com/c/boringssl/+/81027
+    Reviewed-by: David Benjamin <davidben@google.com>
+    Commit-Queue: David Benjamin <davidben@google.com>

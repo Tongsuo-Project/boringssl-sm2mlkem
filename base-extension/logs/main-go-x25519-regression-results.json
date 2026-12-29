@@ -1,0 +1,101 @@
+{
+  "version": 3,
+  "interrupted": false,
+  "path_delimiter": ".",
+  "seconds_since_epoch": 1798525128.3212311,
+  "num_failures_by_type": {
+    "PASS": 18
+  },
+  "tests": {
+    "ClientShouldNotAllowInTLS12-X25519MLKEM768": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "CurveTest-Client-X25519MLKEM768-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "CurveTest-Invalid-LowOrderX25519Point-Client-X25519MLKEM768-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "CurveTest-Invalid-LowOrderX25519Point-Server-X25519MLKEM768-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "CurveTest-Invalid-MLKEMEncapKeyNotReduced-Server-X25519MLKEM768-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "CurveTest-Invalid-PadKeyShare-Client-X25519MLKEM768-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "CurveTest-Invalid-PadKeyShare-Server-X25519MLKEM768-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "CurveTest-Invalid-TruncateKeyShare-Client-X25519MLKEM768-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "CurveTest-Invalid-TruncateKeyShare-Server-X25519MLKEM768-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "CurveTest-Server-X25519MLKEM768-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "CurveTest-SetX25519HighBit-Client-X25519MLKEM768-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "CurveTest-SetX25519HighBit-Server-X25519MLKEM768-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "MLKEMKeyShareIncludedSecond-X25519MLKEM768": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "MLKEMKeyShareIncludedThird-X25519MLKEM768": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "NotJustMLKEMKeyShare-X25519MLKEM768": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "PostQuantumEnabledByDefaultInClients": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "TLS12ClientShouldNotOffer-X25519MLKEM768": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "TLS12ServerShouldNotSelect-X25519MLKEM768": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    }
+  }
+}

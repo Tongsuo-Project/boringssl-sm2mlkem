@@ -1,0 +1,6 @@
++ export TSAN_OPTIONS=halt_on_error=1
++ TSAN_OPTIONS=halt_on_error=1
++ sha256sum work/build-main-gcc-tsan/libssl.a work/build-main-gcc-tsan/libcrypto.a
+5e6f62f6847012fe4f66cc8b11efbde58a2872ee398b9f092cb8205af9f1583d  work/build-main-gcc-tsan/libssl.a
+5dd729b6113824fb18d687edb2977f7801bc2c39870411e2077c11dd31f29542  work/build-main-gcc-tsan/libcrypto.a
++ python3 boringssl-sm2mlkem/benchmarks/run_tls.py --source work/boringssl-main --build work/build-main-gcc-tsan --output boringssl-sm2mlkem/logs/gcc-tsan-tls-smoke --samples 3 --hrr-samples 2

@@ -1,0 +1,20 @@
++ root=/path/to/build-workspace/work/boringssl-main
++ b=/path/to/build-workspace/work/build-main
++ g++ -std=gnu++17 -O2 -DNDEBUG -I/path/to/build-workspace/work/boringssl-main/include -I/path/to/build-workspace/work/boringssl-main/third_party/googletest/googletest/include -I/path/to/build-workspace/work/boringssl-main/third_party/googletest/googlemock/include /path/to/build-workspace/work/boringssl-main/crypto/fipsmodule/ec/ec_test.cc /path/to/build-workspace/work/boringssl-main/crypto/test/gtest_main.cc /path/to/build-workspace/work/build-main/libtest_support_lib.a /path/to/build-workspace/work/build-main/libboringssl_gtest.a /path/to/build-workspace/work/build-main/libcrypto.a -pthread -o /path/to/build-workspace/work/main-ec-gtests
++ cd /path/to/build-workspace/work/boringssl-main
++ ../main-ec-gtests '--gtest_filter=ECTest.SM2*'
+Note: Google Test filter = ECTest.SM2*
+[==========] Running 3 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 3 tests from ECTest
+[ RUN      ] ECTest.SM2Threads
+[       OK ] ECTest.SM2Threads (17 ms)
+[ RUN      ] ECTest.SM2FixedCurve
+[       OK ] ECTest.SM2FixedCurve (7 ms)
+[ RUN      ] ECTest.SM2PointEncoding
+[       OK ] ECTest.SM2PointEncoding (0 ms)
+[----------] 3 tests from ECTest (25 ms total)
+
+[----------] Global test environment tear-down
+[==========] 3 tests from 1 test suite ran. (28 ms total)
+[  PASSED  ] 3 tests.

@@ -1,0 +1,2 @@
++ go test ./ssl/test/runner -run ^\$$
+ok  	boringssl.googlesource.com/boringssl.git/ssl/test/runner	(cached) [no tests to run]

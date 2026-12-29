@@ -1,0 +1,18 @@
+verify depth is 2
+Connecting to 127.0.0.1
+CONNECTION ESTABLISHED
+Protocol version: TLSv1.3
+Ciphersuite: TLS_CHACHA20_POLY1305_SHA256
+Requested Signature Algorithms: mldsa44:mldsa65:mldsa87:ecdsa_secp256r1_sha256:rsa_pss_rsae_sha256:rsa_pkcs1_sha256:ecdsa_secp384r1_sha384:rsa_pss_rsae_sha384:rsa_pkcs1_sha384:rsa_pss_rsae_sha512:rsa_pkcs1_sha512
+Own signature type: rsa_pss_rsae_sha256
+Peer certificate: CN=localhost
+Hash used: SHA256
+Signature type: rsa_pss_rsae_sha256
+Verification: OK
+Verified peername: localhost
+Negotiated TLS1.3 group: curveSM2MLKEM768
+HTTP/1.0 200 OK
+Content-Length: 2
+Connection: close
+
+OK

@@ -1,0 +1,7 @@
++ sed 's/bssl::EC_group_sm2()/EC_group_sm2()/' boringssl-sm2mlkem/tests/differential/sm2_ecdh.cc
++ c++ -std=c++17 -O2 -DSM2_BORINGSSL -Iwork/boringssl-chromium-131/include -Iwork/boringssl-chromium-131 work/sm2-ecdh-chromium-131.cc work/build-chromium-131/libcrypto.a -pthread -ldl -o work/sm2-boringssl-chromium-131
++ python boringssl-sm2mlkem/tests/differential/run.py work/sm2-boringssl-chromium-131 work/sm2-ref --count 1000
+cases: 1005 random: 1000 input sha256: 25c26084b13083c77290c4ad623a71cffc416696848e874f27dfe90cd1908e7c
+work/sm2-boringssl-chromium-131 seconds: 3.236 output sha256: fd47e12ed1775281e6cef3a5e46b5d654b4e033bac38db7dc77a34e343d237dc
+work/sm2-ref seconds: 6.703 output sha256: fd47e12ed1775281e6cef3a5e46b5d654b4e033bac38db7dc77a34e343d237dc
+PASS: 1005 matched cases; shared secrets with leading zero: 4

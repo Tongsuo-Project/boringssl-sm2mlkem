@@ -1,0 +1,65 @@
+{
+  "draft": "draft-yang-tls-hybrid-sm2-mlkem-04",
+  "group_id": 4590,
+  "boringssl": [
+    {
+      "name": "boringssl-main",
+      "base": "f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3",
+      "commits": [
+        "9e5e5957864e25fb040adae25973958cd0550c87",
+        "990436f92f49f5817bcc062e472b269a02057c97"
+      ],
+      "patches": [
+        "patches/boringssl-main/0001-sm2-curve.patch",
+        "patches/boringssl-main/0002-sm2mlkem-tls.patch"
+      ],
+      "scope": "two-phase TLS engineering candidate",
+      "patched_tree": "ca94ffd427c7ecb30481c691e0cf964acf3965a2"
+    },
+    {
+      "name": "chromium-131",
+      "base": "cd95210465496ac2337b313cf49f607762abe286",
+      "commits": [
+        "86dd4a9984bb226997d5f9f773ed615030f62b9d",
+        "8f8272f973752b9f5d0fe9cb292b828a92515e9a"
+      ],
+      "patches": [
+        "patches/chromium-131/0001-sm2-ec.patch",
+        "patches/chromium-131/0002-sm2mlkem-tls.patch"
+      ],
+      "scope": "two-phase TLS engineering candidate",
+      "patched_tree": "89b10c30254509ee5832ed7514de3b8bf0a3c39e"
+    },
+    {
+      "name": "chromium-stable",
+      "base": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+      "commits": [
+        "3aeb8c4b72c2224e7ee86a1a860d512346b1b431",
+        "d85e37fb9c854c6fd41ba9ae029790301e3c06c9"
+      ],
+      "patches": [
+        "patches/chromium-stable/0001-sm2-ec.patch",
+        "patches/chromium-stable/0002-sm2mlkem-tls.patch"
+      ],
+      "scope": "two-phase TLS engineering candidate",
+      "patched_tree": "5d0780aedee1da7312f6554122f21b3921c01fd8"
+    },
+    {
+      "name": "chromium-140",
+      "base": "0a0009998fa180695f3e2071805dc03c9a5f3124",
+      "commits": [
+        "cc5e427ef2f3cfcc355ed815361b5d590f88b460"
+      ],
+      "patches": [
+        "patches/chromium-140/0001-sm2-ec.patch"
+      ],
+      "scope": "curve-only; not selectable for complete apply",
+      "patched_tree": "f2323615d58c67ccf58659495d5bb2835d890d15"
+    }
+  ],
+  "chromium_browser_draft": {
+    "tag": "159.0.8154.112",
+    "patch": "patches/chromium-159-browser/0001-draft-tcp-socket-opt-in.patch",
+    "scope": "uncompiled TCP socket adapter; not browser-wide Required enforcement"
+  }
+}

@@ -1,0 +1,15 @@
+++ mktemp -d
++ tmp=/tmp/test-run-05
++ export GIT_INDEX_FILE=/tmp/test-run-05/index
++ GIT_INDEX_FILE=/tmp/test-run-05/index
++ git -C /path/to/build-workspace/work/boringssl-chromium-140 read-tree 0a0009998fa180695f3e2071805dc03c9a5f3124
++ for patch in "$root/boringssl-sm2mlkem/patches/$n/"*.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-140 apply --cached --check /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-140/0001-sm2-ec.patch
++ git -C /path/to/build-workspace/work/boringssl-chromium-140 apply --cached /path/to/build-workspace/boringssl-sm2mlkem/patches/chromium-140/0001-sm2-ec.patch
+++ git -C /path/to/build-workspace/work/boringssl-chromium-140 write-tree
++ actual=f2323615d58c67ccf58659495d5bb2835d890d15
+++ git -C /path/to/build-workspace/work/boringssl-chromium-140 rev-parse 'HEAD^{tree}'
++ expected=f2323615d58c67ccf58659495d5bb2835d890d15
++ test f2323615d58c67ccf58659495d5bb2835d890d15 = f2323615d58c67ccf58659495d5bb2835d890d15
++ printf 'PASS: patched tree equals commit tree: %s\n' f2323615d58c67ccf58659495d5bb2835d890d15
+PASS: patched tree equals commit tree: f2323615d58c67ccf58659495d5bb2835d890d15

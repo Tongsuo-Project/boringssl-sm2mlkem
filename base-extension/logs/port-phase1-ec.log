@@ -1,0 +1,81 @@
+Ports chromium-stable: /path/to/build-workspace/work/boringssl-chromium-stable
+Generating objects.go
+Generated identity: #define SN_sm2 "sm2"
+#define NID_sm2 981
+
+Ports chromium-131: /path/to/build-workspace/work/boringssl-chromium-131
+Generating objects.go
+Generated identity: #define SN_sm2 "sm2"
+#define NID_sm2 966
+
+Ports chromium-140: /path/to/build-workspace/work/boringssl-chromium-140
+Generating objects.go
+Generated identity: #define SN_sm2 "sm2"
+#define NID_sm2 966
+
++ git -C work/boringssl-chromium-131 diff --check
++ git -C work/boringssl-chromium-131 add crypto/fipsmodule/ec crypto/obj/objects.txt crypto/obj/obj_mac.num crypto/obj/obj_dat.h include/openssl/nid.h
++ git -C work/boringssl-chromium-131 commit -m 'Add internal fixed SM2 curve using generic EC Montgomery method'
+[detached HEAD 86dd4a9] Add internal fixed SM2 curve using generic EC Montgomery method
+ 9 files changed, 413 insertions(+), 1 deletion(-)
+ create mode 100644 crypto/fipsmodule/ec/generate_sm2_curve_constants.py
+ create mode 100644 crypto/fipsmodule/ec/sm2_curve_constants.h
++ git -C work/boringssl-chromium-131 rev-parse HEAD
+86dd4a9984bb226997d5f9f773ed615030f62b9d
++ git -C work/boringssl-chromium-131 show --stat --oneline HEAD
+86dd4a9 Add internal fixed SM2 curve using generic EC Montgomery method
+ crypto/fipsmodule/ec/ec.c.inc                      |  27 ++++
+ crypto/fipsmodule/ec/ec_test.cc                    | 161 +++++++++++++++++++++
+ .../fipsmodule/ec/generate_sm2_curve_constants.py  | 123 ++++++++++++++++
+ crypto/fipsmodule/ec/internal.h                    |   3 +
+ crypto/fipsmodule/ec/sm2_curve_constants.h         |  88 +++++++++++
+ crypto/obj/obj_dat.h                               |   5 +-
+ crypto/obj/obj_mac.num                             |   1 +
+ crypto/obj/objects.txt                             |   3 +
+ include/openssl/nid.h                              |   3 +
+ 9 files changed, 413 insertions(+), 1 deletion(-)
++ git -C work/boringssl-chromium-131 status --short
++ git -C work/boringssl-chromium-140 diff --check
++ git -C work/boringssl-chromium-140 add crypto/fipsmodule/ec crypto/obj/objects.txt crypto/obj/obj_mac.num crypto/obj/obj_dat.h include/openssl/nid.h
++ git -C work/boringssl-chromium-140 commit -m 'Add internal fixed SM2 curve using generic EC Montgomery method'
+[detached HEAD cc5e427] Add internal fixed SM2 curve using generic EC Montgomery method
+ 9 files changed, 414 insertions(+), 2 deletions(-)
+ create mode 100644 crypto/fipsmodule/ec/generate_sm2_curve_constants.py
+ create mode 100644 crypto/fipsmodule/ec/sm2_curve_constants.h
++ git -C work/boringssl-chromium-140 rev-parse HEAD
+cc5e427ef2f3cfcc355ed815361b5d590f88b460
++ git -C work/boringssl-chromium-140 show --stat --oneline HEAD
+cc5e427 Add internal fixed SM2 curve using generic EC Montgomery method
+ crypto/fipsmodule/ec/ec.cc.inc                     |  27 ++++
+ crypto/fipsmodule/ec/ec_test.cc                    | 161 +++++++++++++++++++++
+ .../fipsmodule/ec/generate_sm2_curve_constants.py  | 123 ++++++++++++++++
+ crypto/fipsmodule/ec/internal.h                    |   3 +
+ crypto/fipsmodule/ec/sm2_curve_constants.h         |  88 +++++++++++
+ crypto/obj/obj_dat.h                               |   5 +-
+ crypto/obj/obj_mac.num                             |   1 +
+ crypto/obj/objects.txt                             |   3 +
+ include/openssl/nid.h                              |   5 +-
+ 9 files changed, 414 insertions(+), 2 deletions(-)
++ git -C work/boringssl-chromium-140 status --short
++ git -C work/boringssl-chromium-stable diff --check
++ git -C work/boringssl-chromium-stable add crypto/fipsmodule/ec crypto/obj/objects.txt crypto/obj/obj_mac.num crypto/obj/obj_dat.h include/openssl/nid.h
++ git -C work/boringssl-chromium-stable commit -m 'Add internal fixed SM2 curve using generic EC Montgomery method'
+[detached HEAD 3aeb8c4] Add internal fixed SM2 curve using generic EC Montgomery method
+ 9 files changed, 419 insertions(+), 1 deletion(-)
+ create mode 100644 crypto/fipsmodule/ec/generate_sm2_curve_constants.py
+ create mode 100644 crypto/fipsmodule/ec/sm2_curve_constants.h
++ git -C work/boringssl-chromium-stable rev-parse HEAD
+3aeb8c4b72c2224e7ee86a1a860d512346b1b431
++ git -C work/boringssl-chromium-stable show --stat --oneline HEAD
+3aeb8c4 Add internal fixed SM2 curve using generic EC Montgomery method
+ crypto/fipsmodule/ec/ec.cc.inc                     |  32 ++++
+ crypto/fipsmodule/ec/ec_test.cc                    | 161 +++++++++++++++++++++
+ .../fipsmodule/ec/generate_sm2_curve_constants.py  | 123 ++++++++++++++++
+ crypto/fipsmodule/ec/internal.h                    |   4 +
+ crypto/fipsmodule/ec/sm2_curve_constants.h         |  88 +++++++++++
+ crypto/obj/obj_dat.h                               |   5 +-
+ crypto/obj/obj_mac.num                             |   1 +
+ crypto/obj/objects.txt                             |   3 +
+ include/openssl/nid.h                              |   3 +
+ 9 files changed, 419 insertions(+), 1 deletion(-)
++ git -C work/boringssl-chromium-stable status --short

@@ -1,0 +1,6 @@
+pairs: 2000
+pairs: 4000
+pairs: 6000
+pairs: 8000
+pairs: 10000
+PASS: 10196 pairs: {'sm2_arm64_mul': 30588, 'sm2_arm64_sqr': 20392, 'sm2_arm64_add': 30588, 'sm2_arm64_sub': 30588} TOTAL 112156 actual AArch64 instruction emulation; includes bounds, alias, canary, AAPCS64 callee-save checks. No native timing.

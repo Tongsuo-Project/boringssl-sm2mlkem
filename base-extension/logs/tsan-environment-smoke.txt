@@ -1,0 +1,7 @@
++ printf '#include <thread>\nint main(){std::thread t([]{});t.join();}\n'
++ g++ -std=c++17 -fsanitize=thread work/tsan-environment-smoke.cc -pthread -o work/tsan-environment-smoke
++ work/tsan-environment-smoke
++ rc=0
++ echo TSan_environment_exit=0
+TSan_environment_exit=0
++ exit 0

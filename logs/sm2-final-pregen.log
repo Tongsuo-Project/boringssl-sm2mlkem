@@ -1,0 +1,18 @@
+Use of Clang has been disabled via -clang= flag. Not generating symbol lists.
+The following tasks have been skipped:
+- prefix_symbols: 1
+The following tasks have succeeded:
+- README: 1
+- err_data: 1
+- perlasm: 170
+- prefix_symbols_internal: 4
+- sources: 5
+Use of Clang has been disabled via -clang= flag. Not generating symbol lists.
+The following tasks have been skipped:
+- prefix_symbols: 1
+The following tasks have succeeded:
+- README: 1
+- err_data: 1
+- perlasm: 170
+- prefix_symbols_internal: 4
+- sources: 5

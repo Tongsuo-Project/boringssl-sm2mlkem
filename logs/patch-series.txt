@@ -1,0 +1,4 @@
+/path/to/build-workspace/sm2-native-optimized/patches/0001-Add-SM2-specific-constant-time-fixed-generator-table.patch
+/path/to/build-workspace/sm2-native-optimized/patches/0002-Use-signed-width-7-SM2-positional-generator-multipli.patch
+/path/to/build-workspace/sm2-native-optimized/patches/0003-Use-SM2-specific-native-Montgomery-and-point-kernels.patch
+/path/to/build-workspace/sm2-native-optimized/patches/0004-Reduce-SM2-scalar-windows-with-proved-signed-radix-6.patch

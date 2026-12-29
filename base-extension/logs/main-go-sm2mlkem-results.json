@@ -1,0 +1,106 @@
+{
+  "version": 3,
+  "interrupted": false,
+  "path_delimiter": ".",
+  "seconds_since_epoch": 1798525096.0858817,
+  "num_failures_by_type": {
+    "PASS": 19
+  },
+  "tests": {
+    "SM2MLKEM768-Client-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Compressed-Client-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Compressed-Server-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Excluded-DTLS-Client": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Excluded-DTLS-Server": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Excluded-QUIC-Client": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Excluded-QUIC-Server": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Excluded-TLS-Client": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Excluded-TLS-Server": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-HRR-Client-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-HRR-Server-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-InvalidEncapKey-Server-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-InvalidPoint-Client-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-InvalidPoint-Server-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Padded-Client-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Padded-Server-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Server-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Truncated-Client-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    },
+    "SM2MLKEM768-Truncated-Server-TLS13": {
+      "actual": "PASS",
+      "expected": "PASS",
+      "is_unexpected": false
+    }
+  }
+}

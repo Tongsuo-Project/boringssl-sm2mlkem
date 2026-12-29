@@ -1,0 +1,67 @@
++ git -C work/main-dry-run reset --hard f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+HEAD is now at f24cd3c service indicator: require 112-bit secrets and PRKs for KDFs.
++ python3 boringssl-sm2mlkem/scripts/apply_patch.py work/main-dry-run --dry-run
+Matched: boringssl-main f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+Preflight OK: 0001-sm2-curve.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Dry-run only: no files or commits changed.
++ python3 boringssl-sm2mlkem/scripts/apply_patch.py work/main-dry-run
+Matched: boringssl-main f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+Preflight OK: 0001-sm2-curve.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Applying: Add internal SM2 curve using generic Montgomery EC
+Applying: Add opt-in TLS 1.3 curveSM2MLKEM768 key agreement
+Applied: fe505b0491be64a5d8adb17a706d597929c92ade
+++ git -C work/main-dry-run rev-parse 'HEAD^{tree}'
+++ git -C work/boringssl-main rev-parse 'HEAD^{tree}'
++ test ca94ffd427c7ecb30481c691e0cf964acf3965a2 = ca94ffd427c7ecb30481c691e0cf964acf3965a2
++ for v in chromium-131 chromium-stable
++ repo=work/boringssl-chromium-131
+++ git -C work/boringssl-chromium-131 rev-list --max-parents=0 HEAD
++ base=cd95210465496ac2337b313cf49f607762abe286
++ git -C work/boringssl-chromium-131 worktree add --detach /path/to/build-workspace/work/applycheck-chromium-131 cd95210465496ac2337b313cf49f607762abe286
+Preparing worktree (detached HEAD cd95210)
+Updating files:   4% (359/7303)Updating files:   5% (366/7303)Updating files:   6% (439/7303)Updating files:   6% (486/7303)Updating files:   7% (512/7303)Updating files:   8% (585/7303)Updating files:   9% (658/7303)Updating files:  10% (731/7303)Updating files:  11% (804/7303)Updating files:  12% (877/7303)Updating files:  13% (950/7303)Updating files:  14% (1023/7303)Updating files:  15% (1096/7303)Updating files:  16% (1169/7303)Updating files:  17% (1242/7303)Updating files:  18% (1315/7303)Updating files:  19% (1388/7303)Updating files:  20% (1461/7303)Updating files:  21% (1534/7303)Updating files:  21% (1540/7303)Updating files:  22% (1607/7303)Updating files:  23% (1680/7303)Updating files:  24% (1753/7303)Updating files:  25% (1826/7303)Updating files:  26% (1899/7303)Updating files:  27% (1972/7303)Updating files:  28% (2045/7303)Updating files:  29% (2118/7303)Updating files:  30% (2191/7303)Updating files:  31% (2264/7303)Updating files:  32% (2337/7303)Updating files:  33% (2410/7303)Updating files:  34% (2484/7303)Updating files:  35% (2557/7303)Updating files:  36% (2630/7303)Updating files:  37% (2703/7303)Updating files:  38% (2776/7303)Updating files:  39% (2849/7303)Updating files:  40% (2922/7303)Updating files:  41% (2995/7303)Updating files:  42% (3068/7303)Updating files:  43% (3141/7303)Updating files:  44% (3214/7303)Updating files:  45% (3287/7303)Updating files:  46% (3360/7303)Updating files:  47% (3433/7303)Updating files:  48% (3506/7303)Updating files:  49% (3579/7303)Updating files:  50% (3652/7303)Updating files:  51% (3725/7303)Updating files:  52% (3798/7303)Updating files:  53% (3871/7303)Updating files:  54% (3944/7303)Updating files:  55% (4017/7303)Updating files:  56% (4090/7303)Updating files:  57% (4163/7303)Updating files:  58% (4236/7303)Updating files:  59% (4309/7303)Updating files:  59% (4380/7303)Updating files:  60% (4382/7303)Updating files:  61% (4455/7303)Updating files:  62% (4528/7303)Updating files:  63% (4601/7303)Updating files:  64% (4674/7303)Updating files:  65% (4747/7303)Updating files:  66% (4820/7303)Updating files:  67% (4894/7303)Updating files:  68% (4967/7303)Updating files:  69% (5040/7303)Updating files:  70% (5113/7303)Updating files:  71% (5186/7303)Updating files:  72% (5259/7303)Updating files:  73% (5332/7303)Updating files:  74% (5405/7303)Updating files:  75% (5478/7303)Updating files:  76% (5551/7303)Updating files:  77% (5624/7303)Updating files:  78% (5697/7303)Updating files:  79% (5770/7303)Updating files:  80% (5843/7303)Updating files:  81% (5916/7303)Updating files:  82% (5989/7303)Updating files:  83% (6062/7303)Updating files:  84% (6135/7303)Updating files:  85% (6208/7303)Updating files:  86% (6281/7303)Updating files:  87% (6354/7303)Updating files:  88% (6427/7303)Updating files:  89% (6500/7303)Updating files:  89% (6552/7303)Updating files:  90% (6573/7303)Updating files:  91% (6646/7303)Updating files:  92% (6719/7303)Updating files:  93% (6792/7303)Updating files:  94% (6865/7303)Updating files:  94% (6907/7303)Updating files:  95% (6938/7303)Updating files:  96% (7011/7303)Updating files:  96% (7033/7303)Updating files:  97% (7084/7303)Updating files:  98% (7157/7303)Updating files:  99% (7230/7303)Updating files: 100% (7303/7303)Updating files: 100% (7303/7303), done.
+HEAD is now at cd95210 Suppress cast function type warnings where needed for bio
++ python3 boringssl-sm2mlkem/scripts/apply_patch.py /path/to/build-workspace/work/applycheck-chromium-131 --dry-run
+Matched: chromium-131 cd95210465496ac2337b313cf49f607762abe286
+Preflight OK: 0001-sm2-ec.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Dry-run only: no files or commits changed.
+++ git -C work/applycheck-chromium-131 rev-parse HEAD
++ test cd95210465496ac2337b313cf49f607762abe286 = cd95210465496ac2337b313cf49f607762abe286
++ python3 boringssl-sm2mlkem/scripts/apply_patch.py /path/to/build-workspace/work/applycheck-chromium-131
+Matched: chromium-131 cd95210465496ac2337b313cf49f607762abe286
+Preflight OK: 0001-sm2-ec.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Applying: Add internal fixed SM2 curve using generic EC Montgomery method
+Applying: Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+Applied: 905b831634da32c31e1b84f020a12fdced66d98b
+++ git -C work/applycheck-chromium-131 rev-parse 'HEAD^{tree}'
+++ git -C work/boringssl-chromium-131 rev-parse 'HEAD^{tree}'
++ test ffc12fe9c98cc9b82ec4b3ac31c9506e5d0159ec = ffc12fe9c98cc9b82ec4b3ac31c9506e5d0159ec
++ for v in chromium-131 chromium-stable
++ repo=work/boringssl-chromium-stable
+++ git -C work/boringssl-chromium-stable rev-list --max-parents=0 HEAD
++ base=7968531b8f882e3ab4c38fac8d8674231f40442e
++ git -C work/boringssl-chromium-stable worktree add --detach /path/to/build-workspace/work/applycheck-chromium-stable 7968531b8f882e3ab4c38fac8d8674231f40442e
+Preparing worktree (detached HEAD 7968531)
+Updating files:   2% (189/8704)Updating files:   3% (262/8704)Updating files:   4% (349/8704)Updating files:   4% (395/8704)Updating files:   5% (436/8704)Updating files:   6% (523/8704)Updating files:   6% (530/8704)Updating files:   6% (533/8704)Updating files:   6% (560/8704)Updating files:   6% (569/8704)Updating files:   6% (577/8704)Updating files:   7% (610/8704)Updating files:   8% (697/8704)Updating files:   9% (784/8704)Updating files:  10% (871/8704)Updating files:  10% (931/8704)Updating files:  11% (958/8704)Updating files:  12% (1045/8704)Updating files:  13% (1132/8704)Updating files:  14% (1219/8704)Updating files:  15% (1306/8704)Updating files:  16% (1393/8704)Updating files:  17% (1480/8704)Updating files:  18% (1567/8704)Updating files:  19% (1654/8704)Updating files:  20% (1741/8704)Updating files:  21% (1828/8704)Updating files:  22% (1915/8704)Updating files:  23% (2002/8704)Updating files:  23% (2063/8704)Updating files:  24% (2089/8704)Updating files:  25% (2176/8704)Updating files:  26% (2264/8704)Updating files:  27% (2351/8704)Updating files:  28% (2438/8704)Updating files:  29% (2525/8704)Updating files:  29% (2574/8704)Updating files:  30% (2612/8704)Updating files:  31% (2699/8704)Updating files:  32% (2786/8704)Updating files:  33% (2873/8704)Updating files:  34% (2960/8704)Updating files:  35% (3047/8704)Updating files:  36% (3134/8704)Updating files:  37% (3221/8704)Updating files:  38% (3308/8704)Updating files:  39% (3395/8704)Updating files:  40% (3482/8704)Updating files:  41% (3569/8704)Updating files:  42% (3656/8704)Updating files:  43% (3743/8704)Updating files:  44% (3830/8704)Updating files:  45% (3917/8704)Updating files:  46% (4004/8704)Updating files:  47% (4091/8704)Updating files:  48% (4178/8704)Updating files:  49% (4265/8704)Updating files:  50% (4352/8704)Updating files:  51% (4440/8704)Updating files:  52% (4527/8704)Updating files:  53% (4614/8704)Updating files:  53% (4692/8704)Updating files:  54% (4701/8704)Updating files:  55% (4788/8704)Updating files:  56% (4875/8704)Updating files:  57% (4962/8704)Updating files:  58% (5049/8704)Updating files:  59% (5136/8704)Updating files:  60% (5223/8704)Updating files:  61% (5310/8704)Updating files:  62% (5397/8704)Updating files:  63% (5484/8704)Updating files:  64% (5571/8704)Updating files:  65% (5658/8704)Updating files:  66% (5745/8704)Updating files:  67% (5832/8704)Updating files:  68% (5919/8704)Updating files:  69% (6006/8704)Updating files:  70% (6093/8704)Updating files:  71% (6180/8704)Updating files:  71% (6257/8704)Updating files:  72% (6267/8704)Updating files:  73% (6354/8704)Updating files:  74% (6441/8704)Updating files:  75% (6528/8704)Updating files:  76% (6616/8704)Updating files:  77% (6703/8704)Updating files:  78% (6790/8704)Updating files:  79% (6877/8704)Updating files:  80% (6964/8704)Updating files:  81% (7051/8704)Updating files:  82% (7138/8704)Updating files:  83% (7225/8704)Updating files:  84% (7312/8704)Updating files:  84% (7392/8704)Updating files:  85% (7399/8704)Updating files:  86% (7486/8704)Updating files:  87% (7573/8704)Updating files:  88% (7660/8704)Updating files:  89% (7747/8704)Updating files:  89% (7795/8704)Updating files:  90% (7834/8704)Updating files:  91% (7921/8704)Updating files:  91% (8005/8704)Updating files:  92% (8008/8704)Updating files:  92% (8070/8704)Updating files:  93% (8095/8704)Updating files:  93% (8127/8704)Updating files:  94% (8182/8704)Updating files:  94% (8200/8704)Updating files:  94% (8222/8704)Updating files:  94% (8239/8704)Updating files:  94% (8247/8704)Updating files:  95% (8269/8704)Updating files:  95% (8315/8704)Updating files:  96% (8356/8704)Updating files:  96% (8369/8704)Updating files:  96% (8399/8704)Updating files:  97% (8443/8704)Updating files:  98% (8530/8704)Updating files:  99% (8617/8704)Updating files: 100% (8704/8704)Updating files: 100% (8704/8704), done.
+HEAD is now at 7968531 crypto/x509: Unsigned X.509 Certificates support
++ python3 boringssl-sm2mlkem/scripts/apply_patch.py /path/to/build-workspace/work/applycheck-chromium-stable --dry-run
+Matched: chromium-stable 7968531b8f882e3ab4c38fac8d8674231f40442e
+Preflight OK: 0001-sm2-ec.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Dry-run only: no files or commits changed.
+++ git -C work/applycheck-chromium-stable rev-parse HEAD
++ test 7968531b8f882e3ab4c38fac8d8674231f40442e = 7968531b8f882e3ab4c38fac8d8674231f40442e
++ python3 boringssl-sm2mlkem/scripts/apply_patch.py /path/to/build-workspace/work/applycheck-chromium-stable
+Matched: chromium-stable 7968531b8f882e3ab4c38fac8d8674231f40442e
+Preflight OK: 0001-sm2-ec.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Applying: Add internal fixed SM2 curve using generic EC Montgomery method
+Applying: Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+Applied: d9c21ddb698098be69904f3fcbd3c21c93b9582c
+++ git -C work/applycheck-chromium-stable rev-parse 'HEAD^{tree}'
+++ git -C work/boringssl-chromium-stable rev-parse 'HEAD^{tree}'
++ test 5d0780aedee1da7312f6554122f21b3921c01fd8 = 5d0780aedee1da7312f6554122f21b3921c01fd8

@@ -1,0 +1,111 @@
+PRELIMINARY/NOISY: in-memory BIO pairs; concurrent VM builds; no pinning.
+UTC start: 2026-12-29T06:31:59Z
+Source: /path/to/build-workspace/work/boringssl-main
+Build: /path/to/build-workspace/work/build-main-gcc-tsan
+sha256 5e6f62f6847012fe4f66cc8b11efbde58a2872ee398b9f092cb8205af9f1583d /path/to/build-workspace/work/build-main-gcc-tsan/libssl.a
+sha256 5dd729b6113824fb18d687edb2977f7801bc2c39870411e2077c11dd31f29542 /path/to/build-workspace/work/build-main-gcc-tsan/libcrypto.a
+sha256 e11b80c056017614243b019fd128a02102ada887fbf2c15e14db5b4a3516ff6b /path/to/build-workspace/boringssl-sm2mlkem/benchmarks/tls_handshake_bench.cc
++ uname -a
+Linux 8b5ac9965580 6.18.64 #1 SMP Fri Nov 20 00:21:14 UTC 2026 x86_64 GNU/Linux
+
+(exit 0)
++ lscpu
+lscpu: failed to determine number of CPUs: /sys/devices/system/cpu/possible: No such file or directory
+
+(exit 1)
+Fallback CPU info:
+processor	: 0
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 207
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+stepping	: 2
+microcode	: 0x1
+cpu MHz		: 2299.998
+cache size	: 266240 KB
+physical id	: 0
+siblings	: 9
+core id		: 0
+cpu cores	: 9
+apicid		: 0
+initial apicid	: 0
+fpu		: yes
+fpu_exception	: yes
+cpuid level	: 28
+wp		: yes
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 arat avx512vbmi umip waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid cldemote movdiri movdir64b fsrm serialize tsxldtrk avx512_fp16 arch_capabilities
+bugs		: spectre_v1 spectre_v2 spec_store_bypass swapgs retbleed bhi spectre_v2_user its
+bogomips	: 4599.99
+clflush size	: 64
+cache_alignment	: 64
+address sizes	: 46 bits physical, 57 bits virtual
+power management:
+
+processor	: 1
+vendor_id	: GenuineIntel
+cpu family	: 6
+model		: 207
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
++ git rev-parse HEAD
+990436f92f49f5817bcc062e472b269a02057c97
+
+(exit 0)
++ git status --short
+
+(exit 0)
++ /usr/bin/c++ --version
+c++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+(exit 0)
++ openssl version
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+
+(exit 0)
+Tracked working diff SHA-256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+CMAKE_BUILD_TYPE:STRING=Debug
+CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/c++
+CMAKE_CXX_COMPILER_AR:FILEPATH=/usr/bin/gcc-ar-14
+CMAKE_CXX_COMPILER_RANLIB:FILEPATH=/usr/bin/gcc-ranlib-14
+CMAKE_CXX_FLAGS:STRING=-fsanitize=thread -fno-omit-frame-pointer
+CMAKE_CXX_FLAGS_DEBUG:STRING=-g
+CMAKE_CXX_FLAGS_MINSIZEREL:STRING=-Os -DNDEBUG
+CMAKE_CXX_FLAGS_RELEASE:STRING=-O3 -DNDEBUG
+CMAKE_CXX_FLAGS_RELWITHDEBINFO:STRING=-O2 -g -DNDEBUG
+CMAKE_CXX_COMPILER-ADVANCED:INTERNAL=1
+CMAKE_CXX_COMPILER_AR-ADVANCED:INTERNAL=1
+CMAKE_CXX_COMPILER_RANLIB-ADVANCED:INTERNAL=1
+CMAKE_CXX_FLAGS-ADVANCED:INTERNAL=1
+CMAKE_CXX_FLAGS_DEBUG-ADVANCED:INTERNAL=1
+CMAKE_CXX_FLAGS_MINSIZEREL-ADVANCED:INTERNAL=1
+CMAKE_CXX_FLAGS_RELEASE-ADVANCED:INTERNAL=1
+CMAKE_CXX_FLAGS_RELWITHDEBINFO-ADVANCED:INTERNAL=1
+Allowed CPUs: [0, 1, 2, 3, 4, 5, 6, 7, 8]
++ openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -noenc -keyout /tmp/test-run-15/ca.key -out /tmp/test-run-15/ca.pem -days 1 -sha256 -subj '/CN=Ephemeral benchmark CA' -addext basicConstraints=critical,CA:TRUE -addext keyUsage=critical,keyCertSign,cRLSign
+-----
+
+(exit 0)
++ openssl req -new -newkey ec -pkeyopt ec_paramgen_curve:prime256v1 -noenc -keyout /tmp/test-run-15/leaf.key -out /tmp/test-run-15/leaf.csr -subj /CN=bench.example
+-----
+
+(exit 0)
++ openssl x509 -req -in /tmp/test-run-15/leaf.csr -CA /tmp/test-run-15/ca.pem -CAkey /tmp/test-run-15/ca.key -CAcreateserial -days 1 -sha256 -extfile /tmp/test-run-15/ext.cnf -out /tmp/test-run-15/leaf.pem
+Certificate request self-signature ok
+subject=CN=bench.example
+
+(exit 0)
++ /usr/bin/c++ -std=c++17 -fsanitize=thread -fno-omit-frame-pointer -g -I /path/to/build-workspace/work/boringssl-main/include /path/to/build-workspace/boringssl-sm2mlkem/benchmarks/tls_handshake_bench.cc /path/to/build-workspace/work/build-main-gcc-tsan/libssl.a /path/to/build-workspace/work/build-main-gcc-tsan/libcrypto.a -pthread -o /tmp/test-run-15/tls_handshake_bench
+
+(exit 0)
+sha256 383e66369d5972d2d3c4b44946438ea820116658e87cbe562c16eec33848899e benchmark executable
+sha256 0710e6c5f6468c2d8e9a5aefbc2b6d22aa7e7e55ec39b4b7fb157c23dffc6c10 public CA certificate
+sha256 b77523521458077c3398bf683c8b9fecdf19894af2639f3873106afc74caa7a0 public leaf certificate
++ /tmp/test-run-15/tls_handshake_bench /tmp/test-run-15/ca.pem /tmp/test-run-15/leaf.pem /tmp/test-run-15/leaf.key 3 2
+Negative hostname-verification check passed
+Concurrent 4590 handshake smoke: 128/128 passed (see build flags for instrumentation)
+Wall elapsed incl smoke test: 5.835873 s; exit 0
+UTC end: 2026-12-29T06:32:10Z
+Post-run library SHA-256: 5e6f62f6847012fe4f66cc8b11efbde58a2872ee398b9f092cb8205af9f1583d 5dd729b6113824fb18d687edb2977f7801bc2c39870411e2077c11dd31f29542

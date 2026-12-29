@@ -1,0 +1,42 @@
++ base=/path/to/build-workspace/work/boringssl-main
++ phase=/path/to/build-workspace/work/phase1-main
++ export PATH=/path/to/build-workspace/work/toolchain/go/bin:/home/build-user/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/build-user/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback
++ PATH=/path/to/build-workspace/work/toolchain/go/bin:/home/build-user/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/build-user/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback
++ git -C /path/to/build-workspace/work/boringssl-main worktree add --detach /path/to/build-workspace/work/phase1-main f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+Preparing worktree (detached HEAD f24cd3c)
+Updating files:   5% (478/8818)Updating files:   6% (530/8818)Updating files:   7% (618/8818)Updating files:   8% (706/8818)Updating files:   8% (708/8818)Updating files:   9% (794/8818)Updating files:  10% (882/8818)Updating files:  11% (970/8818)Updating files:  12% (1059/8818)Updating files:  13% (1147/8818)Updating files:  14% (1235/8818)Updating files:  15% (1323/8818)Updating files:  16% (1411/8818)Updating files:  17% (1500/8818)Updating files:  18% (1588/8818)Updating files:  19% (1676/8818)Updating files:  20% (1764/8818)Updating files:  21% (1852/8818)Updating files:  22% (1940/8818)Updating files:  23% (2029/8818)Updating files:  24% (2117/8818)Updating files:  25% (2205/8818)Updating files:  26% (2293/8818)Updating files:  27% (2381/8818)Updating files:  28% (2470/8818)Updating files:  29% (2558/8818)Updating files:  30% (2646/8818)Updating files:  31% (2734/8818)Updating files:  32% (2822/8818)Updating files:  33% (2910/8818)Updating files:  34% (2999/8818)Updating files:  35% (3087/8818)Updating files:  36% (3175/8818)Updating files:  37% (3263/8818)Updating files:  38% (3351/8818)Updating files:  39% (3440/8818)Updating files:  40% (3528/8818)Updating files:  41% (3616/8818)Updating files:  42% (3704/8818)Updating files:  43% (3792/8818)Updating files:  44% (3880/8818)Updating files:  45% (3969/8818)Updating files:  46% (4057/8818)Updating files:  47% (4145/8818)Updating files:  48% (4233/8818)Updating files:  49% (4321/8818)Updating files:  50% (4409/8818)Updating files:  51% (4498/8818)Updating files:  52% (4586/8818)Updating files:  53% (4674/8818)Updating files:  54% (4762/8818)Updating files:  55% (4850/8818)Updating files:  56% (4939/8818)Updating files:  57% (5027/8818)Updating files:  58% (5115/8818)Updating files:  59% (5203/8818)Updating files:  59% (5223/8818)Updating files:  60% (5291/8818)Updating files:  61% (5379/8818)Updating files:  62% (5468/8818)Updating files:  63% (5556/8818)Updating files:  64% (5644/8818)Updating files:  65% (5732/8818)Updating files:  66% (5820/8818)Updating files:  67% (5909/8818)Updating files:  68% (5997/8818)Updating files:  69% (6085/8818)Updating files:  70% (6173/8818)Updating files:  71% (6261/8818)Updating files:  72% (6349/8818)Updating files:  73% (6438/8818)Updating files:  74% (6526/8818)Updating files:  75% (6614/8818)Updating files:  76% (6702/8818)Updating files:  77% (6790/8818)Updating files:  78% (6879/8818)Updating files:  79% (6967/8818)Updating files:  80% (7055/8818)Updating files:  81% (7143/8818)Updating files:  82% (7231/8818)Updating files:  83% (7319/8818)Updating files:  84% (7408/8818)Updating files:  85% (7496/8818)Updating files:  85% (7555/8818)Updating files:  86% (7584/8818)Updating files:  87% (7672/8818)Updating files:  88% (7760/8818)Updating files:  89% (7849/8818)Updating files:  90% (7937/8818)Updating files:  91% (8025/8818)Updating files:  91% (8057/8818)Updating files:  91% (8072/8818)Updating files:  92% (8113/8818)Updating files:  92% (8145/8818)Updating files:  93% (8201/8818)Updating files:  93% (8261/8818)Updating files:  94% (8289/8818)Updating files:  94% (8312/8818)Updating files:  94% (8324/8818)Updating files:  95% (8378/8818)Updating files:  95% (8407/8818)Updating files:  96% (8466/8818)Updating files:  96% (8492/8818)Updating files:  97% (8554/8818)Updating files:  98% (8642/8818)Updating files:  99% (8730/8818)Updating files: 100% (8818/8818)Updating files: 100% (8818/8818), done.
+HEAD is now at f24cd3c service indicator: require 112-bit secrets and PRKs for KDFs.
++ for f in ec.cc.inc ec_test.cc internal.h generate_sm2_curve_constants.py sm2_curve_constants.h
++ cp /path/to/build-workspace/work/boringssl-main/crypto/fipsmodule/ec/ec.cc.inc /path/to/build-workspace/work/phase1-main/crypto/fipsmodule/ec/ec.cc.inc
++ for f in ec.cc.inc ec_test.cc internal.h generate_sm2_curve_constants.py sm2_curve_constants.h
++ cp /path/to/build-workspace/work/boringssl-main/crypto/fipsmodule/ec/ec_test.cc /path/to/build-workspace/work/phase1-main/crypto/fipsmodule/ec/ec_test.cc
++ for f in ec.cc.inc ec_test.cc internal.h generate_sm2_curve_constants.py sm2_curve_constants.h
++ cp /path/to/build-workspace/work/boringssl-main/crypto/fipsmodule/ec/internal.h /path/to/build-workspace/work/phase1-main/crypto/fipsmodule/ec/internal.h
++ for f in ec.cc.inc ec_test.cc internal.h generate_sm2_curve_constants.py sm2_curve_constants.h
++ cp /path/to/build-workspace/work/boringssl-main/crypto/fipsmodule/ec/generate_sm2_curve_constants.py /path/to/build-workspace/work/phase1-main/crypto/fipsmodule/ec/generate_sm2_curve_constants.py
++ for f in ec.cc.inc ec_test.cc internal.h generate_sm2_curve_constants.py sm2_curve_constants.h
++ cp /path/to/build-workspace/work/boringssl-main/crypto/fipsmodule/ec/sm2_curve_constants.h /path/to/build-workspace/work/phase1-main/crypto/fipsmodule/ec/sm2_curve_constants.h
++ printf '\n# Internal curve identifier for TLS-only SM2 ECDHE (no OID).\n : sm2\n'
++ cd /path/to/build-workspace/work/phase1-main/crypto/obj
++ go run objects.go
++ git -C /path/to/build-workspace/work/phase1-main diff --check
++ git -C /path/to/build-workspace/work/phase1-main add crypto/fipsmodule/ec crypto/obj/objects.txt crypto/obj/obj_mac.num crypto/obj/obj_dat.h include/openssl/nid.h
++ git -C /path/to/build-workspace/work/phase1-main commit -m 'Add internal SM2 curve using generic Montgomery EC'
+[detached HEAD 9e5e595] Add internal SM2 curve using generic Montgomery EC
+ 9 files changed, 421 insertions(+), 1 deletion(-)
+ create mode 100644 crypto/fipsmodule/ec/generate_sm2_curve_constants.py
+ create mode 100644 crypto/fipsmodule/ec/sm2_curve_constants.h
++ git -C /path/to/build-workspace/work/phase1-main show --stat --oneline HEAD
+9e5e595 Add internal SM2 curve using generic Montgomery EC
+ crypto/fipsmodule/ec/ec.cc.inc                     |  32 ++++
+ crypto/fipsmodule/ec/ec_test.cc                    | 161 +++++++++++++++++++++
+ .../fipsmodule/ec/generate_sm2_curve_constants.py  | 123 ++++++++++++++++
+ crypto/fipsmodule/ec/internal.h                    |   4 +
+ crypto/fipsmodule/ec/sm2_curve_constants.h         |  88 +++++++++++
+ crypto/obj/obj_dat.h                               |   7 +-
+ crypto/obj/obj_mac.num                             |   1 +
+ crypto/obj/objects.txt                             |   3 +
+ include/openssl/nid.h                              |   3 +
+ 9 files changed, 421 insertions(+), 1 deletion(-)
++ mkdir -p boringssl-sm2mlkem/patches/boringssl-main
++ git -C /path/to/build-workspace/work/phase1-main format-patch -1 --stdout

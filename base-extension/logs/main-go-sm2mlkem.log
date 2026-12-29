@@ -1,0 +1,2 @@
++ go test ./ssl/test/runner -count=1 -run '^TestAll$' -args -shim-path /path/to/build-workspace/work/build-main/ssl/test/bssl_shim -test SM2MLKEM768* -num-workers 4 -json-output /path/to/build-workspace/boringssl-sm2mlkem/logs/main-go-sm2mlkem-results.json
+ok  	boringssl.googlesource.com/boringssl.git/ssl/test/runner	2.190s

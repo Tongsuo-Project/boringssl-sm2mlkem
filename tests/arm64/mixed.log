@@ -1,0 +1,6 @@
+mixed pairs: 2000
+mixed pairs: 4000
+mixed pairs: 6000
+mixed pairs: 8000
+mixed pairs: 10000
+PASS: 10020 distinct finite or opposite raw mixed-add pairs; 30060 actual AArch64 mixed-add invocations; aliases, canonical bounds, canaries, AAPCS64, 96 equal-PC/address trace samples. No native timing/CT proof.

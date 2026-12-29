@@ -1,0 +1,4 @@
++ cd /path/to/build-workspace/work/boringssl-chromium-stable/ssl/test/runner
++ GOMAXPROCS=1
++ go test -p 1 -run '^$' .
+ok  	boringssl.googlesource.com/boringssl.git/ssl/test/runner	0.020s [no tests to run]

@@ -1,0 +1,179 @@
+From afbb3006a30218baa7104b97495de2497ec146f5 Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Tue, 29 Dec 2026 14:05:49 +0800
+Subject: [PATCH] Draft: opt-in SM2-MLKEM policies on new Chromium TCP TLS
+ sockets
+
+---
+ net/base/features.cc                 |  2 +
+ net/base/features.h                  |  3 ++
+ net/socket/ssl_client_socket_impl.cc | 65 ++++++++++++++++++++++++++--
+ net/ssl/ssl_config.h                 | 11 +++++
+ 4 files changed, 78 insertions(+), 3 deletions(-)
+
+diff --git a/net/base/features.cc b/net/base/features.cc
+index e3e7fba..b95cf79 100644
+--- a/net/base/features.cc
++++ b/net/base/features.cc
+@@ -204,6 +204,8 @@ BASE_FEATURE(kMaintainConnectionsOnIpv6TempAddrChange,
+ 
+ BASE_FEATURE(kEnableTLS13EarlyData, base::FEATURE_DISABLED_BY_DEFAULT);
+ 
++BASE_FEATURE(kEnableSM2MLKEM, base::FEATURE_DISABLED_BY_DEFAULT);
++
+ BASE_FEATURE(kNetworkQualityEstimator, base::FEATURE_DISABLED_BY_DEFAULT);
+ 
+ BASE_FEATURE(kNetworkQualityEstimatorIsPrivateHostCache,
+diff --git a/net/base/features.h b/net/base/features.h
+index 0f399d5..997b088 100644
+--- a/net/base/features.h
++++ b/net/base/features.h
+@@ -244,6 +244,9 @@ NET_EXPORT BASE_DECLARE_FEATURE(kMaintainConnectionsOnIpv6TempAddrChange);
+ // Enables TLS 1.3 early data.
+ NET_EXPORT BASE_DECLARE_FEATURE(kEnableTLS13EarlyData);
+ 
++// Allows explicit SM2-MLKEM policy on new TLS-over-TCP sockets.
++NET_EXPORT BASE_DECLARE_FEATURE(kEnableSM2MLKEM);
++
+ // Enables optimizing the network quality estimation algorithms in network
+ // quality estimator (NQE).
+ NET_EXPORT BASE_DECLARE_FEATURE(kNetworkQualityEstimator);
+diff --git a/net/socket/ssl_client_socket_impl.cc b/net/socket/ssl_client_socket_impl.cc
+index 841133a..244bcc3 100644
+--- a/net/socket/ssl_client_socket_impl.cc
++++ b/net/socket/ssl_client_socket_impl.cc
+@@ -698,14 +698,51 @@ int SSLClientSocketImpl::Init() {
+     return ERR_UNEXPECTED;
+   }
+ 
+-  const std::vector<uint16_t> supported_groups =
++  const auto sm2_mode = ssl_config_.sm2_mlkem_mode;
++  const bool sm2_enabled = base::FeatureList::IsEnabled(features::kEnableSM2MLKEM);
++  const bool sm2_required = sm2_mode == SSLConfig::SM2MLKEMMode::kRequired;
++  const bool sm2_compatible = sm2_enabled &&
++      sm2_mode == SSLConfig::SM2MLKEMMode::kCompatible;
++  if (sm2_required && !sm2_enabled) {
++    return ERR_SSL_PROTOCOL_ERROR;
++  }
++
++  std::vector<uint16_t> supported_groups =
+       context_->config().GetSupportedGroups();
++  std::vector<uint16_t> key_shares =
++      context_->config().GetSupportedGroups(/*key_shares_only=*/true);
++  constexpr uint16_t kSM2Group = SSL_GROUP_CURVESM2_MLKEM768;
++  if (sm2_required) {
++    supported_groups = {kSM2Group};
++    key_shares = {kSM2Group};
++  } else if (sm2_compatible) {
++    if (!ssl_config_.sm2_mlkem_groups.empty()) {
++      supported_groups = ssl_config_.sm2_mlkem_groups;
++    } else if (std::ranges::find(supported_groups, kSM2Group) ==
++               supported_groups.end()) {
++      supported_groups.insert(supported_groups.begin(), kSM2Group);
++    }
++    if (std::ranges::find(supported_groups, kSM2Group) ==
++        supported_groups.end()) {
++      return ERR_SSL_PROTOCOL_ERROR;
++    }
++    if (!ssl_config_.sm2_mlkem_key_shares.empty()) {
++      key_shares = ssl_config_.sm2_mlkem_key_shares;
++    } else {
++      // Do not add a second large initial hybrid share by default. A server
++      // that only supports X25519MLKEM768 can select it with HRR.
++      key_shares.clear();
++      for (uint16_t group : supported_groups) {
++        if (group == kSM2Group || group == SSL_GROUP_X25519) {
++          key_shares.push_back(group);
++        }
++      }
++    }
++  }
+   if (!SSL_set1_group_ids(ssl_.get(), supported_groups.data(),
+                           supported_groups.size())) {
+     return ERR_UNEXPECTED;
+   }
+-  const std::vector<uint16_t> key_shares =
+-      context_->config().GetSupportedGroups(/*key_shares_only=*/true);
+   if (!key_shares.empty() &&
+       !SSL_set1_client_key_shares(ssl_.get(), key_shares.data(),
+                                   key_shares.size())) {
+@@ -753,11 +790,22 @@ int SSLClientSocketImpl::Init() {
+     return ERR_UNEXPECTED;
+   }
+ 
++  if (sm2_required) {
++    if (version_max < TLS1_3_VERSION) {
++      return ERR_SSL_PROTOCOL_ERROR;
++    }
++    version_min = TLS1_3_VERSION;
++  }
+   if (!SSL_set_min_proto_version(ssl_.get(), version_min) ||
+       !SSL_set_max_proto_version(ssl_.get(), version_max)) {
+     return ERR_UNEXPECTED;
+   }
+ 
++  // Opt-in mode disables early data and session cache use, so Required always
++  // performs a new authenticated TLS 1.3 hybrid exchange.
++  if (sm2_required || sm2_compatible) {
++    ssl_config_.early_data_enabled = false;
++  }
+   SSL_set_early_data_enabled(ssl_.get(), ssl_config_.early_data_enabled);
+ 
+   // TODO(crbug.com/41393419): Make this option not a no-op in BoringSSL and
+@@ -960,6 +1008,13 @@ int SSLClientSocketImpl::DoHandshakeComplete(int result) {
+   if (result < 0)
+     return result;
+ 
++  if (ssl_config_.sm2_mlkem_mode == SSLConfig::SM2MLKEMMode::kRequired &&
++      (SSL_version(ssl_.get()) != TLS1_3_VERSION ||
++       SSL_get_group_id(ssl_.get()) != SSL_GROUP_CURVESM2_MLKEM768 ||
++       SSL_session_reused(ssl_.get()) || SSL_in_early_data(ssl_.get()))) {
++    return ERR_SSL_PROTOCOL_ERROR;
++  }
++
+   if (in_confirm_handshake_) {
+     next_handshake_state_ = STATE_NONE;
+     return OK;
+@@ -1656,6 +1711,10 @@ bool SSLClientSocketImpl::IsRenegotiationAllowed() const {
+ }
+ 
+ bool SSLClientSocketImpl::IsCachingEnabled() const {
++  if (ssl_config_.sm2_mlkem_mode != SSLConfig::SM2MLKEMMode::kDisabled &&
++      base::FeatureList::IsEnabled(features::kEnableSM2MLKEM)) {
++    return false;
++  }
+   return context_->ssl_client_session_cache() != nullptr;
+ }
+ 
+diff --git a/net/ssl/ssl_config.h b/net/ssl/ssl_config.h
+index 91a9be2..2fc786d 100644
+--- a/net/ssl/ssl_config.h
++++ b/net/ssl/ssl_config.h
+@@ -8,6 +8,7 @@
+ #include <stdint.h>
+ 
+ #include <optional>
++#include <vector>
+ 
+ #include "base/containers/flat_map.h"
+ #include "base/memory/scoped_refptr.h"
+@@ -75,6 +76,16 @@ struct NET_EXPORT SSLConfig {
+   // If unsure, do not enable this option.
+   bool early_data_enabled = false;
+ 
++  // New TCP TLS connections only. Callers using HTTP connection pools must
++  // partition both the pool and policy selection, and must not route Required
++  // traffic through QUIC or an existing connection with a different policy.
++  enum class SM2MLKEMMode { kDisabled, kCompatible, kRequired };
++  SM2MLKEMMode sm2_mlkem_mode = SM2MLKEMMode::kDisabled;
++  // Compatible mode can override group ordering and initial key shares.
++  // An empty override uses the conservative default (one hybrid share).
++  std::vector<uint16_t> sm2_mlkem_groups;
++  std::vector<uint16_t> sm2_mlkem_key_shares;
++
+   // If true, causes only ECDHE cipher suites to be enabled.
+   bool require_ecdhe = false;
+ 
+-- 
+2.56.1
+

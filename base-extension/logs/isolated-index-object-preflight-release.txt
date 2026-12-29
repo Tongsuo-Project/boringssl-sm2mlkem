@@ -1,0 +1,44 @@
++ for v in chromium-131 chromium-stable
++ repo=work/boringssl-chromium-131
++ check=work/applycheck-chromium-131
+++ git -C work/boringssl-chromium-131 rev-list --max-parents=0 HEAD
++ base=cd95210465496ac2337b313cf49f607762abe286
++ git -C work/applycheck-chromium-131 reset --hard cd95210465496ac2337b313cf49f607762abe286
+HEAD is now at cd95210 Suppress cast function type warnings where needed for bio
++ python3 boringssl-sm2mlkem/scripts/apply_patch.py work/applycheck-chromium-131 --dry-run
+Matched: chromium-131 cd95210465496ac2337b313cf49f607762abe286
+Preflight OK: 0001-sm2-ec.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Dry-run only: no files or commits changed.
++ python3 boringssl-sm2mlkem/scripts/apply_patch.py work/applycheck-chromium-131
+Matched: chromium-131 cd95210465496ac2337b313cf49f607762abe286
+Preflight OK: 0001-sm2-ec.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Applying: Add internal fixed SM2 curve using generic EC Montgomery method
+Applying: Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+Applied: c930b039cf9175ec7e28ee2b2e0e3c85c9c9d8ad
+++ git -C work/applycheck-chromium-131 rev-parse 'HEAD^{tree}'
+++ git -C work/boringssl-chromium-131 rev-parse 'HEAD^{tree}'
++ test 89b10c30254509ee5832ed7514de3b8bf0a3c39e = 89b10c30254509ee5832ed7514de3b8bf0a3c39e
++ for v in chromium-131 chromium-stable
++ repo=work/boringssl-chromium-stable
++ check=work/applycheck-chromium-stable
+++ git -C work/boringssl-chromium-stable rev-list --max-parents=0 HEAD
++ base=7968531b8f882e3ab4c38fac8d8674231f40442e
++ git -C work/applycheck-chromium-stable reset --hard 7968531b8f882e3ab4c38fac8d8674231f40442e
+HEAD is now at 7968531 crypto/x509: Unsigned X.509 Certificates support
++ python3 boringssl-sm2mlkem/scripts/apply_patch.py work/applycheck-chromium-stable --dry-run
+Matched: chromium-stable 7968531b8f882e3ab4c38fac8d8674231f40442e
+Preflight OK: 0001-sm2-ec.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Dry-run only: no files or commits changed.
++ python3 boringssl-sm2mlkem/scripts/apply_patch.py work/applycheck-chromium-stable
+Matched: chromium-stable 7968531b8f882e3ab4c38fac8d8674231f40442e
+Preflight OK: 0001-sm2-ec.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Applying: Add internal fixed SM2 curve using generic EC Montgomery method
+Applying: Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+Applied: 51304f0dfe69b001b95b549ddadf66b62095f05d
+++ git -C work/applycheck-chromium-stable rev-parse 'HEAD^{tree}'
+++ git -C work/boringssl-chromium-stable rev-parse 'HEAD^{tree}'
++ test 5d0780aedee1da7312f6554122f21b3921c01fd8 = 5d0780aedee1da7312f6554122f21b3921c01fd8

@@ -1,0 +1,509 @@
++ git -C work/boringssl-main show --no-patch --format=fuller f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+commit f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+Author:     Adam Langley <agl@imperialviolet.org>
+AuthorDate: Wed Dec 23 21:56:37 2026 +0000
+Commit:     boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com <boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com>
+CommitDate: Fri Dec 25 13:49:46 2026 -0800
+
+    service indicator: require 112-bit secrets and PRKs for KDFs.
+    
+    KDF secrets shorter than 112 bits are not approved. Also require at
+    least 112-bit secrets in CRYPTO_tls1_prf and
+    CRYPTO_tls13_hkdf_expand_label.
+    
+    Change-Id: I3b52ef235933078342f5c36a624647157d7cf7be
+    Reviewed-on: https://boringssl-review.googlesource.com/c/boringssl/+/108695
+    Reviewed-by: David Benjamin <davidben@google.com>
+    Auto-Submit: Adam Langley <agl@google.com>
+    Presubmit-BoringSSL-Verified: boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com <boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com>
+    Commit-Queue: David Benjamin <davidben@google.com>
++ git -C work/boringssl-main ls-tree --name-only f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3 -- crypto/fipsmodule/ec/ crypto/ec/ crypto/obj/ include/openssl/ec.h include/openssl/ssl.h include/openssl/mlkem.h ssl/ssl_key_share.cc ssl/internal.h ssl/extensions.cc ssl/ssl_lib.cc ssl/test/runner/
+crypto/ec/ec_asn1.cc
+crypto/ec/ec_derive.cc
+crypto/ec/hash_to_curve.cc
+crypto/ec/internal.h
+crypto/fipsmodule/ec/asm
+crypto/fipsmodule/ec/builtin_curves.h
+crypto/fipsmodule/ec/ec.cc.inc
+crypto/fipsmodule/ec/ec_key.cc.inc
+crypto/fipsmodule/ec/ec_montgomery.cc.inc
+crypto/fipsmodule/ec/ec_scalar_base_mult_tests.txt
+crypto/fipsmodule/ec/ec_scalar_inv_tests.txt
+crypto/fipsmodule/ec/ec_test.cc
+crypto/fipsmodule/ec/felem.cc.inc
+crypto/fipsmodule/ec/internal.h
+crypto/fipsmodule/ec/make_ec_scalar_base_mult_tests.go
+crypto/fipsmodule/ec/make_p256-nistz-tests.go
+crypto/fipsmodule/ec/make_p384-nistz-tests.go
+crypto/fipsmodule/ec/make_tables.go
+crypto/fipsmodule/ec/oct.cc.inc
+crypto/fipsmodule/ec/p256-nistz-table.h
+crypto/fipsmodule/ec/p256-nistz.cc.inc
+crypto/fipsmodule/ec/p256-nistz.h
+crypto/fipsmodule/ec/p256-nistz_test.cc
+crypto/fipsmodule/ec/p256-nistz_tests.txt
+crypto/fipsmodule/ec/p256.cc.inc
+crypto/fipsmodule/ec/p256_table.h
+crypto/fipsmodule/ec/p256_test.cc
+crypto/fipsmodule/ec/p384-nistz-table.h
+crypto/fipsmodule/ec/p384-nistz.cc.inc
+crypto/fipsmodule/ec/p384-nistz.h
+crypto/fipsmodule/ec/p384-nistz_test.cc
+crypto/fipsmodule/ec/p384-nistz_tests.txt
+crypto/fipsmodule/ec/scalar.cc.inc
+crypto/fipsmodule/ec/simple.cc.inc
+crypto/fipsmodule/ec/simple_mul.cc.inc
+crypto/fipsmodule/ec/util.cc.inc
+crypto/fipsmodule/ec/wnaf.cc.inc
+crypto/obj/README.md
+crypto/obj/obj.cc
+crypto/obj/obj_dat.h
+crypto/obj/obj_mac.num
+crypto/obj/obj_test.cc
+crypto/obj/obj_xref.cc
+crypto/obj/objects.go
+crypto/obj/objects.txt
+include/openssl/ec.h
+include/openssl/mlkem.h
+include/openssl/ssl.h
+ssl/extensions.cc
+ssl/internal.h
+ssl/ssl_key_share.cc
+ssl/ssl_lib.cc
+ssl/test/runner/alert.go
+ssl/test/runner/basic_tests.go
+ssl/test/runner/cbc_tests.go
+ssl/test/runner/cert_compression_tests.go
+ssl/test/runner/certificate_selection_tests.go
+ssl/test/runner/certificate_tests.go
+ssl/test/runner/certs.go
+ssl/test/runner/change_cipher_spec_tests.go
+ssl/test/runner/channel_id_key.pem
+ssl/test/runner/cipher_suite_tests.go
+ssl/test/runner/cipher_suites.go
+ssl/test/runner/common.go
+ssl/test/runner/compliance_policy_tests.go
+ssl/test/runner/conn.go
+ssl/test/runner/curve_tests.go
+ssl/test/runner/ddos_callback_tests.go
+ssl/test/runner/delegated_credential_tests.go
+ssl/test/runner/deterministic.go
+ssl/test/runner/dtls.go
+ssl/test/runner/dtls_tests.go
+ssl/test/runner/ecdsa_p256_key.pem
+ssl/test/runner/ecdsa_p384_key.pem
+ssl/test/runner/ecdsa_p521_key.pem
+ssl/test/runner/ech_tests.go
+ssl/test/runner/ed25519_key.pem
+ssl/test/runner/ems_tests.go
+ssl/test/runner/end_of_flight_tests.go
+ssl/test/runner/export_tests.go
+ssl/test/runner/extension_tests.go
+ssl/test/runner/extra_handshake_tests.go
+ssl/test/runner/fuzzer_mode.json
+ssl/test/runner/handshake_client.go
+ssl/test/runner/handshake_messages.go
+ssl/test/runner/handshake_server.go
+ssl/test/runner/hint_mismatch_tests.go
+ssl/test/runner/hint_trace.go
+ssl/test/runner/hint_trace_test.go
+ssl/test/runner/jdk11_workaround_tests.go
+ssl/test/runner/key_agreement.go
+ssl/test/runner/key_update_tests.go
+ssl/test/runner/key_usage_tests.go
+ssl/test/runner/mock_quic_transport.go
+ssl/test/runner/packet_adapter.go
+ssl/test/runner/pake_tests.go
+ssl/test/runner/peek_tests.go
+ssl/test/runner/per_message_tests.go
+ssl/test/runner/prf.go
+ssl/test/runner/psk_tests.go
+ssl/test/runner/raw_public_key_tests.go
+ssl/test/runner/recordingconn.go
+ssl/test/runner/renegotiation_tests.go
+ssl/test/runner/resumption_tests.go
+ssl/test/runner/rsa_1024_key.pem
+ssl/test/runner/rsa_2048_key.pem
+ssl/test/runner/runner.go
+ssl/test/runner/runner_test.go
+ssl/test/runner/server_padding_tests.go
+ssl/test/runner/sharding.go
+ssl/test/runner/shim_dispatcher.go
+ssl/test/runner/shim_ticket.go
+ssl/test/runner/sign.go
+ssl/test/runner/signature_algorithm_tests.go
+ssl/test/runner/spake2plus
+ssl/test/runner/state_machine_tests.go
+ssl/test/runner/ticket.go
+ssl/test/runner/tls.go
+ssl/test/runner/tls13_tests.go
+ssl/test/runner/trust_anchor_tests.go
+ssl/test/runner/version_tests.go
++ git -C work/boringssl-main ls-tree -r --name-only f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3 -- crypto/fipsmodule/ec crypto/ec crypto/obj ssl/test/runner
+crypto/ec/ec_asn1.cc
+crypto/ec/ec_derive.cc
+crypto/ec/hash_to_curve.cc
+crypto/ec/internal.h
+crypto/fipsmodule/ec/asm/p256-armv8-asm.pl
+crypto/fipsmodule/ec/asm/p256-x86_64-asm.pl
+crypto/fipsmodule/ec/asm/p256_beeu-armv8-asm.pl
+crypto/fipsmodule/ec/asm/p256_beeu-x86_64-asm.pl
+crypto/fipsmodule/ec/asm/p384-armv8-asm.pl
+crypto/fipsmodule/ec/asm/p384-x86_64-asm.pl
+crypto/fipsmodule/ec/builtin_curves.h
+crypto/fipsmodule/ec/ec.cc.inc
+crypto/fipsmodule/ec/ec_key.cc.inc
+crypto/fipsmodule/ec/ec_montgomery.cc.inc
+crypto/fipsmodule/ec/ec_scalar_base_mult_tests.txt
+crypto/fipsmodule/ec/ec_scalar_inv_tests.txt
+crypto/fipsmodule/ec/ec_test.cc
+crypto/fipsmodule/ec/felem.cc.inc
+crypto/fipsmodule/ec/internal.h
+crypto/fipsmodule/ec/make_ec_scalar_base_mult_tests.go
+crypto/fipsmodule/ec/make_p256-nistz-tests.go
+crypto/fipsmodule/ec/make_p384-nistz-tests.go
+crypto/fipsmodule/ec/make_tables.go
+crypto/fipsmodule/ec/oct.cc.inc
+crypto/fipsmodule/ec/p256-nistz-table.h
+crypto/fipsmodule/ec/p256-nistz.cc.inc
+crypto/fipsmodule/ec/p256-nistz.h
+crypto/fipsmodule/ec/p256-nistz_test.cc
+crypto/fipsmodule/ec/p256-nistz_tests.txt
+crypto/fipsmodule/ec/p256.cc.inc
+crypto/fipsmodule/ec/p256_table.h
+crypto/fipsmodule/ec/p256_test.cc
+crypto/fipsmodule/ec/p384-nistz-table.h
+crypto/fipsmodule/ec/p384-nistz.cc.inc
+crypto/fipsmodule/ec/p384-nistz.h
+crypto/fipsmodule/ec/p384-nistz_test.cc
+crypto/fipsmodule/ec/p384-nistz_tests.txt
+crypto/fipsmodule/ec/scalar.cc.inc
+crypto/fipsmodule/ec/simple.cc.inc
+crypto/fipsmodule/ec/simple_mul.cc.inc
+crypto/fipsmodule/ec/util.cc.inc
+crypto/fipsmodule/ec/wnaf.cc.inc
+crypto/obj/README.md
+crypto/obj/obj.cc
+crypto/obj/obj_dat.h
+crypto/obj/obj_mac.num
+crypto/obj/obj_test.cc
+crypto/obj/obj_xref.cc
+crypto/obj/objects.go
+crypto/obj/objects.txt
+ssl/test/runner/alert.go
+ssl/test/runner/basic_tests.go
+ssl/test/runner/cbc_tests.go
+ssl/test/runner/cert_compression_tests.go
+ssl/test/runner/certificate_selection_tests.go
+ssl/test/runner/certificate_tests.go
+ssl/test/runner/certs.go
+ssl/test/runner/change_cipher_spec_tests.go
+ssl/test/runner/channel_id_key.pem
+ssl/test/runner/cipher_suite_tests.go
+ssl/test/runner/cipher_suites.go
+ssl/test/runner/common.go
+ssl/test/runner/compliance_policy_tests.go
+ssl/test/runner/conn.go
+ssl/test/runner/curve_tests.go
+ssl/test/runner/ddos_callback_tests.go
+ssl/test/runner/delegated_credential_tests.go
+ssl/test/runner/deterministic.go
+ssl/test/runner/dtls.go
+ssl/test/runner/dtls_tests.go
+ssl/test/runner/ecdsa_p256_key.pem
+ssl/test/runner/ecdsa_p384_key.pem
+ssl/test/runner/ecdsa_p521_key.pem
+ssl/test/runner/ech_tests.go
+ssl/test/runner/ed25519_key.pem
+ssl/test/runner/ems_tests.go
+ssl/test/runner/end_of_flight_tests.go
+ssl/test/runner/export_tests.go
+ssl/test/runner/extension_tests.go
+ssl/test/runner/extra_handshake_tests.go
+ssl/test/runner/fuzzer_mode.json
+ssl/test/runner/handshake_client.go
+ssl/test/runner/handshake_messages.go
+ssl/test/runner/handshake_server.go
+ssl/test/runner/hint_mismatch_tests.go
+ssl/test/runner/hint_trace.go
+ssl/test/runner/hint_trace_test.go
+ssl/test/runner/jdk11_workaround_tests.go
+ssl/test/runner/key_agreement.go
+ssl/test/runner/key_update_tests.go
+ssl/test/runner/key_usage_tests.go
+ssl/test/runner/mock_quic_transport.go
+ssl/test/runner/packet_adapter.go
+ssl/test/runner/pake_tests.go
+ssl/test/runner/peek_tests.go
+ssl/test/runner/per_message_tests.go
+ssl/test/runner/prf.go
+ssl/test/runner/psk_tests.go
+ssl/test/runner/raw_public_key_tests.go
+ssl/test/runner/recordingconn.go
+ssl/test/runner/renegotiation_tests.go
+ssl/test/runner/resumption_tests.go
+ssl/test/runner/rsa_1024_key.pem
+ssl/test/runner/rsa_2048_key.pem
+ssl/test/runner/runner.go
+ssl/test/runner/runner_test.go
+ssl/test/runner/server_padding_tests.go
+ssl/test/runner/sharding.go
+ssl/test/runner/shim_dispatcher.go
+ssl/test/runner/shim_ticket.go
+ssl/test/runner/sign.go
+ssl/test/runner/signature_algorithm_tests.go
+ssl/test/runner/spake2plus/spake2plus.go
+ssl/test/runner/spake2plus/spake2plus_test.go
+ssl/test/runner/state_machine_tests.go
+ssl/test/runner/ticket.go
+ssl/test/runner/tls.go
+ssl/test/runner/tls13_tests.go
+ssl/test/runner/trust_anchor_tests.go
+ssl/test/runner/version_tests.go
++ git -C work/boringssl-main grep -n SSL_GROUP_X25519_MLKEM768 f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3 --
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ssl.h:2728:#define SSL_GROUP_X25519_MLKEM768 0x11ec
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ssl_deprecated.h:877:  //         SSL_GROUP_X25519_MLKEM768, SSL_GROUP_MLKEM1024,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:rust/bssl-tls/src/config.rs:87:        X25519Mlkem768 = bssl_sys::SSL_GROUP_X25519_MLKEM768 as u16,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/extensions.cc:110:  return id == SSL_GROUP_X25519_MLKEM768 || id == SSL_GROUP_MLKEM1024;
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:199:  uint16_t GroupID() const override { return SSL_GROUP_X25519_MLKEM768; }
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:352:    {NID_X25519MLKEM768, SSL_GROUP_X25519_MLKEM768, "X25519MLKEM768", ""},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:365:      SSL_GROUP_X25519_MLKEM768,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:383:    case SSL_GROUP_X25519_MLKEM768:
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_lib.cc:3636:  static const uint16_t kGroups[] = {SSL_GROUP_X25519_MLKEM768,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_lib.cc:3669:  static const uint16_t kGroups[] = {SSL_GROUP_X25519_MLKEM768,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:525:        {SSL_GROUP_SECP256R1, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:533:        {SSL_GROUP_MLKEM1024, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:714:  const uint16_t kDefaults[] = {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_X25519,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:791:          {SSL_GROUP_X25519, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:803:          {SSL_GROUP_X25519, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:816:          {SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:821:          {SSL_GROUP_X25519, SSL_GROUP_SECP256R1, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:822:          {SSL_GROUP_X25519, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:827:          {SSL_GROUP_X25519, SSL_GROUP_SECP256R1, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:828:          {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_X25519},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:833:          {SSL_GROUP_X25519, SSL_GROUP_SECP256R1, SSL_GROUP_X25519_MLKEM768,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:835:          {SSL_GROUP_X25519, SSL_GROUP_SECP256R1, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:840:          {SSL_GROUP_X25519, SSL_GROUP_SECP256R1, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:841:          {SSL_GROUP_X25519, SSL_GROUP_SECP256R1, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:846:          {SSL_GROUP_X25519, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:847:          {SSL_GROUP_X25519, SSL_GROUP_SECP256R1, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:894:  const uint16_t kGroups1[] = {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_X25519};
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:895:  const uint16_t kKeyShares[] = {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_X25519};
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:906:  const uint16_t kGroups2[] = {SSL_GROUP_MLKEM1024, SSL_GROUP_X25519_MLKEM768,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:925:      SSL_GROUP_X25519_MLKEM768,  //
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:932:  std::vector<uint16_t> kDefaultKeyShares = {SSL_GROUP_X25519_MLKEM768,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:957:          {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_MLKEM1024},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:958:          {SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:962:          {SSL_GROUP_X25519, SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:965:          {SSL_GROUP_X25519_MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:2224:          {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_MLKEM1024},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:2230:          {SSL_GROUP_SECP256R1, SSL_GROUP_X25519_MLKEM768, SSL_GROUP_MLKEM1024},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:2236:          {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_MLKEM1024, SSL_GROUP_SECP256R1},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:2242:          {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_MLKEM1024},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:2267:  const uint16_t kDefaultGroups[] = {SSL_GROUP_X25519_MLKEM768,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:10936:  static const uint16_t kDuplicateIDs[] = {SSL_GROUP_X25519_MLKEM768,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/fuzzer.h:410:        SSL_GROUP_X25519_MLKEM768, SSL_GROUP_MLKEM1024, SSL_GROUP_X25519,
++ git -C work/boringssl-main grep -n -E 'X25519MLKEM768|X25519Mlkem768|CurveX25519MLKEM768' f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3 -- ssl include/openssl crypto/obj
++ head -300
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/obj/obj_dat.h:1304:    "X25519MLKEM768\0"
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/obj/obj_dat.h:2302:    {20751 /* sn: "X25519MLKEM768" */, 20751 /* ln: "X25519MLKEM768" */},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/obj/obj_dat.h:3285:    BuiltinASN1Object(NID_X25519MLKEM768, 0, {}),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/obj/obj_dat.h:3502:    965 /* X25519MLKEM768 */,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/obj/obj_dat.h:4396:    965 /* X25519MLKEM768 */,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/obj/obj_mac.num:955:X25519MLKEM768		965
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/obj/objects.txt:1346: : X25519MLKEM768
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/nid.h:5478:#define SN_X25519MLKEM768 "X25519MLKEM768"
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/nid.h:5479:#define NID_X25519MLKEM768 965
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ssl_deprecated.h:853:  //   * X25519MLKEM768 or ML-KEM-1024, or P-256 or P-384 for key agreement,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ssl_deprecated.h:854:  //     selecting X25519MLKEM768 or ML-KEM-1024 based on client preference.
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:195:class X25519MLKEM768KeyShare : public SSLKeyShare {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:197:  X25519MLKEM768KeyShare() {}
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:352:    {NID_X25519MLKEM768, SSL_GROUP_X25519_MLKEM768, "X25519MLKEM768", ""},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:384:      return MakeUnique<X25519MLKEM768KeyShare>();
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:524:        "P-256:X25519MLKEM768",
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_test.cc:532:        "MLKEM1024:X25519MLKEM768",
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/common.go:265:	CurveX25519MLKEM768 CurveID = 0x11ec
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/common.go:2350:var defaultCurvePreferences = []CurveID{CurveX25519MLKEM768, CurveMLKEM1024, CurveX25519, CurveP256, CurveP384, CurveP521}
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/compliance_policy_tests.go:158:			case CurveX25519MLKEM768, CurveMLKEM1024:
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/compliance_policy_tests.go:247:		// For FIPS 202609 as a server, X25519MLKEM768 and MLKEM1024 form an
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/compliance_policy_tests.go:254:			name:     "Compliance-fips-202609-" + protocol.String() + "-Equipreference-PrefersX25519MLKEM768",
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/compliance_policy_tests.go:258:				CurvePreferences: []CurveID{CurveP256, CurveP384, CurveX25519MLKEM768, CurveMLKEM1024},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/compliance_policy_tests.go:265:				curveID: CurveX25519MLKEM768,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/compliance_policy_tests.go:276:				CurvePreferences: []CurveID{CurveP256, CurveP384, CurveMLKEM1024, CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/curve_tests.go:30:	{"X25519MLKEM768", CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/curve_tests.go:43:	return r == CurveX25519MLKEM768 || r == CurveMLKEM1024
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/curve_tests.go:51:	return r == CurveX25519 || r == CurveX25519MLKEM768
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/curve_tests.go:589:			CurvePreferences: []CurveID{CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/curve_tests.go:669:			otherMLKEM = CurveX25519MLKEM768
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/curve_tests.go:692:			CurvePreferences: []CurveID{CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/curve_tests.go:693:			DefaultCurves:    []CurveID{CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/curve_tests.go:696:			"-expect-curve-id", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/curve_tests.go:712:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/curve_tests.go:775:			CurvePreferences: []CurveID{CurveX25519, CurveMLKEM1024, CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/curve_tests.go:780:			flagInts("-curves", []CurveID{CurveX25519MLKEM768, CurveMLKEM1024, CurveX25519})...),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:654:						CurvePreferences: []CurveID{CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:693:						"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:707:						CurvePreferences: []CurveID{CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:737:					flags:           slices.Concat(flags, []string{"-mtu", "512", "-curves", strconv.Itoa(int(CurveX25519MLKEM768))}),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:747:						CurvePreferences: []CurveID{CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:777:					flags:           slices.Concat(flags, []string{"-mtu", "512", "-curves", strconv.Itoa(int(CurveX25519MLKEM768))}),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:787:						CurvePreferences: []CurveID{CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:824:					flags:           slices.Concat(flags, []string{"-mtu", "512", "-curves", strconv.Itoa(int(CurveX25519MLKEM768))}),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:953:						CurvePreferences: []CurveID{CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:973:					flags: slices.Concat(flags, []string{"-mtu", "512", "-curves", strconv.Itoa(int(CurveX25519MLKEM768))}),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:983:						CurvePreferences: []CurveID{CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:1004:					flags: slices.Concat(flags, []string{"-mtu", "256", "-curves", strconv.Itoa(int(CurveX25519MLKEM768))}),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/dtls_tests.go:1194:					flags:           slices.Concat(flags, []string{"-mtu", "512", "-curves", strconv.Itoa(int(CurveX25519MLKEM768))}),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/key_agreement.go:516:	case CurveX25519MLKEM768:
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:172:				ExpectedKeyShares: []CurveID{CurveX25519, CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:177:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:181:			"-key-shares", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:198:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:214:				ExpectedKeyShares: []CurveID{CurveX25519MLKEM768, CurveP256},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:219:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:222:			"-key-shares", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:237:				ExpectedKeyShares: []CurveID{CurveX25519MLKEM768, CurveP256},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:245:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:247:			"-key-shares", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:265:					CurveX25519MLKEM768,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:275:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:281:			"-key-shares", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:306:			CurvePreferences: []CurveID{CurveX25519MLKEM768, CurveX25519},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:315:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:316:			"-server-supported-groups-hint", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:333:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:347:			CurvePreferences: []CurveID{CurveX25519MLKEM768, CurveMLKEM1024},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:351:				ExpectedKeyShares: []CurveID{CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:355:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:358:			"-server-supported-groups-hint", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:368:			CurvePreferences: []CurveID{CurveX25519MLKEM768, CurveMLKEM1024},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:372:				ExpectedKeyShares: []CurveID{CurveX25519MLKEM768},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:376:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:379:			"-server-supported-groups-hint", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:393:				ExpectedKeyShares: []CurveID{CurveX25519MLKEM768, CurveX25519},
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:398:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:400:			"-key-shares", strconv.Itoa(int(CurveX25519MLKEM768)),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/test/runner/tls13_tests.go:422:			"-curves", strconv.Itoa(int(CurveX25519MLKEM768)),
++ git -C work/boringssl-main grep -n -E 'is_post_quantum_group|DefaultSupportedGroupIds|NamedGroup\>|kNamedGroups|SSLKeyShare::Create|SSL_MAX.*GROUP|SSL_MAX.*CURVE' f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3 -- ssl include/openssl
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ssl.h:2711:// NamedGroup values, which define Diffie-Hellman groups.
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/extensions.cc:109:static bool is_post_quantum_group(uint16_t id) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/extensions.cc:234:        is_post_quantum_group(candidate_group)) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/extensions.cc:261:  if (is_post_quantum_group(group_id) &&
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/extensions.cc:2456:      if (is_post_quantum_group(default_key_shares[0]) ==
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/extensions.cc:2457:          is_post_quantum_group(supported_group_list[i])) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/extensions.cc:2487:    UniquePtr<SSLKeyShare> key_share = SSLKeyShare::Create(group_id);
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/extensions.cc:2753:    if (is_post_quantum_group(group) && hs->max_version < TLS1_3_VERSION) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:59:  for (const NamedGroup &g : NamedGroups()) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handshake_client.cc:1464:        SSLKeyShare::Create(hs->new_session->group_id);
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handshake_server.cc:1001:          SSLKeyShare::Create(hs->new_session->group_id);
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/internal.h:945:struct NamedGroup {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/internal.h:952:Span<const NamedGroup> NamedGroups();
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/internal.h:957:// DefaultSupportedGroupIds returns the list of IDs for the default groups that
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/internal.h:959:Span<const uint16_t> DefaultSupportedGroupIds();
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:347:constexpr NamedGroup kNamedGroups[] = {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:356:static_assert(std::size(kNamedGroups) == kNumNamedGroups,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:357:              "kNamedGroups size mismatch");
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:361:Span<const NamedGroup> NamedGroups() { return kNamedGroups; }
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:363:Span<const uint16_t> DefaultSupportedGroupIds() {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:364:  static const uint16_t kDefaultSupportedGroupIds[] = {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:370:  return Span(kDefaultSupportedGroupIds);
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:373:UniquePtr<SSLKeyShare> SSLKeyShare::Create(uint16_t group_id) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:393:  for (const auto &group : kNamedGroups) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:404:  for (const auto &group : kNamedGroups) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:420:  for (const auto &group : kNamedGroups) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:433:  for (const auto &group : kNamedGroups) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:442:  return GetAllNames(out, max_out, Span<const char *const>(), &NamedGroup::name,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:443:                     Span(kNamedGroups));
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_lib.cc:426:  if (!ret->supported_group_list.CopyFrom(DefaultSupportedGroupIds())) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_lib.cc:1929:                                         ? DefaultSupportedGroupIds()
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_lib.cc:2055:    return out_group_ids->CopyFrom(DefaultSupportedGroupIds());
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/tls13_server.cc:124:    UniquePtr<SSLKeyShare> key_share = SSLKeyShare::Create(group_id);
++ git -C work/boringssl-main grep -n -E 'class ECKeyShare|bool Generate\(|bool Encap\(|bool Decap\(|Serialize\(|Deserialize\(' f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3 -- ssl/ssl_key_share.cc
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:41:class ECKeyShare : public SSLKeyShare {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:48:  bool Generate(CBB *out) override {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:70:  bool Encap(CBB *out_ciphertext, Array<uint8_t> *out_secret,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:78:  bool Decap(Array<uint8_t> *out_secret, uint8_t *out_alert,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:144:  bool Generate(CBB *out) override {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:150:  bool Encap(CBB *out_ciphertext, Array<uint8_t> *out_secret,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:158:  bool Decap(Array<uint8_t> *out_secret, uint8_t *out_alert,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:201:  bool Generate(CBB *out) override {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:217:  bool Encap(CBB *out_ciphertext, Array<uint8_t> *out_secret,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:257:  bool Decap(Array<uint8_t> *out_secret, uint8_t *out_alert,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:294:  bool Generate(CBB *out_public_key) override {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:301:  bool Encap(CBB *out_ciphertext, Array<uint8_t> *out_secret,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/ssl_key_share.cc:325:  bool Decap(Array<uint8_t> *out_secret, uint8_t *out_alert,
++ git -C work/boringssl-main grep -n -E 'EC_group_p256|ec_GFp_mont_method|EC_GROUP_new_curve_GFp|ec_group_new|a_is_minus3' f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3 -- crypto/fipsmodule/ec crypto/ec include/openssl/ec.h
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/ec/ec_asn1.cc:47:      EC_group_p256(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/ec/hash_to_curve.cc:232:  assert(group->a_is_minus3);
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/ec/hash_to_curve.cc:285:  assert(group->a_is_minus3);
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec.cc.inc:58:  group->a_is_minus3 = true;
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec.cc.inc:90:DEFINE_METHOD_FUNCTION(EC_GROUP, EC_group_p256) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec.cc.inc:179:EC_GROUP *EC_GROUP_new_curve_GFp(const BIGNUM *p, const BIGNUM *a,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec.cc.inc:222:    // `EC_GROUP_new_curve_GFp` and may only used once on each group.
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec.cc.inc:223:    // `generator` must have been created from `EC_GROUP_new_curve_GFp`, not a
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec.cc.inc:263:  // `raw.Z` was set to 1 by `EC_GROUP_new_curve_GFp`.
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec.cc.inc:273:      return (EC_GROUP *)EC_group_p256();
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_montgomery.cc.inc:221:  if (group->a_is_minus3) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:335:      EC_GROUP_new_curve_GFp(p.get(), a.get(), b.get(), ctx.get()));
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:369:      EC_GROUP_new_curve_GFp(p.get(), a.get(), b.get(), ctx.get()));
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:383:      EC_GROUP_new_curve_GFp(p.get(), a.get(), b.get(), ctx.get()));
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:405:      EC_GROUP_new_curve_GFp(p.get(), a.get(), b.get(), ctx.get()));
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:422:      EC_GROUP_new_curve_GFp(p.get(), a.get(), b.get(), nullptr));
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:444:                                     EC_GROUP_get0_generator(EC_group_p256())));
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:478:  EXPECT_FALSE(EC_KEY_set_group(key.get(), EC_group_p256()));
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:482:                                     EC_GROUP_get0_generator(EC_group_p256())));
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:523:      EC_GROUP_new_curve_GFp(p.get(), a.get(), b.get(), nullptr));
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1040:    return EC_group_p256();
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1258:      {EC_group_p256(), HexToBytes(""),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1264:      {EC_group_p256(), HexToBytes("123456"),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1270:      {EC_group_p256(), HexToBytes("00000000000000000000000000000000"),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1276:      {EC_group_p256(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1337:      {&EC_hash_to_curve_p256_xmd_sha256_sswu, EC_group_p256(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1343:      {&EC_hash_to_curve_p256_xmd_sha256_sswu, EC_group_p256(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1349:      {&EC_hash_to_curve_p256_xmd_sha256_sswu, EC_group_p256(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1355:      {&EC_hash_to_curve_p256_xmd_sha256_sswu, EC_group_p256(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1364:      {&EC_hash_to_curve_p256_xmd_sha256_sswu, EC_group_p256(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1463:      {&EC_encode_to_curve_p256_xmd_sha256_sswu, EC_group_p256(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1469:      {&EC_encode_to_curve_p256_xmd_sha256_sswu, EC_group_p256(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1475:      {&EC_encode_to_curve_p256_xmd_sha256_sswu, EC_group_p256(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1481:      {&EC_encode_to_curve_p256_xmd_sha256_sswu, EC_group_p256(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1490:      {&EC_encode_to_curve_p256_xmd_sha256_sswu, EC_group_p256(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1620:  const EC_GROUP *group = EC_group_p256();
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1637:  EXPECT_FALSE(EC_wpa3_sae_hash_to_curve_p256(EC_group_p256(), point_p384.get(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1662:  const EC_GROUP *group = EC_group_p256();
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/ec_test.cc:1715:  EXPECT_FALSE(EC_wpa3_sae_hunt_and_peck_p256(EC_group_p256(), point_p384.get(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/internal.h:628:  // a_is_minus3 is whether `a` is -3 mod `field`. Point arithmetic is optimized
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/internal.h:630:  bool a_is_minus3;
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/internal.h:653:EC_GROUP *ec_group_new(const EC_METHOD *meth, const BIGNUM *p, const BIGNUM *a,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/p256-nistz_test.cc:232:  const EC_GROUP *group = EC_group_p256();
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/simple.cc.inc:70:  group->a_is_minus3 = (0 == BN_cmp(tmp, &group->field.N));
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:crypto/fipsmodule/ec/simple.cc.inc:138:  if (group->a_is_minus3) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ec.h:55:// BoringSSL, only custom `EC_GROUP`s created by `EC_GROUP_new_curve_GFp`
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ec.h:65:// EC_group_p256 returns an `EC_GROUP` for P-256, also known as secp256r1 or
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ec.h:67:OPENSSL_EXPORT const EC_GROUP *EC_group_p256(void);
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ec.h:377:// `EC_GROUP_new_curve_GFp`. If `group` is static, it does nothing.
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ec.h:380:// `EC_GROUP`s constructed by `EC_GROUP_new_curve_GFp`. Callers that do not need
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ec.h:385:// was created by `EC_GROUP_new_curve_GFp`. If `group` is static, it simply
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ec.h:389:// `EC_GROUP`s constructed by `EC_GROUP_new_curve_GFp`. Callers that do not need
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ec.h:393:// EC_GROUP_new_curve_GFp creates a new, arbitrary elliptic curve group based
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ec.h:415:OPENSSL_EXPORT EC_GROUP *EC_GROUP_new_curve_GFp(const BIGNUM *p,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:include/openssl/ec.h:421:// objects returned by `EC_GROUP_new_curve_GFp` and may only be used once on
++ git -C work/boringssl-main grep -n -E 'ssl_key_share|key_share|key_exchange' f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3 -- ssl/handoff.cc
++ head -100
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:383:  if (hints->key_share_group_id != 0 && !hints->key_share_ciphertext.empty() &&
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:384:      !hints->key_share_secret.empty()) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:386:        !CBB_add_asn1_uint64(&child, hints->key_share_group_id) ||
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:387:        !CBB_add_asn1_octet_string(&child, hints->key_share_ciphertext.data(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:388:                                   hints->key_share_ciphertext.size()) ||
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:389:        !CBB_add_asn1_octet_string(&child, hints->key_share_secret.data(),
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:390:                                   hints->key_share_secret.size())) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:502:  CBS cbs, seq, server_random_tls13, key_share, signature_hint, psk,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:504:  int has_server_random_tls13, has_key_share, has_signature_hint, has_psk,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:510:      !CBS_get_optional_asn1(&seq, &key_share, &has_key_share,
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:536:  if (has_key_share) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:539:    if (!CBS_get_asn1_uint64(&key_share, &group_id) ||  //
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:541:        !CBS_get_asn1(&key_share, &ciphertext, CBS_ASN1_OCTETSTRING) ||
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:542:        !hints_obj->key_share_ciphertext.CopyFrom(ciphertext) ||
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:543:        !CBS_get_asn1(&key_share, &secret, CBS_ASN1_OCTETSTRING) ||
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:544:        !hints_obj->key_share_secret.CopyFrom(secret)) {
+f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3:ssl/handoff.cc:548:    hints_obj->key_share_group_id = static_cast<uint16_t>(group_id);

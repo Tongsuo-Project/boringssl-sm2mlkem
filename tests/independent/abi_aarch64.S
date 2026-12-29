@@ -1,0 +1,111 @@
+// Test-only AAPCS64 ABI probe for a 3-argument primitive.
+// Native execution required for a definitive result. x18 is platform-
+// reserved on Darwin/Windows and is intentionally never touched.
+.text
+.globl sm2_abi_probe
+.type sm2_abi_probe,%function
+sm2_abi_probe:
+    stp x29,x30,[sp,#-160]!
+    stp x19,x20,[sp,#16]
+    stp x21,x22,[sp,#32]
+    stp x23,x24,[sp,#48]
+    stp x25,x26,[sp,#64]
+    stp x27,x28,[sp,#80]
+    stp d8,d9,[sp,#96]
+    stp d10,d11,[sp,#112]
+    stp d12,d13,[sp,#128]
+    stp d14,d15,[sp,#144]
+    mov x16,x0
+    mov x0,x1
+    mov x1,x2
+    mov x2,x3
+    mov x19,#0x119
+    mov x20,#0x120
+    mov x21,#0x121
+    mov x22,#0x122
+    mov x23,#0x123
+    mov x24,#0x124
+    mov x25,#0x125
+    mov x26,#0x126
+    mov x27,#0x127
+    mov x28,#0x128
+    mov x29,#0x129
+    mov x9,#0x108
+    fmov d8,x9
+    mov x9,#0x109
+    fmov d9,x9
+    mov x9,#0x110
+    fmov d10,x9
+    mov x9,#0x111
+    fmov d11,x9
+    mov x9,#0x112
+    fmov d12,x9
+    mov x9,#0x113
+    fmov d13,x9
+    mov x9,#0x114
+    fmov d14,x9
+    mov x9,#0x115
+    fmov d15,x9
+    blr x16
+    mov w0,#0
+    cmp x19,#0x119
+    b.ne .Ldone
+    cmp x20,#0x120
+    b.ne .Ldone
+    cmp x21,#0x121
+    b.ne .Ldone
+    cmp x22,#0x122
+    b.ne .Ldone
+    cmp x23,#0x123
+    b.ne .Ldone
+    cmp x24,#0x124
+    b.ne .Ldone
+    cmp x25,#0x125
+    b.ne .Ldone
+    cmp x26,#0x126
+    b.ne .Ldone
+    cmp x27,#0x127
+    b.ne .Ldone
+    cmp x28,#0x128
+    b.ne .Ldone
+    cmp x29,#0x129
+    b.ne .Ldone
+    fmov x9,d8
+    cmp x9,#0x108
+    b.ne .Ldone
+    fmov x9,d9
+    cmp x9,#0x109
+    b.ne .Ldone
+    fmov x9,d10
+    cmp x9,#0x110
+    b.ne .Ldone
+    fmov x9,d11
+    cmp x9,#0x111
+    b.ne .Ldone
+    fmov x9,d12
+    cmp x9,#0x112
+    b.ne .Ldone
+    fmov x9,d13
+    cmp x9,#0x113
+    b.ne .Ldone
+    fmov x9,d14
+    cmp x9,#0x114
+    b.ne .Ldone
+    fmov x9,d15
+    cmp x9,#0x115
+    b.ne .Ldone
+    mov w0,#1
+.Ldone:
+    ldp d14,d15,[sp,#144]
+    ldp d12,d13,[sp,#128]
+    ldp d10,d11,[sp,#112]
+    ldp d8,d9,[sp,#96]
+    ldp x27,x28,[sp,#80]
+    ldp x25,x26,[sp,#64]
+    ldp x23,x24,[sp,#48]
+    ldp x21,x22,[sp,#32]
+    ldp x19,x20,[sp,#16]
+    ldp x29,x30,[sp],#160
+    ret
+.size sm2_abi_probe,.-sm2_abi_probe
+.section .note.GNU-stack,"",%progbits

@@ -1,0 +1,6 @@
+/path/to/build-workspace/sm2-native-optimized/patches/main-complete/0001-Add-internal-SM2-curve-using-generic-Montgomery-EC.patch
+/path/to/build-workspace/sm2-native-optimized/patches/main-complete/0002-Add-opt-in-TLS-1.3-curveSM2MLKEM768-key-agreement.patch
+/path/to/build-workspace/sm2-native-optimized/patches/main-complete/0003-Add-SM2-specific-constant-time-fixed-generator-table.patch
+/path/to/build-workspace/sm2-native-optimized/patches/main-complete/0004-Use-signed-width-7-SM2-positional-generator-multipli.patch
+/path/to/build-workspace/sm2-native-optimized/patches/main-complete/0005-Use-SM2-specific-native-Montgomery-and-point-kernels.patch
+/path/to/build-workspace/sm2-native-optimized/patches/main-complete/0006-Reduce-SM2-scalar-windows-with-proved-signed-radix-6.patch

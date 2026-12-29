@@ -1,0 +1,31 @@
++ command -v go
+/usr/bin/go
++ file /usr/bin/go
+/usr/bin/go: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=dc51a0c6aba25f9f00f1b088f5b38c9c7d5c15e0, for GNU/Linux 3.2.0, stripped
++ head -20
++ find /opt /usr/local /home/build-user -type f -name go -print
++ python3 -m pip install --disable-pip-version-check --no-input --cert /opt/codex/browser-runtime/acs-proxy-ca-bundle.pem clang-format
+Defaulting to user installation because normal site-packages is not writeable
+Collecting clang-format
+  Using cached clang_format-23.1.8-py2.py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.7 kB)
+Using cached clang_format-23.1.8-py2.py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+Installing collected packages: clang-format
+Successfully installed clang-format-23.1.8
++ curl --cacert /opt/codex/browser-runtime/acs-proxy-ca-bundle.pem -I --max-time 15 https://go.dev/dl/go1.25.5.linux-amd64.tar.gz
++ head -25
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:03 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:04 --:--:--     0
+HTTP/1.1 200 OK
+date: Tue, 29 Dec 2026 06:02:44 GMT
+
+HTTP/2 302 
+content-type: text/html; charset=utf-8
+content-security-policy: connect-src 'self' www.google-analytics.com stats.g.doubleclick.net ; default-src 'self' ; font-src 'self' fonts.googleapis.com fonts.gstatic.com data: ; frame-ancestors 'self' ; frame-src 'self' www.google.com feedback.googleusercontent.com www.googletagmanager.com scone-pa.clients6.google.com www.youtube.com player.vimeo.com ; img-src 'self' www.google.com www.google-analytics.com ssl.gstatic.com www.gstatic.com gstatic.com data: * ; object-src 'none' ; script-src 'self' 'sha256-n6OdwTrm52KqKm6aHYgD0TFUdMgww4a0GQlIAVrMzck=' 'sha256-4ryYrf7Y5daLOBv0CpYtyBIcJPZkRD2eBPdfqsN3r1M=' 'sha256-sVKX08+SqOmnWhiySYk3xC7RDUgKyAkmbXV2GWts4fo=' www.google.com apis.google.com www.gstatic.com gstatic.com support.google.com www.googletagmanager.com www.google-analytics.com ssl.google-analytics.com tagmanager.google.com ; style-src 'self' 'unsafe-inline' fonts.googleapis.com feedback.googleusercontent.com www.gstatic.com gstatic.com tagmanager.google.com ;
+location: https://dl.google.com/go/go1.25.5.linux-amd64.tar.gz
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-cloud-trace-context: cfe5b2e4004bc5bbbe96d3643face990
+date: Tue, 29 Dec 2026 06:02:45 GMT
+server: envoy
+x-envoy-upstream-service-time: 290
+

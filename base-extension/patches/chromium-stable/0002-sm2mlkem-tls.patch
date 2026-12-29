@@ -1,0 +1,801 @@
+From d85e37fb9c854c6fd41ba9ae029790301e3c06c9 Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Tue, 29 Dec 2026 14:13:52 +0800
+Subject: [PATCH] Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+
+---
+ crypto/obj/obj_dat.h             |   5 +-
+ crypto/obj/obj_mac.num           |   1 +
+ crypto/obj/objects.txt           |   1 +
+ include/openssl/nid.h            |   3 +
+ include/openssl/ssl.h            |   2 +
+ ssl/extensions.cc                |  58 ++++++++++++---
+ ssl/handoff.cc                   |   4 +
+ ssl/internal.h                   |   2 +-
+ ssl/ssl_key_share.cc             | 124 ++++++++++++++++++++++++++++++-
+ ssl/ssl_test.cc                  |  59 +++++++++++++++
+ ssl/test/fuzzer.h                |   5 +-
+ ssl/test/runner/common.go        |   1 +
+ ssl/test/runner/curve_tests.go   |   2 +-
+ ssl/test/runner/key_agreement.go |  66 ++++++++++++++++
+ ssl/test/runner/tls13_tests.go   | 118 +++++++++++++++++++++++++++++
+ ssl/tls13_server.cc              |  17 +++++
+ 16 files changed, 452 insertions(+), 16 deletions(-)
+
+diff --git a/crypto/obj/obj_dat.h b/crypto/obj/obj_dat.h
+index 2eb836c..fabff6b 100644
+--- a/crypto/obj/obj_dat.h
++++ b/crypto/obj/obj_dat.h
+@@ -16,7 +16,7 @@
+ 
+ 
+ BSSL_NAMESPACE_BEGIN
+-#define NUM_NID 982
++#define NUM_NID 983
+ 
+ static const uint8_t kObjectData[] = {
+     /* NID_rsadsi */
+@@ -8895,6 +8895,7 @@ static const ASN1_OBJECT kObjects[NUM_NID] = {
+     {"rdna-unsigned", "rdna-unsigned", NID_rdna_unsigned, 8, &kObjectData[6300],
+      0},
+     {"sm2", "sm2", NID_sm2, 0, NULL, 0},
++    {"curveSM2MLKEM768", "curveSM2MLKEM768", NID_curveSM2MLKEM768, 0, NULL, 0},
+ };
+ 
+ static const uint16_t kNIDsInShortNameOrder[] = {
+@@ -9185,6 +9186,7 @@ static const uint16_t kNIDsInShortNameOrder[] = {
+     884 /* crossCertificatePair */,
+     806 /* cryptocom */,
+     805 /* cryptopro */,
++    982 /* curveSM2MLKEM768 */,
+     500 /* dITRedirect */,
+     451 /* dNSDomain */,
+     495 /* dSAQuality */,
+@@ -10154,6 +10156,7 @@ static const uint16_t kNIDsInLongNameOrder[] = {
+     884 /* crossCertificatePair */,
+     806 /* cryptocom */,
+     805 /* cryptopro */,
++    982 /* curveSM2MLKEM768 */,
+     500 /* dITRedirect */,
+     451 /* dNSDomain */,
+     495 /* dSAQuality */,
+diff --git a/crypto/obj/obj_mac.num b/crypto/obj/obj_mac.num
+index 091252d..8cd4ad0 100644
+--- a/crypto/obj/obj_mac.num
++++ b/crypto/obj/obj_mac.num
+@@ -968,3 +968,4 @@ pe_mtcCertificationAuthority_SHA256		978
+ alg_unsigned		979
+ rdna_unsigned		980
+ sm2		981
++curveSM2MLKEM768		982
+diff --git a/crypto/obj/objects.txt b/crypto/obj/objects.txt
+index a4ad69f..0695326 100644
+--- a/crypto/obj/objects.txt
++++ b/crypto/obj/objects.txt
+@@ -1384,3 +1384,4 @@ id-pkix 25 1 : rdna-unsigned
+ 
+ # Internal TLS-only curve identity (no corresponding OID).
+  : sm2
++ : curveSM2MLKEM768
+diff --git a/include/openssl/nid.h b/include/openssl/nid.h
+index 12a6cbf..8280a43 100644
+--- a/include/openssl/nid.h
++++ b/include/openssl/nid.h
+@@ -5565,6 +5565,9 @@ extern "C" {
+ #define SN_sm2 "sm2"
+ #define NID_sm2 981
+ 
++#define SN_curveSM2MLKEM768 "curveSM2MLKEM768"
++#define NID_curveSM2MLKEM768 982
++
+ 
+ #if defined(__cplusplus)
+ } /* extern C */
+diff --git a/include/openssl/ssl.h b/include/openssl/ssl.h
+index b5a149d..85c9645 100644
+--- a/include/openssl/ssl.h
++++ b/include/openssl/ssl.h
+@@ -2730,6 +2730,8 @@ OPENSSL_EXPORT size_t SSL_CTX_get_num_tickets(const SSL_CTX *ctx);
+ #define SSL_GROUP_SECP521R1 25
+ #define SSL_GROUP_X25519 29
+ #define SSL_GROUP_X25519_MLKEM768 0x11ec
++// Explicit opt-in, currently supported only in TLS 1.3 over TCP.
++#define SSL_GROUP_CURVESM2_MLKEM768 0x11ee
+ #define SSL_GROUP_MLKEM1024 0x0202
+ 
+ // SSL_CTX_set1_group_ids sets the preferred groups for `ctx` to `group_ids`.
+diff --git a/ssl/extensions.cc b/ssl/extensions.cc
+index 8d0b99f..cf67924 100644
+--- a/ssl/extensions.cc
++++ b/ssl/extensions.cc
+@@ -107,7 +107,15 @@ static bool tls1_check_duplicate_extensions(const CBS *cbs) {
+ }
+ 
+ static bool is_post_quantum_group(uint16_t id) {
+-  return id == SSL_GROUP_X25519_MLKEM768 || id == SSL_GROUP_MLKEM1024;
++  return id == SSL_GROUP_X25519_MLKEM768 || id == SSL_GROUP_MLKEM1024 ||
++         id == SSL_GROUP_CURVESM2_MLKEM768;
++}
++
++// curveSM2MLKEM768 is currently enabled only for TLS over TCP. Keep the
++// explicit group opt-in from accidentally extending to DTLS or QUIC.
++static bool is_group_allowed_for_transport(const SSLImpl *ssl, uint16_t id) {
++  return id != SSL_GROUP_CURVESM2_MLKEM768 ||
++         (!SSL_is_dtls(ssl) && !SSL_is_quic(ssl));
+ }
+ 
+ static bool is_post_quantum_sigalg(uint16_t sigalg) {
+@@ -230,8 +238,9 @@ bool tls1_get_shared_group(SSL_HANDSHAKE *hs, uint16_t *out_group_id) {
+     auto match_it = std::find(supp.begin(), supp.end(), candidate_group);
+     // Post-quantum key agreements don't fit in the u8-length-prefixed
+     // ECPoint field in TLS 1.2 and below.
+-    if (ssl_protocol_version(ssl) < TLS1_3_VERSION &&
+-        is_post_quantum_group(candidate_group)) {
++    if ((ssl_protocol_version(ssl) < TLS1_3_VERSION &&
++         is_post_quantum_group(candidate_group)) ||
++        !is_group_allowed_for_transport(ssl, candidate_group)) {
+       match_it = supp.end();
+     }
+     if (match_it != supp.end()) {
+@@ -258,6 +267,9 @@ bool tls1_get_shared_group(SSL_HANDSHAKE *hs, uint16_t *out_group_id) {
+ }
+ 
+ bool tls1_check_group_id(const SSL_HANDSHAKE *hs, uint16_t group_id) {
++  if (!is_group_allowed_for_transport(hs->ssl, group_id)) {
++    return false;
++  }
+   if (is_post_quantum_group(group_id) &&
+       ssl_protocol_version(hs->ssl) < TLS1_3_VERSION) {
+     // Post-quantum "groups" require TLS 1.3.
+@@ -2404,8 +2416,17 @@ bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id) {
+     return true;
+   }
+ 
+-  const Span<const uint16_t> supported_group_list =
+-      hs->config->supported_group_list;
++  Span<const uint16_t> supported_group_list = hs->config->supported_group_list;
++  InplaceVector<uint16_t, kNumNamedGroups> transport_groups;
++  if (SSL_is_dtls(ssl) || SSL_is_quic(ssl)) {
++    for (uint16_t group : supported_group_list) {
++      if (is_group_allowed_for_transport(ssl, group) &&
++          !transport_groups.TryPushBack(group)) {
++        return false;
++      }
++    }
++    supported_group_list = transport_groups;
++  }
+   if (supported_group_list.empty()) {
+     OPENSSL_PUT_ERROR(SSL, SSL_R_NO_GROUPS_SPECIFIED);
+     return false;
+@@ -2481,6 +2502,11 @@ bool ssl_setup_key_shares(SSL_HANDSHAKE *hs, uint16_t override_group_id) {
+ 
+   CBB key_exchange;
+   for (const uint16_t group_id : *selected_key_shares) {
++    // Explicitly configured key shares must also honor transport restrictions.
++    if (!is_group_allowed_for_transport(ssl, group_id)) {
++      OPENSSL_PUT_ERROR(SSL, SSL_R_WRONG_CURVE);
++      return false;
++    }
+     UniquePtr<SSLKeyShare> key_share = SSLKeyShare::Create(group_id);
+     if (key_share == nullptr ||                                    //
+         !CBB_add_u16(cbb.get(), group_id) ||                       //
+@@ -2550,7 +2576,12 @@ bool ssl_ext_key_share_parse_serverhello(SSL_HANDSHAKE *hs,
+     return false;
+   }
+   if (!(*key_share_it)->Decap(out_secret, out_alert, ciphertext)) {
+-    *out_alert = SSL_AD_INTERNAL_ERROR;
++    // The SM2 hybrid specification requires illegal_parameter for invalid
++    // peer key material. Preserve the new key share's explicit alert without
++    // changing the historic error policy for other groups.
++    if (group_id != SSL_GROUP_CURVESM2_MLKEM768) {
++      *out_alert = SSL_AD_INTERNAL_ERROR;
++    }
+     return false;
+   }
+ 
+@@ -2588,11 +2619,19 @@ bool ssl_ext_key_share_parse_clienthello(SSL_HANDSHAKE *hs, bool *out_found,
+     uint16_t id;
+     CBS peer_key_tmp;
+     if (!CBS_get_u16(&key_shares, &id) ||
+-        !CBS_get_u16_length_prefixed(&key_shares, &peer_key_tmp) ||
+-        CBS_len(&peer_key_tmp) == 0) {
++        !CBS_get_u16_length_prefixed(&key_shares, &peer_key_tmp)) {
+       OPENSSL_PUT_ERROR(SSL, SSL_R_DECODE_ERROR);
+       return false;
+     }
++    if (CBS_len(&peer_key_tmp) == 0) {
++      if (id == group_id && id == SSL_GROUP_CURVESM2_MLKEM768) {
++        OPENSSL_PUT_ERROR(SSL, SSL_R_BAD_ECPOINT);
++        *out_alert = SSL_AD_ILLEGAL_PARAMETER;
++      } else {
++        OPENSSL_PUT_ERROR(SSL, SSL_R_DECODE_ERROR);
++      }
++      return false;
++    }
+ 
+     if (id == group_id) {
+       if (CBS_len(&peer_key) != 0) {
+@@ -2747,7 +2786,8 @@ static bool ext_supported_groups_add_clienthello(const SSL_HANDSHAKE *hs,
+   }
+ 
+   for (uint16_t group : hs->config->supported_group_list) {
+-    if (is_post_quantum_group(group) && hs->max_version < TLS1_3_VERSION) {
++    if ((is_post_quantum_group(group) && hs->max_version < TLS1_3_VERSION) ||
++        !is_group_allowed_for_transport(ssl, group)) {
+       continue;
+     }
+     if (!CBB_add_u16(&groups_bytes, group)) {
+diff --git a/ssl/handoff.cc b/ssl/handoff.cc
+index b455ef1..a63d7b1 100644
+--- a/ssl/handoff.cc
++++ b/ssl/handoff.cc
+@@ -57,6 +57,10 @@ static bool serialize_features(CBB *out) {
+     return false;
+   }
+   for (const NamedGroup &g : NamedGroups()) {
++    // TLS-only SM2-MLKEM support does not yet extend to handshake hints.
++    if (g.group_id == SSL_GROUP_CURVESM2_MLKEM768) {
++      continue;
++    }
+     if (!CBB_add_u16(&groups, g.group_id)) {
+       return false;
+     }
+diff --git a/ssl/internal.h b/ssl/internal.h
+index bff133b..da83667 100644
+--- a/ssl/internal.h
++++ b/ssl/internal.h
+@@ -952,7 +952,7 @@ struct NamedGroup {
+ Span<const NamedGroup> NamedGroups();
+ 
+ // kNumNamedGroups is the number of supported groups.
+-constexpr size_t kNumNamedGroups = 6u;
++constexpr size_t kNumNamedGroups = 7u;
+ 
+ // DefaultSupportedGroupIds returns the list of IDs for the default groups that
+ // are supported when the caller hasn't explicitly configured supported groups.
+diff --git a/ssl/ssl_key_share.cc b/ssl/ssl_key_share.cc
+index 84394b2..3cf959f 100644
+--- a/ssl/ssl_key_share.cc
++++ b/ssl/ssl_key_share.cc
+@@ -32,6 +32,7 @@
+ #include <openssl/rand.h>
+ #include <openssl/span.h>
+ 
++#include "../crypto/fipsmodule/ec/internal.h"
+ #include "../crypto/internal.h"
+ #include "internal.h"
+ 
+@@ -41,8 +42,11 @@ namespace {
+ 
+ class ECKeyShare : public SSLKeyShare {
+  public:
+-  ECKeyShare(const EC_GROUP *group, uint16_t group_id)
+-      : group_(group), group_id_(group_id) {}
++  ECKeyShare(const EC_GROUP *group, uint16_t group_id,
++             uint8_t compute_failure_alert = SSL_AD_INTERNAL_ERROR)
++      : group_(group),
++        group_id_(group_id),
++        compute_failure_alert_(compute_failure_alert) {}
+ 
+   uint16_t GroupID() const override { return group_id_; }
+ 
+@@ -102,6 +106,7 @@ class ECKeyShare : public SSLKeyShare {
+                       private_key_.get(), /*ctx=*/nullptr) ||
+         !EC_POINT_get_affine_coordinates_GFp(group_, result.get(), x.get(),
+                                              nullptr, /*ctx=*/nullptr)) {
++      *out_alert = compute_failure_alert_;
+       return false;
+     }
+ 
+@@ -134,6 +139,7 @@ class ECKeyShare : public SSLKeyShare {
+   UniquePtr<BIGNUM> private_key_;
+   const EC_GROUP *const group_ = nullptr;
+   uint16_t group_id_;
++  const uint8_t compute_failure_alert_;
+ };
+ 
+ class X25519KeyShare : public SSLKeyShare {
+@@ -285,6 +291,117 @@ class X25519MLKEM768KeyShare : public SSLKeyShare {
+   MLKEM768_private_key mlkem_private_key_;
+ };
+ 
++// draft-yang-tls-hybrid-sm2-mlkem-04. Unlike X25519MLKEM768, the SM2
++// key share and shared secret precede the corresponding ML-KEM values.
++class SM2MLKEM768KeyShare : public SSLKeyShare {
++ public:
++  SM2MLKEM768KeyShare()
++      : ecdh_(EC_group_sm2(), SSL_GROUP_CURVESM2_MLKEM768,
++              SSL_AD_ILLEGAL_PARAMETER) {}
++
++  ~SM2MLKEM768KeyShare() override {
++    OPENSSL_cleanse(&mlkem_private_key_, sizeof(mlkem_private_key_));
++  }
++
++  uint16_t GroupID() const override { return SSL_GROUP_CURVESM2_MLKEM768; }
++
++  bool Generate(CBB *out) override {
++    if (!ecdh_.Generate(out)) {
++      return false;
++    }
++    uint8_t mlkem_public_key[MLKEM768_PUBLIC_KEY_BYTES];
++    MLKEM768_generate_key(mlkem_public_key, /*optional_out_seed=*/nullptr,
++                          &mlkem_private_key_);
++    return CBB_add_bytes(out, mlkem_public_key, sizeof(mlkem_public_key));
++  }
++
++  bool Encap(CBB *out_ciphertext, Array<uint8_t> *out_secret,
++             uint8_t *out_alert, Span<const uint8_t> peer_key) override {
++    *out_alert = SSL_AD_INTERNAL_ERROR;
++
++    if (peer_key.size() != kSM2PublicKeyBytes + MLKEM768_PUBLIC_KEY_BYTES) {
++      *out_alert = SSL_AD_ILLEGAL_PARAMETER;
++      OPENSSL_PUT_ERROR(SSL, SSL_R_BAD_ECPOINT);
++      return false;
++    }
++
++    MLKEM768_public_key peer_mlkem_pub;
++    CBS mlkem_cbs;
++    CBS_init(&mlkem_cbs, peer_key.data() + kSM2PublicKeyBytes,
++             MLKEM768_PUBLIC_KEY_BYTES);
++    if (!MLKEM768_parse_public_key(&peer_mlkem_pub, &mlkem_cbs)) {
++      *out_alert = SSL_AD_ILLEGAL_PARAMETER;
++      OPENSSL_PUT_ERROR(SSL, SSL_R_BAD_ECPOINT);
++      return false;
++    }
++
++    Array<uint8_t> ecdh_secret;
++    if (!ecdh_.Encap(out_ciphertext, &ecdh_secret, out_alert,
++                     peer_key.first(kSM2PublicKeyBytes))) {
++      return false;
++    }
++    *out_alert = SSL_AD_INTERNAL_ERROR;
++    Array<uint8_t> secret;
++    if (ecdh_secret.size() != kSM2SharedSecretBytes ||
++        !secret.InitForOverwrite(kSM2SharedSecretBytes +
++                                 MLKEM_SHARED_SECRET_BYTES)) {
++      return false;
++    }
++    OPENSSL_memcpy(secret.data(), ecdh_secret.data(), kSM2SharedSecretBytes);
++    uint8_t mlkem_ciphertext[MLKEM768_CIPHERTEXT_BYTES];
++    MLKEM768_encap(mlkem_ciphertext, secret.data() + kSM2SharedSecretBytes,
++                   &peer_mlkem_pub);
++    if (!CBB_add_bytes(out_ciphertext, mlkem_ciphertext,
++                       sizeof(mlkem_ciphertext))) {
++      return false;
++    }
++    *out_secret = std::move(secret);
++    return true;
++  }
++
++  bool Decap(Array<uint8_t> *out_secret, uint8_t *out_alert,
++             Span<const uint8_t> ciphertext) override {
++    *out_alert = SSL_AD_INTERNAL_ERROR;
++    if (ciphertext.size() != kSM2PublicKeyBytes + MLKEM768_CIPHERTEXT_BYTES) {
++      *out_alert = SSL_AD_ILLEGAL_PARAMETER;
++      OPENSSL_PUT_ERROR(SSL, SSL_R_BAD_ECPOINT);
++      return false;
++    }
++
++    Array<uint8_t> ecdh_secret;
++    if (!ecdh_.Decap(&ecdh_secret, out_alert,
++                     ciphertext.first(kSM2PublicKeyBytes))) {
++      return false;
++    }
++    *out_alert = SSL_AD_INTERNAL_ERROR;
++    Array<uint8_t> secret;
++    if (ecdh_secret.size() != kSM2SharedSecretBytes ||
++        !secret.InitForOverwrite(kSM2SharedSecretBytes +
++                                 MLKEM_SHARED_SECRET_BYTES)) {
++      return false;
++    }
++    OPENSSL_memcpy(secret.data(), ecdh_secret.data(), kSM2SharedSecretBytes);
++
++    // ML-KEM implicit rejection yields a pseudorandom secret, not an alert.
++    // The ciphertext size was already validated, so any API failure here is
++    // an internal error rather than a peer-visible validity check.
++    if (!MLKEM768_decap(secret.data() + kSM2SharedSecretBytes,
++                        ciphertext.data() + kSM2PublicKeyBytes,
++                        MLKEM768_CIPHERTEXT_BYTES, &mlkem_private_key_)) {
++      return false;
++    }
++    *out_secret = std::move(secret);
++    return true;
++  }
++
++ private:
++  static constexpr size_t kSM2PublicKeyBytes = 65;
++  static constexpr size_t kSM2SharedSecretBytes = 32;
++
++  ECKeyShare ecdh_;
++  MLKEM768_private_key mlkem_private_key_ = {};
++};
++
+ // draft-ietf-tls-mlkem-04
+ class MLKEM1024KeyShare : public SSLKeyShare {
+  public:
+@@ -351,6 +468,7 @@ constexpr NamedGroup kNamedGroups[] = {
+     {NID_secp521r1, SSL_GROUP_SECP521R1, "P-521", "secp521r1"},
+     {NID_X25519, SSL_GROUP_X25519, "X25519", "x25519"},
+     {NID_X25519MLKEM768, SSL_GROUP_X25519_MLKEM768, "X25519MLKEM768", ""},
++    {NID_curveSM2MLKEM768, SSL_GROUP_CURVESM2_MLKEM768, "curveSM2MLKEM768", ""},
+     {NID_ML_KEM_1024, SSL_GROUP_MLKEM1024, "MLKEM1024", ""},
+ };
+ 
+@@ -383,6 +501,8 @@ UniquePtr<SSLKeyShare> SSLKeyShare::Create(uint16_t group_id) {
+       return MakeUnique<X25519KeyShare>();
+     case SSL_GROUP_X25519_MLKEM768:
+       return MakeUnique<X25519MLKEM768KeyShare>();
++    case SSL_GROUP_CURVESM2_MLKEM768:
++      return MakeUnique<SM2MLKEM768KeyShare>();
+     case SSL_GROUP_MLKEM1024:
+       return MakeUnique<MLKEM1024KeyShare>();
+     default:
+diff --git a/ssl/ssl_test.cc b/ssl/ssl_test.cc
+index ecff1a0..9c36c40 100644
+--- a/ssl/ssl_test.cc
++++ b/ssl/ssl_test.cc
+@@ -710,6 +710,65 @@ TEST(SSLTest, CurveRules) {
+   }
+ }
+ 
++TEST(SSLTest, SM2MLKEM768GroupConfig) {
++  UniquePtr<SSL_CTX> ctx(SSL_CTX_new(TLS_method()));
++  ASSERT_TRUE(ctx);
++  EXPECT_STREQ("curveSM2MLKEM768", SSL_get_group_name(0x11ee));
++  ASSERT_TRUE(SSL_CTX_set1_groups_list(ctx.get(), "curveSM2MLKEM768:X25519"));
++  EXPECT_THAT(FromOpaque(ctx.get())->supported_group_list,
++              ElementsAre(SSL_GROUP_CURVESM2_MLKEM768, SSL_GROUP_X25519));
++
++  const int nid = NID_curveSM2MLKEM768;
++  ASSERT_TRUE(SSL_CTX_set1_groups(ctx.get(), &nid, 1));
++  EXPECT_THAT(FromOpaque(ctx.get())->supported_group_list,
++              ElementsAre(SSL_GROUP_CURVESM2_MLKEM768));
++  // The internal curve identity is not a standalone TLS group.
++  const int sm2_nid = NID_sm2;
++  EXPECT_FALSE(SSL_CTX_set1_groups(ctx.get(), &sm2_nid, 1));
++  ERR_clear_error();
++}
++
++#if !defined(BORINGSSL_SHARED_LIBRARY)
++TEST(SSLTest, SM2MLKEM768KeyShare) {
++  auto client = SSLKeyShare::Create(SSL_GROUP_CURVESM2_MLKEM768);
++  auto server = SSLKeyShare::Create(SSL_GROUP_CURVESM2_MLKEM768);
++  ASSERT_TRUE(client);
++  ASSERT_TRUE(server);
++
++  ScopedCBB client_cbb;
++  ASSERT_TRUE(CBB_init(client_cbb.get(), 0));
++  ASSERT_TRUE(client->Generate(client_cbb.get()));
++  Array<uint8_t> client_key;
++  ASSERT_TRUE(CBBFinishArray(client_cbb.get(), &client_key));
++  ASSERT_EQ(1249u, client_key.size());
++  EXPECT_EQ(0x04, client_key[0]);
++
++  ScopedCBB server_cbb;
++  ASSERT_TRUE(CBB_init(server_cbb.get(), 0));
++  uint8_t alert;
++  Array<uint8_t> server_secret;
++  ASSERT_TRUE(server->Encap(server_cbb.get(), &server_secret, &alert,
++                            client_key));
++  Array<uint8_t> server_key;
++  ASSERT_TRUE(CBBFinishArray(server_cbb.get(), &server_key));
++  ASSERT_EQ(1153u, server_key.size());
++  EXPECT_EQ(0x04, server_key[0]);
++
++  Array<uint8_t> client_secret;
++  ASSERT_TRUE(client->Decap(&client_secret, &alert, server_key));
++  ASSERT_EQ(64u, client_secret.size());
++  EXPECT_THAT(client_secret, ElementsAreArray(server_secret));
++
++  // The ML-KEM implicit rejection path must still produce a secret, so the
++  // key exchange layer cannot expose a ciphertext-validity alert.
++  server_key.back() ^= 1;
++  Array<uint8_t> rejected_secret;
++  ASSERT_TRUE(client->Decap(&rejected_secret, &alert, server_key));
++  ASSERT_EQ(64u, rejected_secret.size());
++  EXPECT_THAT(rejected_secret, Not(ElementsAreArray(server_secret)));
++}
++#endif  // !BORINGSSL_SHARED_LIBRARY
++
+ TEST(SSLTest, DefaultCurves) {
+   const uint16_t kDefaults[] = {SSL_GROUP_X25519_MLKEM768, SSL_GROUP_X25519,
+                                 SSL_GROUP_SECP256R1, SSL_GROUP_SECP384R1};
+diff --git a/ssl/test/fuzzer.h b/ssl/test/fuzzer.h
+index c3a37bf..2b39b92 100644
+--- a/ssl/test/fuzzer.h
++++ b/ssl/test/fuzzer.h
+@@ -407,8 +407,9 @@ class TLSFuzzer {
+     }
+ 
+     static const uint16_t kGroups[] = {
+-        SSL_GROUP_X25519_MLKEM768, SSL_GROUP_MLKEM1024, SSL_GROUP_X25519,
+-        SSL_GROUP_SECP256R1,       SSL_GROUP_SECP384R1, SSL_GROUP_SECP521R1};
++        SSL_GROUP_X25519_MLKEM768,  SSL_GROUP_MLKEM1024, SSL_GROUP_X25519,
++        SSL_GROUP_SECP256R1,        SSL_GROUP_SECP384R1, SSL_GROUP_SECP521R1,
++        SSL_GROUP_CURVESM2_MLKEM768};
+     if (!SSL_CTX_set1_group_ids(ctx_.get(), kGroups, std::size(kGroups))) {
+       return false;
+     }
+diff --git a/ssl/test/runner/common.go b/ssl/test/runner/common.go
+index e8c3e64..a60077d 100644
+--- a/ssl/test/runner/common.go
++++ b/ssl/test/runner/common.go
+@@ -263,6 +263,7 @@ const (
+ 	CurveP521           CurveID = 25
+ 	CurveX25519         CurveID = 29
+ 	CurveX25519MLKEM768 CurveID = 0x11ec
++	CurveSM2MLKEM768    CurveID = 0x11ee
+ 	CurveMLKEM1024      CurveID = 0x0202
+ )
+ 
+diff --git a/ssl/test/runner/curve_tests.go b/ssl/test/runner/curve_tests.go
+index de72707..8d6eebb 100644
+--- a/ssl/test/runner/curve_tests.go
++++ b/ssl/test/runner/curve_tests.go
+@@ -40,7 +40,7 @@ func isPqGroup(r CurveID) bool {
+ }
+ 
+ func isMLKEMGroup(r CurveID) bool {
+-	return r == CurveX25519MLKEM768 || r == CurveMLKEM1024
++	return r == CurveX25519MLKEM768 || r == CurveMLKEM1024 || r == CurveSM2MLKEM768
+ }
+ 
+ func isECDHGroup(r CurveID) bool {
+diff --git a/ssl/test/runner/key_agreement.go b/ssl/test/runner/key_agreement.go
+index 7eaa17e..4fda962 100644
+--- a/ssl/test/runner/key_agreement.go
++++ b/ssl/test/runner/key_agreement.go
+@@ -9,6 +9,7 @@ import (
+ 	"crypto/ecdh"
+ 	"crypto/ecdsa"
+ 	"crypto/ed25519"
++	"crypto/elliptic"
+ 	"crypto/mlkem"
+ 	"crypto/rsa"
+ 	"errors"
+@@ -328,6 +329,68 @@ func (e *ecdhKEM) decap(config *Config, ciphertext []byte) (secret []byte, err e
+ 	return e.privateKey.ECDH(peerKey)
+ }
+ 
++// sm2KEM is a test-only reference implementation using Go's generic elliptic
++// curve operations. The legacy CurveParams arithmetic is not constant-time and
++// must not be used in production code. SM2 has a = -3, as required by CurveParams.
++type sm2KEM struct {
++	privateKey []byte
++}
++
++func sm2Curve() elliptic.Curve {
++	fromHex := func(s string) *big.Int {
++		n, ok := new(big.Int).SetString(s, 16)
++		if !ok {
++			panic("invalid SM2 curve parameter")
++		}
++		return n
++	}
++	// RFC 8998, section 3.2.1.
++	return &elliptic.CurveParams{
++		P:       fromHex("FFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00000000FFFFFFFFFFFFFFFF"),
++		N:       fromHex("FFFFFFFEFFFFFFFFFFFFFFFFFFFFFFFF7203DF6B21C6052B53BBF40939D54123"),
++		B:       fromHex("28E9FA9E9D9F5E344D5A9E4BCF6509A7F39789F515AB8F92DDBCBD414D940E93"),
++		Gx:      fromHex("32C4AE2C1F1981195F9904466A39C9948FE30BBFF2660BE1715A4589334C74C7"),
++		Gy:      fromHex("BC3736A2F4F6779C59BDCEE36B692153D0A9877CC62A474002DF32E52139F0A0"),
++		BitSize: 256,
++		Name:    "SM2",
++	}
++}
++
++func (e *sm2KEM) encapsulationKeySize() int { return 65 }
++func (e *sm2KEM) ciphertextSize() int       { return 65 }
++
++func (e *sm2KEM) generate(config *Config) ([]byte, error) {
++	curve := sm2Curve()
++	privateKey, x, y, err := elliptic.GenerateKey(curve, config.rand())
++	if err != nil {
++		return nil, err
++	}
++	e.privateKey = privateKey
++	return applyBugsToECDHPublicKey(config, elliptic.Marshal(curve, x, y)), nil
++}
++
++func (e *sm2KEM) encap(config *Config, peerKey []byte) (ciphertext, secret []byte, err error) {
++	ciphertext, err = e.generate(config)
++	if err != nil {
++		return nil, nil, err
++	}
++	secret, err = e.decap(config, peerKey)
++	if err != nil {
++		return nil, nil, err
++	}
++	return
++}
++
++func (e *sm2KEM) decap(config *Config, ciphertext []byte) ([]byte, error) {
++	curve := sm2Curve()
++	x, y := elliptic.Unmarshal(curve, ciphertext)
++	if x == nil {
++		return nil, errors.New("tls: invalid peer SM2 ECDH key")
++	}
++	x, _ = curve.ScalarMult(x, y, e.privateKey)
++	return x.FillBytes(make([]byte, 32)), nil
++}
++
+ // mlkem768KEM implements ML-KEM-768
+ type mlkem768KEM struct {
+ 	decapKey *mlkem.DecapsulationKey768
+@@ -516,6 +579,9 @@ func kemForCurveID(id CurveID, config *Config) (kemImplementation, bool) {
+ 	case CurveX25519MLKEM768:
+ 		// RFC 10024
+ 		kem = &concatKEM{kem1: &mlkem768KEM{}, kem2: &ecdhKEM{curve: ecdh.X25519()}}
++	case CurveSM2MLKEM768:
++		// draft-yang-tls-hybrid-sm2-mlkem-04 (SM2 comes first).
++		kem = &concatKEM{kem1: &sm2KEM{}, kem2: &mlkem768KEM{}}
+ 	case CurveMLKEM1024:
+ 		// draft-ietf-tls-mlkem-04
+ 		kem = &mlkem1024KEM{}
+diff --git a/ssl/test/runner/tls13_tests.go b/ssl/test/runner/tls13_tests.go
+index a7e08bc..3b54258 100644
+--- a/ssl/test/runner/tls13_tests.go
++++ b/ssl/test/runner/tls13_tests.go
+@@ -78,6 +78,124 @@ func addTLS13RecordTests() {
+ }
+ 
+ func addTLS13HandshakeTests() {
++	for _, direction := range []testType{clientTest, serverTest} {
++		group := strconv.Itoa(int(CurveSM2MLKEM768))
++		testCases = append(testCases, testCase{
++			testType: direction,
++			name:     "SM2MLKEM768-" + direction.String() + "-TLS13",
++			config: Config{
++				MinVersion:       VersionTLS13,
++				MaxVersion:       VersionTLS13,
++				CurvePreferences: []CurveID{CurveSM2MLKEM768},
++			},
++			flags:         []string{"-curves", group, "-expect-curve-id", group, "-expect-no-hrr"},
++			expectations:  connectionExpectations{curveID: CurveSM2MLKEM768},
++			resumeSession: true,
++			skipHints:     true,
++		})
++		testCases = append(testCases, testCase{
++			testType: direction,
++			name:     "SM2MLKEM768-HRR-" + direction.String() + "-TLS13",
++			config: Config{
++				MinVersion:       VersionTLS13,
++				MaxVersion:       VersionTLS13,
++				CurvePreferences: []CurveID{CurveSM2MLKEM768},
++				DefaultCurves:    []CurveID{},
++			},
++			flags:        []string{"-curves", group, "-expect-curve-id", group, "-expect-hrr"},
++			expectations: connectionExpectations{curveID: CurveSM2MLKEM768},
++			skipHints:    true,
++		})
++		if direction == clientTest {
++			// Make the shim send an empty initial key_share to trigger HRR.
++			testCases[len(testCases)-1].flags = append(testCases[len(testCases)-1].flags, "-no-key-shares")
++		}
++
++		// As in the existing curve tests, a TLS 1.3 test server advances its
++		// record keys after ServerHello and does not read the client's cleartext
++		// alert, so the runner observes a record MAC error in client tests.
++		badKeyShareLocalError := "remote error: illegal parameter"
++		if direction == clientTest {
++			badKeyShareLocalError = "local error: bad record MAC"
++		}
++		for _, invalid := range []struct {
++			name string
++			bugs ProtocolBugs
++		}{
++			{"Truncated", ProtocolBugs{TruncateKeyShare: true}},
++			{"Padded", ProtocolBugs{PadKeyShare: true}},
++			{"Compressed", ProtocolBugs{SendCompressedCoordinates: true}},
++			{"InvalidPoint", ProtocolBugs{ECDHPointNotOnCurve: true}},
++		} {
++			testCases = append(testCases, testCase{
++				testType: direction,
++				name:     "SM2MLKEM768-" + invalid.name + "-" + direction.String() + "-TLS13",
++				config: Config{
++					MinVersion:       VersionTLS13,
++					MaxVersion:       VersionTLS13,
++					CurvePreferences: []CurveID{CurveSM2MLKEM768},
++					Bugs:             invalid.bugs,
++				},
++				flags:              []string{"-curves", group},
++				shouldFail:         true,
++				expectedError:      ":BAD_ECPOINT:",
++				expectedLocalError: badKeyShareLocalError,
++				skipHints:          true,
++			})
++		}
++		if direction == serverTest {
++			testCases = append(testCases, testCase{
++				testType: direction,
++				name:     "SM2MLKEM768-InvalidEncapKey-Server-TLS13",
++				config: Config{
++					MinVersion:       VersionTLS13,
++					MaxVersion:       VersionTLS13,
++					CurvePreferences: []CurveID{CurveSM2MLKEM768},
++					Bugs:             ProtocolBugs{MLKEMEncapKeyNotReduced: true},
++				},
++				flags:              []string{"-curves", group},
++				shouldFail:         true,
++				expectedError:      ":BAD_ECPOINT:",
++				expectedLocalError: badKeyShareLocalError,
++				skipHints:          true,
++			})
++		}
++		for _, transport := range []protocol{tls, dtls, quic} {
++			version := uint16(VersionTLS13)
++			if transport == tls {
++				// The new group must not be offered or selected in TLS 1.2.
++				version = VersionTLS12
++			}
++			conf := Config{MinVersion: version, MaxVersion: version}
++			if direction == clientTest {
++				conf.CurvePreferences = []CurveID{CurveX25519}
++				conf.Bugs.FailIfPostQuantumOffered = true
++				if version == VersionTLS13 {
++					conf.Bugs.ExpectedKeyShares = []CurveID{CurveX25519}
++				}
++			} else {
++				conf.CurvePreferences = []CurveID{CurveSM2MLKEM768, CurveX25519}
++			}
++			testCases = append(testCases, testCase{
++				protocol: transport,
++				testType: direction,
++				name:     "SM2MLKEM768-Excluded-" + transport.String() + "-" + direction.String(),
++				config:   conf,
++				flags: []string{
++					"-curves", group, "-curves", strconv.Itoa(int(CurveX25519)),
++					"-expect-curve-id", strconv.Itoa(int(CurveX25519)),
++				},
++				expectations: connectionExpectations{curveID: CurveX25519},
++				skipHints:    true,
++			})
++			if transport == tls {
++				// Restrict both peers to TLS 1.2. A TLS 1.3-capable client may
++				// offer 4590 even when its peer ultimately negotiates TLS 1.2.
++				testCases[len(testCases)-1].flags = append(testCases[len(testCases)-1].flags, "-max-version", strconv.Itoa(int(VersionTLS12)))
++			}
++		}
++	}
++
+ 	testCases = append(testCases, testCase{
+ 		testType: clientTest,
+ 		name:     "NegotiatePSKResumption-TLS13",
+diff --git a/ssl/tls13_server.cc b/ssl/tls13_server.cc
+index 8aaea22..7194f5e 100644
+--- a/ssl/tls13_server.cc
++++ b/ssl/tls13_server.cc
+@@ -93,6 +93,15 @@ static bool resolve_ecdhe_secret(SSL_HANDSHAKE *hs,
+   SSLImpl *const ssl = hs->ssl;
+   const uint16_t group_id = hs->new_session->group_id;
+ 
++  // Do not consume or export precomputed key exchanges for the new hybrid
++  // group until mixed-version handshake-hints support is tested.
++  if (group_id == SSL_GROUP_CURVESM2_MLKEM768 &&
++      (hs->provided_hints != nullptr || hs->pending_hints != nullptr)) {
++    OPENSSL_PUT_ERROR(SSL, ERR_R_INTERNAL_ERROR);
++    ssl_send_alert(ssl, SSL3_AL_FATAL, SSL_AD_INTERNAL_ERROR);
++    return false;
++  }
++
+   bool found_key_share;
+   Span<const uint8_t> peer_key;
+   uint8_t alert = SSL_AD_DECODE_ERROR;
+@@ -691,6 +700,14 @@ static enum ssl_hs_wait_t do_select_session(SSL_HANDSHAKE *hs) {
+                          : SSL_AD_HANDSHAKE_FAILURE);
+       return ssl_hs_error;
+     }
++    // A handshaker can complete hint generation at HelloRetryRequest, before
++    // resolve_ecdhe_secret runs. Reject the unsupported mode here as well.
++    if (hs->new_session->group_id == SSL_GROUP_CURVESM2_MLKEM768 &&
++        (hs->provided_hints != nullptr || hs->pending_hints != nullptr)) {
++      OPENSSL_PUT_ERROR(SSL, ERR_R_INTERNAL_ERROR);
++      ssl_send_alert(ssl, SSL3_AL_FATAL, SSL_AD_INTERNAL_ERROR);
++      return ssl_hs_error;
++    }
+     bool found_key_share;
+     if (!ssl_ext_key_share_parse_clienthello(hs, &found_key_share,
+                                              /*out_key_share=*/nullptr, &alert,
+-- 
+2.56.1
+

@@ -1,0 +1,45 @@
++ dir=work/boringssl-chromium-stable
++ mkdir -p work/boringssl-chromium-stable
++ git -C work/boringssl-chromium-stable init
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: will change to "main" in Git 3.0. To configure the initial branch name
+hint: to use in all of your new repositories, which will suppress this warning,
+hint: call:
+hint:
+hint: 	git config --global init.defaultBranch <name>
+hint:
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint:
+hint: 	git branch -m <name>
+hint:
+hint: Disable this message with "git config set advice.defaultBranchName false"
+Initialized empty Git repository in /path/to/build-workspace/work/boringssl-chromium-stable/.git/
++ git -C work/boringssl-chromium-stable remote add origin https://github.com/google/boringssl.git
++ git -c http.sslCAInfo=/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem -C work/boringssl-chromium-stable fetch --no-tags --depth=1 origin 7968531b8f882e3ab4c38fac8d8674231f40442e
+From https://github.com/google/boringssl
+ * branch            7968531b8f882e3ab4c38fac8d8674231f40442e -> FETCH_HEAD
++ git -C work/boringssl-chromium-stable checkout --detach FETCH_HEAD
+HEAD is now at 7968531 crypto/x509: Unsigned X.509 Certificates support
+++ git -C work/boringssl-chromium-stable rev-parse HEAD
++ test 7968531b8f882e3ab4c38fac8d8674231f40442e = 7968531b8f882e3ab4c38fac8d8674231f40442e
++ git -C work/boringssl-chromium-stable show --no-patch --format=fuller HEAD
+commit 7968531b8f882e3ab4c38fac8d8674231f40442e
+Author:     Xiangfei Ding <xfding@google.com>
+AuthorDate: Wed Oct 28 20:05:50 2026 +0100
+Commit:     boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com <boringssl-scoped@luci-project-accounts.iam.gserviceaccount.com>
+CommitDate: Mon Nov 9 12:19:23 2026 -0800
+
+    crypto/x509: Unsigned X.509 Certificates support
+    
+    X509_set_unsigned is a function that sets the X509 object to unsigned
+    certificate, erase signatureValue bytes and reset signatureAlgorithm
+    value and issuer name, when missing, to the designated values so that
+    it conforms to RFC 9925.
+    
+    Fixed: 557230654
+    Signed-off-by: Xiangfei Ding <xfding@google.com>
+    Change-Id: Ife1380a09b110a9ad8e120abc89105666a6a6964
+    Reviewed-on: https://boringssl-review.googlesource.com/c/boringssl/+/104948
+    Reviewed-by: David Benjamin <davidben@google.com>
+    Reviewed-by: Lily Chen <chlily@google.com>

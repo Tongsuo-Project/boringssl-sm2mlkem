@@ -1,0 +1,31 @@
++++ dirname work/sm2-native-x86-evidence/run.sh
+++ realpath work/sm2-native-x86-evidence
++ E=/path/to/build-workspace/work/sm2-native-x86-evidence
+++ realpath work/sm2-native-x86
++ S=/path/to/build-workspace/work/sm2-native-x86
++ perl /path/to/build-workspace/work/sm2-native-x86/crypto/fipsmodule/ec/asm/sm2-x86_64-asm.pl elf /path/to/build-workspace/work/sm2-native-x86-evidence/sm2-linux.S
++ perl /path/to/build-workspace/work/sm2-native-x86/crypto/fipsmodule/ec/asm/sm2-x86_64-asm.pl macosx /path/to/build-workspace/work/sm2-native-x86-evidence/sm2-apple.S
++ perl /path/to/build-workspace/work/sm2-native-x86/crypto/fipsmodule/ec/asm/sm2-x86_64-asm.pl nasm /path/to/build-workspace/work/sm2-native-x86-evidence/sm2-win.asm
++ cc -c -I/path/to/build-workspace/work/sm2-native-x86/include -o /path/to/build-workspace/work/sm2-native-x86-evidence/sm2.o /path/to/build-workspace/work/sm2-native-x86-evidence/sm2-linux.S
++ cc -shared -fPIC /path/to/build-workspace/work/sm2-native-x86-evidence/wrap.c /path/to/build-workspace/work/sm2-native-x86-evidence/sm2.o -o /path/to/build-workspace/work/sm2-native-x86-evidence/sm2-test.so
++ for n in diff addsub-diff double-diff pointadd-diff double-n-diff
++ python3 /path/to/build-workspace/work/sm2-native-x86-evidence/diff.py
+nohw PASS 100144 cases x 5 comparisons
+adx PASS 100144 cases x 5 comparisons
++ for n in diff addsub-diff double-diff pointadd-diff double-n-diff
++ python3 /path/to/build-workspace/work/sm2-native-x86-evidence/addsub-diff.py
+add PASS 100144 cases x3 comparisons
+sub PASS 100144 cases x3 comparisons
++ for n in diff addsub-diff double-diff pointadd-diff double-n-diff
++ python3 /path/to/build-workspace/work/sm2-native-x86-evidence/double-diff.py
+nohw PASS 10003 including all aliased
+adx PASS 10003 including all aliased
++ for n in diff addsub-diff double-diff pointadd-diff double-n-diff
++ python3 /path/to/build-workspace/work/sm2-native-x86-evidence/pointadd-diff.py
+nohw Jacobian PASS 10400 pairs, equality flags and inverse results; both aliases
+nohw mixed PASS 10400 pairs, equality flags and inverse results; both aliases
+adx Jacobian PASS 10400 pairs, equality flags and inverse results; both aliases
+adx mixed PASS 10400 pairs, equality flags and inverse results; both aliases
++ for n in diff addsub-diff double-diff pointadd-diff double-n-diff
++ python3 /path/to/build-workspace/work/sm2-native-x86-evidence/double-n-diff.py
+PASS 1000 rescaled points, counts 0,1,5,6,7, ADX+NOHW, alias and independent affine

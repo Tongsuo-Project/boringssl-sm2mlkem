@@ -1,0 +1,1 @@
+PASS: 160 raw point-add pairs; 480 actual AArch64 raw-add invocations; equality flag, distinct/opposite finite outputs, aliases, canonical bounds, canaries, stack scratch cleanse, AAPCS64, 96 equal-PC/address trace samples including equality and infinity. No native timing/CT proof.

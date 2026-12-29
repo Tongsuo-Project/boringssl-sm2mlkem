@@ -1,0 +1,7 @@
++ repo=/path/to/build-workspace/work/boringssl-chromium-131
++ b=/path/to/build-workspace/work/build-chromium-131
++ cmake --build /path/to/build-workspace/work/build-chromium-131 --parallel 2 --target ssl_test
+[1/2] Building CXX object CMakeFiles/ssl_test.dir/ssl/ssl_test.cc.o
+[2/2] Linking CXX executable ssl_test
++ cd /path/to/build-workspace/work/boringssl-chromium-131
++ /path/to/build-workspace/work/build-chromium-131/ssl_test

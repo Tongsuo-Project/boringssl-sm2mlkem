@@ -1,0 +1,511 @@
++ cmake -S work/boringssl-chromium-stable -B work/build-chromium-stable -GNinja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
+-- The C compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Checking for module 'libunwind-generic>=1.3.0'
+--   Package 'libunwind-generic', required by 'virtual:world', not found
+libunwind not found. Disabling unwind tests.
+-- The ASM compiler identification is GNU
+-- Found assembler: /usr/bin/cc
+-- Failed to find LLVM FileCheck
+-- Found Git: /usr/local/bin/git (found version "2.56.1")
+-- Google Benchmark version: v1.9.5, normalized to 1.9.5
+-- Looking for shm_open in rt
+-- Looking for shm_open in rt - found
+-- Performing Test HAVE_CXX_FLAG_WALL
+-- Performing Test HAVE_CXX_FLAG_WALL - Success
+-- Performing Test HAVE_CXX_FLAG_WEXTRA
+-- Performing Test HAVE_CXX_FLAG_WEXTRA - Success
+-- Performing Test HAVE_CXX_FLAG_WSHADOW
+-- Performing Test HAVE_CXX_FLAG_WSHADOW - Success
+-- Performing Test HAVE_CXX_FLAG_WFLOAT_EQUAL
+-- Performing Test HAVE_CXX_FLAG_WFLOAT_EQUAL - Success
+-- Performing Test HAVE_CXX_FLAG_WOLD_STYLE_CAST
+-- Performing Test HAVE_CXX_FLAG_WOLD_STYLE_CAST - Success
+-- Performing Test HAVE_CXX_FLAG_WCONVERSION
+-- Performing Test HAVE_CXX_FLAG_WCONVERSION - Success
+-- Performing Test HAVE_CXX_FLAG_WFORMAT_2
+-- Performing Test HAVE_CXX_FLAG_WFORMAT_2 - Success
+-- Performing Test HAVE_CXX_FLAG_WERROR
+-- Performing Test HAVE_CXX_FLAG_WERROR - Success
+-- Performing Test HAVE_CXX_FLAG_WSUGGEST_OVERRIDE
+-- Performing Test HAVE_CXX_FLAG_WSUGGEST_OVERRIDE - Success
+-- Performing Test HAVE_CXX_FLAG_PEDANTIC
+-- Performing Test HAVE_CXX_FLAG_PEDANTIC - Success
+-- Performing Test HAVE_CXX_FLAG_PEDANTIC_ERRORS
+-- Performing Test HAVE_CXX_FLAG_PEDANTIC_ERRORS - Success
+-- Performing Test HAVE_CXX_FLAG_WSHORTEN_64_TO_32
+-- Performing Test HAVE_CXX_FLAG_WSHORTEN_64_TO_32 - Failed
+-- Performing Test HAVE_CXX_FLAG_FSTRICT_ALIASING
+-- Performing Test HAVE_CXX_FLAG_FSTRICT_ALIASING - Success
+-- Performing Test HAVE_CXX_FLAG_WNO_DEPRECATED_DECLARATIONS
+-- Performing Test HAVE_CXX_FLAG_WNO_DEPRECATED_DECLARATIONS - Success
+-- Performing Test HAVE_CXX_FLAG_WNO_DEPRECATED
+-- Performing Test HAVE_CXX_FLAG_WNO_DEPRECATED - Success
+-- Performing Test HAVE_CXX_FLAG_WSTRICT_ALIASING
+-- Performing Test HAVE_CXX_FLAG_WSTRICT_ALIASING - Success
+-- Performing Test HAVE_CXX_FLAG_WTHREAD_SAFETY
+-- Performing Test HAVE_CXX_FLAG_WTHREAD_SAFETY - Failed
+-- Performing Test HAVE_CXX_FLAG_COVERAGE
+-- Performing Test HAVE_CXX_FLAG_COVERAGE - Success
+-- Performing Test STD_REGEX -- success
+-- Performing Test STEADY_CLOCK -- success
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Performing Test PTHREAD_AFFINITY -- success
+-- Configuring done (49.1s)
+-- Generating done (0.7s)
+-- Build files have been written to: /path/to/build-workspace/work/build-chromium-stable
++ cmake --build work/build-chromium-stable --parallel 2 --target bssl bssl_shim
+[1/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aes-gcm-avx2-x86_64-apple.S.o
+[2/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aes-gcm-avx2-x86_64-linux.S.o
+[3/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aes-gcm-avx512-x86_64-apple.S.o
+[4/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aes-gcm-avx512-x86_64-linux.S.o
+[5/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesni-gcm-x86_64-apple.S.o
+[6/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesni-gcm-x86_64-linux.S.o
+[7/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesni-x86-apple.S.o
+[8/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesni-x86-linux.S.o
+[9/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesni-x86_64-apple.S.o
+[10/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesni-x86_64-linux.S.o
+[11/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesv8-armv7-linux.S.o
+[12/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesv8-armv8-apple.S.o
+[13/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesv8-armv8-linux.S.o
+[14/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesv8-armv8-win.S.o
+[15/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesv8-gcm-armv8-apple.S.o
+[16/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesv8-gcm-armv8-linux.S.o
+[17/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/aesv8-gcm-armv8-win.S.o
+[18/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/armv4-mont-linux.S.o
+[19/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/armv8-mont-apple.S.o
+[20/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/armv8-mont-linux.S.o
+[21/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/armv8-mont-win.S.o
+[22/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/bn-586-apple.S.o
+[23/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/bn-586-linux.S.o
+[24/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/bn-armv8-apple.S.o
+[25/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/bn-armv8-linux.S.o
+[26/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/bn-armv8-win.S.o
+[27/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/bsaes-armv7-linux.S.o
+[28/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/co-586-apple.S.o
+[29/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/co-586-linux.S.o
+[30/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghash-armv4-linux.S.o
+[31/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghash-neon-armv8-apple.S.o
+[32/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghash-neon-armv8-linux.S.o
+[33/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghash-neon-armv8-win.S.o
+[34/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghash-ssse3-x86-apple.S.o
+[35/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghash-ssse3-x86-linux.S.o
+[36/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghash-ssse3-x86_64-apple.S.o
+[37/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghash-ssse3-x86_64-linux.S.o
+[38/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghash-x86-apple.S.o
+[39/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghash-x86-linux.S.o
+[40/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghash-x86_64-apple.S.o
+[41/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghash-x86_64-linux.S.o
+[42/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghashv8-armv7-linux.S.o
+[43/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghashv8-armv8-apple.S.o
+[44/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghashv8-armv8-linux.S.o
+[45/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/ghashv8-armv8-win.S.o
+[46/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/p256-armv8-asm-apple.S.o
+[47/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/p256-armv8-asm-linux.S.o
+[48/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/p256-armv8-asm-win.S.o
+[49/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/p256-x86_64-asm-apple.S.o
+[50/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/p256-x86_64-asm-linux.S.o
+[51/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/p256_beeu-armv8-asm-apple.S.o
+[52/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/p256_beeu-armv8-asm-linux.S.o
+[53/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/p256_beeu-armv8-asm-win.S.o
+[54/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/p256_beeu-x86_64-asm-apple.S.o
+[55/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/p256_beeu-x86_64-asm-linux.S.o
+[56/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/rdrand-x86_64-apple.S.o
+[57/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/rdrand-x86_64-linux.S.o
+[58/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/rsaz-avx2-apple.S.o
+[59/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/rsaz-avx2-linux.S.o
+[60/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha1-586-apple.S.o
+[61/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha1-586-linux.S.o
+[62/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha1-armv4-large-linux.S.o
+[63/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha1-armv8-apple.S.o
+[64/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha1-armv8-linux.S.o
+[65/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha1-armv8-win.S.o
+[66/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha1-x86_64-apple.S.o
+[67/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha1-x86_64-linux.S.o
+[68/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha256-586-apple.S.o
+[69/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha256-586-linux.S.o
+[70/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha256-armv4-linux.S.o
+[71/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha256-armv8-apple.S.o
+[72/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha256-armv8-linux.S.o
+[73/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha256-armv8-win.S.o
+[74/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha256-x86_64-apple.S.o
+[75/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha256-x86_64-linux.S.o
+[76/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha512-586-apple.S.o
+[77/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha512-586-linux.S.o
+[78/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha512-armv4-linux.S.o
+[79/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha512-armv8-apple.S.o
+[80/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha512-armv8-linux.S.o
+[81/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha512-armv8-win.S.o
+[82/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha512-x86_64-apple.S.o
+[83/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sha512-x86_64-linux.S.o
+[84/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/vpaes-armv7-linux.S.o
+[85/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/vpaes-armv8-apple.S.o
+[86/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/vpaes-armv8-linux.S.o
+[87/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/vpaes-armv8-win.S.o
+[88/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/vpaes-x86-apple.S.o
+[89/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/vpaes-x86-linux.S.o
+[90/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/vpaes-x86_64-apple.S.o
+[91/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/vpaes-x86_64-linux.S.o
+[92/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/x86-mont-apple.S.o
+[93/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/x86-mont-linux.S.o
+[94/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/x86_64-mont-apple.S.o
+[95/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/x86_64-mont-linux.S.o
+[96/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/x86_64-mont5-apple.S.o
+[97/436] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/x86_64-mont5-linux.S.o
+[98/436] Building ASM object CMakeFiles/fipsmodule.dir/third_party/fiat/asm/fiat_p256_adx_mul.S.o
+[99/436] Building ASM object CMakeFiles/fipsmodule.dir/third_party/fiat/asm/fiat_p256_adx_sqr.S.o
+[100/436] Building CXX object CMakeFiles/crypto.dir/crypto/aes/aes.cc.o
+[101/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_bitstr.cc.o
+[102/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_bool.cc.o
+[103/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_d2i_fp.cc.o
+[104/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_dup.cc.o
+[105/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_gentm.cc.o
+[106/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_i2d_fp.cc.o
+[107/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_int.cc.o
+[108/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_mbstr.cc.o
+[109/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_object.cc.o
+[110/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_octet.cc.o
+[111/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_strex.cc.o
+[112/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_strnid.cc.o
+[113/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_time.cc.o
+[114/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_type.cc.o
+[115/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/a_utctm.cc.o
+[116/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/asn1_lib.cc.o
+[117/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/asn1_par.cc.o
+[118/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/asn_pack.cc.o
+[119/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/f_int.cc.o
+[120/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/f_string.cc.o
+[121/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/posix_time.cc.o
+[122/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/tasn_dec.cc.o
+[123/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/tasn_enc.cc.o
+[124/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/tasn_fre.cc.o
+[125/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/tasn_new.cc.o
+[126/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/tasn_typ.cc.o
+[127/436] Building CXX object CMakeFiles/crypto.dir/crypto/asn1/tasn_utl.cc.o
+[128/436] Building CXX object CMakeFiles/crypto.dir/crypto/base64/base64.cc.o
+[129/436] Building CXX object CMakeFiles/crypto.dir/crypto/bio/bio.cc.o
+[130/436] Building CXX object CMakeFiles/crypto.dir/crypto/bio/bio_mem.cc.o
+[131/436] Building CXX object CMakeFiles/crypto.dir/crypto/bio/connect.cc.o
+[132/436] Building CXX object CMakeFiles/crypto.dir/crypto/bio/errno.cc.o
+[133/436] Building CXX object CMakeFiles/crypto.dir/crypto/bio/fd.cc.o
+[134/436] Building CXX object CMakeFiles/crypto.dir/crypto/bio/file.cc.o
+[135/436] Building CXX object CMakeFiles/crypto.dir/crypto/bio/hexdump.cc.o
+[136/436] Building CXX object CMakeFiles/crypto.dir/crypto/bio/pair.cc.o
+[137/436] Building CXX object CMakeFiles/crypto.dir/crypto/bio/printf.cc.o
+[138/436] Building CXX object CMakeFiles/crypto.dir/crypto/bio/socket.cc.o
+[139/436] Building CXX object CMakeFiles/crypto.dir/crypto/bio/socket_helper.cc.o
+[140/436] Building CXX object CMakeFiles/crypto.dir/crypto/blake2/blake2.cc.o
+[141/436] Building CXX object CMakeFiles/crypto.dir/crypto/bn/bn_asn1.cc.o
+[142/436] Building CXX object CMakeFiles/crypto.dir/crypto/bn/convert.cc.o
+[143/436] Building CXX object CMakeFiles/crypto.dir/crypto/bn/div.cc.o
+[144/436] Building CXX object CMakeFiles/crypto.dir/crypto/bn/exponentiation.cc.o
+[145/436] Building CXX object CMakeFiles/crypto.dir/crypto/bn/sqrt.cc.o
+[146/436] Building CXX object CMakeFiles/crypto.dir/crypto/buf/buf.cc.o
+[147/436] Building CXX object CMakeFiles/crypto.dir/crypto/bytestring/asn1_compat.cc.o
+[148/436] Building CXX object CMakeFiles/crypto.dir/crypto/bytestring/ber.cc.o
+[149/436] Building CXX object CMakeFiles/crypto.dir/crypto/bytestring/cbb.cc.o
+[150/436] Building CXX object CMakeFiles/crypto.dir/crypto/bytestring/cbs.cc.o
+[151/436] Building CXX object CMakeFiles/crypto.dir/crypto/bytestring/unicode.cc.o
+[152/436] Building CXX object CMakeFiles/crypto.dir/crypto/chacha/chacha.cc.o
+[153/436] Building CXX object CMakeFiles/crypto.dir/crypto/cipher/derive_key.cc.o
+[154/436] Building CXX object CMakeFiles/crypto.dir/crypto/cipher/e_aesctrhmac.cc.o
+[155/436] Building CXX object CMakeFiles/crypto.dir/crypto/cipher/e_aeseax.cc.o
+[156/436] Building CXX object CMakeFiles/crypto.dir/crypto/cipher/e_aesgcmsiv.cc.o
+[157/436] Building CXX object CMakeFiles/crypto.dir/crypto/cipher/e_chacha20poly1305.cc.o
+[158/436] Building CXX object CMakeFiles/crypto.dir/crypto/cipher/e_des.cc.o
+[159/436] Building CXX object CMakeFiles/crypto.dir/crypto/cipher/e_null.cc.o
+[160/436] Building CXX object CMakeFiles/crypto.dir/crypto/cipher/e_rc2.cc.o
+[161/436] Building CXX object CMakeFiles/crypto.dir/crypto/cipher/e_rc4.cc.o
+[162/436] Building CXX object CMakeFiles/crypto.dir/crypto/cipher/e_tls.cc.o
+[163/436] Building CXX object CMakeFiles/crypto.dir/crypto/cipher/get_cipher.cc.o
+[164/436] Building CXX object CMakeFiles/crypto.dir/crypto/cipher/tls_cbc.cc.o
+[165/436] Building CXX object CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o
+[166/436] Building CXX object CMakeFiles/crypto.dir/crypto/cms/cms.cc.o
+[167/436] Building CXX object CMakeFiles/crypto.dir/crypto/cpu_aarch64_apple.cc.o
+[168/436] Building CXX object CMakeFiles/crypto.dir/crypto/cpu_aarch64_fuchsia.cc.o
+[169/436] Building CXX object CMakeFiles/crypto.dir/crypto/conf/conf.cc.o
+[170/436] Building CXX object CMakeFiles/crypto.dir/crypto/cpu_aarch64_openbsd.cc.o
+[171/436] Building CXX object CMakeFiles/crypto.dir/crypto/cpu_aarch64_linux.cc.o
+[172/436] Building CXX object CMakeFiles/crypto.dir/crypto/cpu_aarch64_sysreg.cc.o
+[173/436] Building CXX object CMakeFiles/crypto.dir/crypto/cpu_aarch64_win.cc.o
+[174/436] Building CXX object CMakeFiles/crypto.dir/crypto/cpu_arm_freebsd.cc.o
+[175/436] Building CXX object CMakeFiles/crypto.dir/crypto/cpu_arm_linux.cc.o
+[176/436] Building CXX object CMakeFiles/crypto.dir/crypto/cpu_intel.cc.o
+[177/436] Building CXX object CMakeFiles/crypto.dir/crypto/crypto.cc.o
+[178/436] Building CXX object CMakeFiles/crypto.dir/crypto/curve25519/cpace.cc.o
+[179/436] Building CXX object CMakeFiles/crypto.dir/crypto/curve25519/curve25519_64_adx.cc.o
+[180/436] Building CXX object CMakeFiles/crypto.dir/crypto/curve25519/spake25519.cc.o
+[181/436] Building CXX object CMakeFiles/crypto.dir/crypto/des/des.cc.o
+[182/436] Building CXX object CMakeFiles/crypto.dir/crypto/dh/dh_asn1.cc.o
+[183/436] Building CXX object CMakeFiles/crypto.dir/crypto/dh/params.cc.o
+[184/436] Building CXX object CMakeFiles/crypto.dir/crypto/digest/digest_extra.cc.o
+[185/436] Building CXX object CMakeFiles/crypto.dir/crypto/curve25519/curve25519.cc.o
+[186/436] Building CXX object CMakeFiles/crypto.dir/crypto/dsa/dsa.cc.o
+[187/436] Building CXX object CMakeFiles/crypto.dir/crypto/dsa/dsa_asn1.cc.o
+[188/436] Building CXX object CMakeFiles/crypto.dir/crypto/ec/ec_derive.cc.o
+[189/436] Building CXX object CMakeFiles/crypto.dir/crypto/ec/ec_asn1.cc.o
+[190/436] Building CXX object CMakeFiles/crypto.dir/crypto/ecdh/ecdh.cc.o
+[191/436] Building CXX object CMakeFiles/crypto.dir/crypto/ecdsa/ecdsa_asn1.cc.o
+[192/436] Building CXX object CMakeFiles/crypto.dir/crypto/ecdsa/ecdsa_p1363.cc.o
+[193/436] Building CXX object CMakeFiles/crypto.dir/crypto/ec/hash_to_curve.cc.o
+[194/436] Building CXX object CMakeFiles/crypto.dir/crypto/engine/engine.cc.o
+[195/436] Building CXX object CMakeFiles/crypto.dir/crypto/err/err.cc.o
+[196/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/evp.cc.o
+[197/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/evp_ctx.cc.o
+[198/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/evp_asn1.cc.o
+[199/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/evp_kem.cc.o
+[200/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_dh.cc.o
+[201/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_dsa.cc.o
+[202/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_ec.cc.o
+[203/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_ed25519.cc.o
+[204/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_keccak.cc.o
+[205/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_hkdf.cc.o
+[206/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_mlkem.cc.o
+[207/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_mldsa.cc.o
+[208/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_rsa.cc.o
+[209/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_slhdsa.cc.o
+[210/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_x25519.cc.o
+[211/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_xwing.cc.o
+[212/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/pbkdf.cc.o
+[213/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/print.cc.o
+[214/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/scrypt.cc.o
+[215/436] Building CXX object CMakeFiles/crypto.dir/crypto/evp/sign.cc.o
+[216/436] Building CXX object CMakeFiles/crypto.dir/crypto/fipsmodule/fips_shared_support.cc.o
+[217/436] Building CXX object CMakeFiles/crypto.dir/crypto/fuzzer_mode.cc.o
+[218/436] Building CXX object CMakeFiles/crypto.dir/crypto/ex_data.cc.o
+[219/436] Building CXX object CMakeFiles/crypto.dir/crypto/hpke/hpke.cc.o
+[220/436] Building CXX object CMakeFiles/crypto.dir/crypto/lhash/lhash.cc.o
+[221/436] Building CXX object CMakeFiles/crypto.dir/crypto/hrss/hrss.cc.o
+[222/436] Building CXX object CMakeFiles/crypto.dir/crypto/md4/md4.cc.o
+[223/436] Building CXX object CMakeFiles/crypto.dir/crypto/md5/md5.cc.o
+[224/436] Building CXX object CMakeFiles/crypto.dir/crypto/mem.cc.o
+[225/436] Building CXX object CMakeFiles/crypto.dir/crypto/mlkem/mlkem.cc.o
+[226/436] Building CXX object CMakeFiles/crypto.dir/crypto/mldsa/mldsa.cc.o
+[227/436] Building CXX object CMakeFiles/crypto.dir/crypto/obj/obj_xref.cc.o
+[228/436] Building CXX object CMakeFiles/crypto.dir/crypto/obj/obj.cc.o
+[229/436] Building CXX object CMakeFiles/crypto.dir/crypto/pem/pem_all.cc.o
+[230/436] Building CXX object CMakeFiles/crypto.dir/crypto/pem/pem_info.cc.o
+[231/436] Building CXX object CMakeFiles/crypto.dir/crypto/pem/pem_lib.cc.o
+[232/436] Building CXX object CMakeFiles/crypto.dir/crypto/pem/pem_oth.cc.o
+[233/436] Building CXX object CMakeFiles/crypto.dir/crypto/pem/pem_pk8.cc.o
+[234/436] Building CXX object CMakeFiles/crypto.dir/crypto/pem/pem_pkey.cc.o
+[235/436] Building CXX object CMakeFiles/crypto.dir/crypto/pem/pem_x509.cc.o
+[236/436] Building CXX object CMakeFiles/crypto.dir/crypto/pem/pem_xaux.cc.o
+[237/436] Building CXX object CMakeFiles/crypto.dir/crypto/pkcs7/pkcs7.cc.o
+[238/436] Building CXX object CMakeFiles/crypto.dir/crypto/pkcs8/p5_pbev2.cc.o
+[239/436] Building CXX object CMakeFiles/crypto.dir/crypto/pkcs7/pkcs7_x509.cc.o
+[240/436] Building CXX object CMakeFiles/crypto.dir/crypto/pkcs8/pkcs8.cc.o
+[241/436] Building CXX object CMakeFiles/crypto.dir/crypto/poly1305/poly1305.cc.o
+[242/436] Building CXX object CMakeFiles/crypto.dir/crypto/pkcs8/pkcs8_x509.cc.o
+[243/436] Building CXX object CMakeFiles/crypto.dir/crypto/poly1305/poly1305_arm.cc.o
+[244/436] Building CXX object CMakeFiles/crypto.dir/crypto/poly1305/poly1305_vec.cc.o
+[245/436] Building CXX object CMakeFiles/crypto.dir/crypto/pool/pool.cc.o
+[246/436] Building CXX object CMakeFiles/crypto.dir/crypto/rand/deterministic.cc.o
+[247/436] Building CXX object CMakeFiles/crypto.dir/crypto/rand/forkunsafe.cc.o
+[248/436] Building CXX object CMakeFiles/crypto.dir/crypto/rand/fork_detect.cc.o
+[249/436] Building CXX object CMakeFiles/crypto.dir/crypto/rand/getentropy.cc.o
+[250/436] Building CXX object CMakeFiles/crypto.dir/crypto/rand/ios.cc.o
+[251/436] Building CXX object CMakeFiles/crypto.dir/crypto/rand/rand.cc.o
+[252/436] Building CXX object CMakeFiles/crypto.dir/crypto/rand/trusty.cc.o
+[253/436] Building CXX object CMakeFiles/crypto.dir/crypto/rand/urandom.cc.o
+[254/436] Building CXX object CMakeFiles/crypto.dir/crypto/rand/windows.cc.o
+[255/436] Building CXX object CMakeFiles/crypto.dir/crypto/rc4/rc4.cc.o
+[256/436] Building CXX object CMakeFiles/crypto.dir/crypto/refcount.cc.o
+[257/436] Building CXX object CMakeFiles/crypto.dir/crypto/rsa/rsa_crypt.cc.o
+[258/436] Building CXX object CMakeFiles/crypto.dir/crypto/rsa/rsa_asn1.cc.o
+[259/436] Building CXX object CMakeFiles/crypto.dir/crypto/rsa/rsa_extra.cc.o
+[260/436] Building CXX object CMakeFiles/crypto.dir/crypto/sha/sha1.cc.o
+[261/436] Building CXX object CMakeFiles/crypto.dir/crypto/rsa/rsa_print.cc.o
+[262/436] Building CXX object CMakeFiles/crypto.dir/crypto/sha/sha256.cc.o
+[263/436] Building CXX object CMakeFiles/crypto.dir/crypto/sha/sha512.cc.o
+[264/436] Building CXX object CMakeFiles/crypto.dir/crypto/siphash/siphash.cc.o
+[265/436] Building CXX object CMakeFiles/crypto.dir/crypto/slhdsa/slhdsa.cc.o
+[266/436] Building CXX object CMakeFiles/crypto.dir/crypto/spake2plus/spake2plus.cc.o
+[267/436] Building CXX object CMakeFiles/crypto.dir/crypto/stack/stack.cc.o
+[268/436] Building CXX object CMakeFiles/crypto.dir/crypto/thread.cc.o
+[269/436] Building CXX object CMakeFiles/crypto.dir/crypto/thread_none.cc.o
+[270/436] Building CXX object CMakeFiles/crypto.dir/crypto/thread_pthread.cc.o
+[271/436] Building CXX object CMakeFiles/crypto.dir/crypto/thread_win.cc.o
+[272/436] Building CXX object CMakeFiles/crypto.dir/crypto/trust_token/trust_token.cc.o
+[273/436] Building CXX object CMakeFiles/crypto.dir/crypto/trust_token/pmbtoken.cc.o
+[274/436] Building CXX object CMakeFiles/crypto.dir/crypto/trust_token/voprf.cc.o
+[275/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/a_digest.cc.o
+[276/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/a_verify.cc.o
+[277/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/a_sign.cc.o
+[278/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/algorithm.cc.o
+[279/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/asn1_gen.cc.o
+[280/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/by_dir.cc.o
+[281/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/i2d_pr.cc.o
+[282/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/by_file.cc.o
+[283/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/name_print.cc.o
+[284/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/rsa_pss.cc.o
+[285/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/t_crl.cc.o
+[286/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/policy.cc.o
+[287/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/t_req.cc.o
+[288/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/t_x509.cc.o
+[289/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/t_x509a.cc.o
+[290/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_akeya.cc.o
+[291/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_akey.cc.o
+[292/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_bcons.cc.o
+[293/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_alt.cc.o
+[294/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_bitst.cc.o
+[295/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_conf.cc.o
+[296/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_cpols.cc.o
+[297/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_enum.cc.o
+[298/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_crld.cc.o
+[299/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_extku.cc.o
+[300/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_genn.cc.o
+[301/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_ia5.cc.o
+[302/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_info.cc.o
+[303/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_int.cc.o
+[304/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_lib.cc.o
+[305/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_ocsp.cc.o
+[306/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_ncons.cc.o
+[307/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_pcons.cc.o
+[308/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_pmaps.cc.o
+[309/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_prn.cc.o
+[310/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_purp.cc.o
+[311/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_skey.cc.o
+[312/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509.cc.o
+[313/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_att.cc.o
+[314/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/v3_utl.cc.o
+[315/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_d2.cc.o
+[316/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_cmp.cc.o
+[317/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_def.cc.o
+[318/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_ext.cc.o
+[319/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_lu.cc.o
+[320/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_mtc.cc.o
+[321/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_obj.cc.o
+[322/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_req.cc.o
+[323/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_set.cc.o
+[324/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_trs.cc.o
+[325/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_txt.cc.o
+[326/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_v3.cc.o
+[327/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_vpm.cc.o
+[328/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509_vfy.cc.o
+[329/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509cset.cc.o
+[330/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509rset.cc.o
+[331/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509name.cc.o
+[332/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x509spki.cc.o
+[333/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x_all.cc.o
+[334/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x_algor.cc.o
+[335/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x_attrib.cc.o
+[336/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x_crl.cc.o
+[337/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x_exten.cc.o
+[338/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x_name.cc.o
+[339/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x_pubkey.cc.o
+[340/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x_req.cc.o
+[341/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x_sig.cc.o
+[342/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x_spki.cc.o
+[343/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x_x509a.cc.o
+[344/436] Building CXX object CMakeFiles/crypto.dir/crypto/x509/x_x509.cc.o
+[345/436] Building CXX object CMakeFiles/crypto.dir/crypto/xwing/xwing.cc.o
+[346/436] Building ASM object CMakeFiles/crypto.dir/crypto/curve25519/asm/x25519-asm-arm.S.o
+[347/436] Building ASM object CMakeFiles/crypto.dir/crypto/hrss/asm/poly_rq_mul.S.o
+[348/436] Building ASM object CMakeFiles/crypto.dir/crypto/poly1305/poly1305_arm_asm.S.o
+[349/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/aes128gcmsiv-x86_64-apple.S.o
+[350/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/aes128gcmsiv-x86_64-linux.S.o
+[351/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha-armv4-linux.S.o
+[352/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha-armv8-apple.S.o
+[353/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha-armv8-linux.S.o
+[354/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha-armv8-win.S.o
+[355/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha-x86-apple.S.o
+[356/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha-x86-linux.S.o
+[357/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha-x86_64-apple.S.o
+[358/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha-x86_64-linux.S.o
+[359/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha20_poly1305_armv8-apple.S.o
+[360/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha20_poly1305_armv8-linux.S.o
+[361/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha20_poly1305_armv8-win.S.o
+[362/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha20_poly1305_x86_64-apple.S.o
+[363/436] Building CXX object CMakeFiles/crypto.dir/gen/crypto/err_data.cc.o
+[364/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/md5-586-apple.S.o
+[365/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/md5-586-linux.S.o
+[366/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/chacha20_poly1305_x86_64-linux.S.o
+[367/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/md5-x86_64-apple.S.o
+[368/436] Building ASM object CMakeFiles/crypto.dir/gen/crypto/md5-x86_64-linux.S.o
+[369/436] Building ASM object CMakeFiles/crypto.dir/third_party/fiat/asm/fiat_curve25519_adx_mul.S.o
+[370/436] Building ASM object CMakeFiles/crypto.dir/third_party/fiat/asm/fiat_curve25519_adx_square.S.o
+[371/436] Linking CXX static library libcrypto.a
+[372/436] Building CXX object CMakeFiles/ssl.dir/ssl/bio_ssl.cc.o
+[373/436] Building CXX object CMakeFiles/ssl.dir/ssl/d1_lib.cc.o
+[374/436] Building CXX object CMakeFiles/ssl.dir/ssl/d1_both.cc.o
+[375/436] Building CXX object CMakeFiles/ssl.dir/ssl/d1_pkt.cc.o
+[376/436] Building CXX object CMakeFiles/ssl.dir/ssl/d1_srtp.cc.o
+[377/436] Building CXX object CMakeFiles/ssl.dir/ssl/dtls_method.cc.o
+[378/436] Building CXX object CMakeFiles/ssl.dir/ssl/dtls_record.cc.o
+[379/436] Building CXX object CMakeFiles/ssl.dir/ssl/encrypted_client_hello.cc.o
+[380/436] Building CXX object CMakeFiles/ssl.dir/ssl/handoff.cc.o
+[381/436] Building CXX object CMakeFiles/ssl.dir/ssl/extensions.cc.o
+[382/436] Building CXX object CMakeFiles/ssl.dir/ssl/handshake.cc.o
+[383/436] Building CXX object CMakeFiles/ssl.dir/ssl/handshake_client.cc.o
+[384/436] Building CXX object CMakeFiles/ssl.dir/ssl/handshake_server.cc.o
+[385/436] Building CXX object CMakeFiles/ssl.dir/ssl/s3_lib.cc.o
+[386/436] Building CXX object CMakeFiles/ssl.dir/ssl/s3_both.cc.o
+[387/436] Building CXX object CMakeFiles/ssl.dir/ssl/s3_pkt.cc.o
+[388/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_aead_ctx.cc.o
+[389/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_asn1.cc.o
+[390/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_buffer.cc.o
+[391/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_cert.cc.o
+[392/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_cipher.cc.o
+[393/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_file.cc.o
+[394/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_credential.cc.o
+[395/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_key_share.cc.o
+[396/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_privkey.cc.o
+[397/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_lib.cc.o
+[398/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_session.cc.o
+[399/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_stat.cc.o
+[400/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_transcript.cc.o
+[401/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_versions.cc.o
+[402/436] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_x509.cc.o
+[403/436] Building CXX object CMakeFiles/ssl.dir/ssl/t1_enc.cc.o
+[404/436] Building CXX object CMakeFiles/ssl.dir/ssl/tls13_both.cc.o
+[405/436] Building CXX object CMakeFiles/ssl.dir/ssl/tls13_client.cc.o
+[406/436] Building CXX object CMakeFiles/ssl.dir/ssl/tls13_enc.cc.o
+[407/436] Building CXX object CMakeFiles/ssl.dir/ssl/tls_method.cc.o
+[408/436] Building CXX object CMakeFiles/ssl.dir/ssl/tls13_server.cc.o
+[409/436] Building CXX object CMakeFiles/bssl.dir/tool/args.cc.o
+[410/436] Building CXX object CMakeFiles/ssl.dir/ssl/tls_record.cc.o
+[411/436] Linking CXX static library libssl.a
+[412/436] Building CXX object CMakeFiles/bssl.dir/tool/ciphers.cc.o
+[413/436] Building CXX object CMakeFiles/bssl.dir/tool/const.cc.o
+[414/436] Building CXX object CMakeFiles/bssl.dir/tool/digest.cc.o
+[415/436] Building CXX object CMakeFiles/bssl.dir/tool/fd.cc.o
+[416/436] Building CXX object CMakeFiles/bssl.dir/tool/client.cc.o
+[417/436] Building CXX object CMakeFiles/bssl.dir/tool/file.cc.o
+[418/436] Building CXX object CMakeFiles/bssl.dir/tool/generate_ech.cc.o
+[419/436] Building CXX object CMakeFiles/bssl.dir/tool/generate_ed25519.cc.o
+[420/436] Building CXX object CMakeFiles/bssl.dir/tool/pkcs12.cc.o
+[421/436] Building CXX object CMakeFiles/bssl.dir/tool/genrsa.cc.o
+[422/436] Building CXX object CMakeFiles/bssl.dir/tool/rand.cc.o
+[423/436] Building CXX object CMakeFiles/bssl.dir/tool/sign.cc.o
+[424/436] Building CXX object CMakeFiles/bssl.dir/tool/tool.cc.o
+[425/436] Building CXX object CMakeFiles/bssl.dir/tool/server.cc.o
+[426/436] Building CXX object ssl/test/CMakeFiles/bssl_shim.dir/async_bio.cc.o
+[427/436] Building CXX object CMakeFiles/bssl.dir/tool/transport_common.cc.o
+[428/436] Building CXX object ssl/test/CMakeFiles/bssl_shim.dir/handshake_util.cc.o
+[429/436] Building CXX object ssl/test/CMakeFiles/bssl_shim.dir/mock_quic_transport.cc.o
+[430/436] Building CXX object ssl/test/CMakeFiles/bssl_shim.dir/bssl_shim.cc.o
+[431/436] Building CXX object ssl/test/CMakeFiles/bssl_shim.dir/packeted_bio.cc.o
+[432/436] Building CXX object ssl/test/CMakeFiles/bssl_shim.dir/settings_writer.cc.o
+[433/436] Building CXX object ssl/test/CMakeFiles/bssl_shim.dir/test_state.cc.o
+[434/436] Linking CXX executable bssl
+[435/436] Building CXX object ssl/test/CMakeFiles/bssl_shim.dir/test_config.cc.o
+[436/436] Linking CXX executable ssl/test/bssl_shim
++ cmake --build work/build-chromium-stable --parallel 2 --target crypto_test ssl_test
+[1/106] Building CXX object CMakeFiles/boringssl_gtest.dir/third_party/googletest/googlemock/src/gmock-all.cc.o
+[2/106] Building CXX object CMakeFiles/test_support_lib.dir/crypto/test/abi_test.cc.o
+[3/106] Building CXX object CMakeFiles/test_support_lib.dir/crypto/test/der_trailing_data.cc.o
+[4/106] Building CXX object CMakeFiles/test_support_lib.dir/crypto/test/file_test.cc.o
+[5/106] Building CXX object CMakeFiles/test_support_lib.dir/crypto/test/file_test_gtest.cc.o

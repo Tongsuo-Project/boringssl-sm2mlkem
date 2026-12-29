@@ -1,0 +1,4 @@
+cases: 10005 random: 10000 input sha256: 3831cf436af7da3c0c27a9fc7271cd5f49ee510f09723467a46e738255195da4
+/path/to/build-workspace/work/sm2-native-root-tests/arm-sm2-diff.sh seconds: 23.26 output sha256: d50ed86bf43be6d5de6be9c75b2fa81894b43c4608a1df7170abac493ffc4d66
+work/sm2-ref seconds: 31.256 output sha256: d50ed86bf43be6d5de6be9c75b2fa81894b43c4608a1df7170abac493ffc4d66
+PASS: 10005 matched cases; shared secrets with leading zero: 38

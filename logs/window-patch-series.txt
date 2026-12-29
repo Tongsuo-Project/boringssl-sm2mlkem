@@ -1,0 +1,1 @@
+/path/to/build-workspace/sm2-native-optimized/patches/0001-Reduce-SM2-scalar-windows-with-proved-signed-radix-6.patch

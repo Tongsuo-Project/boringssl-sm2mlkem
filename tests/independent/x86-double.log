@@ -1,0 +1,4 @@
+PASS 245784 comparisons
+counts {'mul': 40092, 'add': 40092, 'sub': 40092, 'selfmul': 40092, 'sqr': 40092, 'neg': 40092, 'padd': 1476, 'pdbl': 336, 'psame': 36, 'pbase': 2616, 'pmul': 768}
+input SHA256 6ef9718ab569cb0a786111cb011b7cb229fbfabd67ecb88252d15849ba75ef6a
+output SHA256 a5ac87fd621ac3a742ffd7713d23b0c34ceca10d7ef3497f45769d924d7b6994

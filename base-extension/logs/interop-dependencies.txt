@@ -1,0 +1,33 @@
++ openssl version -a
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+built on: Tue Dec  1 21:17:49 2026 UTC
+platform: debian-amd64
+options:  bn(64,64)
+compiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -fzero-call-used-regs=used-gpr -Wa,--noexecstack -g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/openssl-3.5.10=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DZLIB -DZSTD -DNDEBUG -Wdate-time -D_FORTIFY_SOURCE=2
+OPENSSLDIR: "/usr/lib/ssl"
+ENGINESDIR: "/usr/lib/x86_64-linux-gnu/engines-3"
+MODULESDIR: "/usr/lib/x86_64-linux-gnu/ossl-modules"
+Seeding source: os-specific
+CPUINFO: OPENSSL_ia32cap=0xfffa32035f8bffff:0x1a415f66f1bf2fbb:0x00001c3020814010:0x0000000000000000:0x0000000000000000
++ openssl list -tls1_3 -tls-groups
+secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024
++ git -c http.sslCAInfo=/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem ls-remote --tags https://github.com/Tongsuo-Project/Tongsuo.git 'refs/tags/8.5*' 'refs/tags/v8.5*'
+80cfbe3eb194a4d30da90742273c305ad4d096be	refs/tags/8.5.0
+ddda6372654853932324f3d1fbceef7a70a7bacc	refs/tags/8.5.0-pre1
+540603a3ff952ce00590bca022015feffbfb7597	refs/tags/8.5.0-pre2
++ git -c http.sslCAInfo=/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem ls-remote https://github.com/openssl/openssl.git 'refs/tags/openssl-4.0*'
++ tail -20
+d2a596365b43f6005b2dea0e95935d65c37a8ba1	refs/tags/openssl-4.0.0
+11b7b6ea3b65a584e1d31408ed1bdb139465cffd	refs/tags/openssl-4.0.0^{}
+8fc644c108a448183580d8ee6f6f33bbb6d63ca6	refs/tags/openssl-4.0.0-alpha1
+a2d14571eca4168fde11d21ec7c42945dc1b8bdf	refs/tags/openssl-4.0.0-alpha1^{}
+9749e46663f25d2df53317ca0b94c86dd837d0e7	refs/tags/openssl-4.0.0-beta1
+470ad1757ee81b9a92ae02c26e6a6076b3027bd6	refs/tags/openssl-4.0.0-beta1^{}
+922a20d7de861a1612e5c0e879498e5b8986b749	refs/tags/openssl-4.0.1
+1e963a8680ec78ad2072792c7a1a71f3c530bd2e	refs/tags/openssl-4.0.1^{}
+9a06b9df6ca7b69b15e92cbf702ae20082c52a71	refs/tags/openssl-4.0.2
+f089acdf4bc7ba94a79f4bf6eb7362c3e7d14aa9	refs/tags/openssl-4.0.2^{}
+ae89995a4fdd66c460a916dce3950948a0b5a8e6	refs/tags/openssl-4.0.3
+af1775b60dfa141a4ad762585052cabeb9f37e9e	refs/tags/openssl-4.0.3^{}
+62a68575038f2bbf1483b4f692ba88021a918b87	refs/tags/openssl-4.0.4
+17b1bb350226597ba99c8670164dc63576f0d715	refs/tags/openssl-4.0.4^{}

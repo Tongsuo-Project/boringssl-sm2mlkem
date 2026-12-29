@@ -1,0 +1,4 @@
+mul_nohw PASS
+sqr_nohw PASS
+mul_adx PASS
+sqr_adx PASS

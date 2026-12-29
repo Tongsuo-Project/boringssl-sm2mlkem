@@ -1,0 +1,1 @@
+PASS: 125 points; total 250 actual AArch64 instruction invocations incl aliasing, valid curve/infinity, canonical bounds, canaries, stack scratch cleanse, AAPCS64 and 64 equal-PC/address trace samples (32 distinct inputs, two alias modes). No native timing/CT proof.
