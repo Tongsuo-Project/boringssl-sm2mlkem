@@ -1,0 +1,30 @@
+SERVER rsa-boringssl-boringssl ./work/131-port/interop-peer server 47445 /tmp/test-run/rsa.pem /tmp/test-run/rsa.key
+CLIENT rsa-boringssl-boringssl ./work/131-port/interop-peer client 47445 /tmp/test-run/rsa.pem /tmp/test-run/rsa.key
+PASS rsa-boringssl-boringssl
+SERVER rsa-peer0-client ./work/131-port/interop-peer server 60447 /tmp/test-run/rsa.pem /tmp/test-run/rsa.key
+CLIENT rsa-peer0-client ./work/tongsuo-850/apps/openssl s_client -connect 127.0.0.1:60447 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run/rsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS rsa-peer0-client
+SERVER rsa-peer0-server ./work/tongsuo-850/apps/openssl s_server -accept 127.0.0.1:51455 -cert /tmp/test-run/rsa.pem -key /tmp/test-run/rsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT rsa-peer0-server ./work/131-port/interop-peer client 51455 /tmp/test-run/rsa.pem /tmp/test-run/rsa.key
+PASS rsa-peer0-server
+SERVER rsa-peer1-client ./work/131-port/interop-peer server 51255 /tmp/test-run/rsa.pem /tmp/test-run/rsa.key
+CLIENT rsa-peer1-client ./work/openssl-404/apps/openssl s_client -connect 127.0.0.1:51255 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run/rsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS rsa-peer1-client
+SERVER rsa-peer1-server ./work/openssl-404/apps/openssl s_server -accept 127.0.0.1:55401 -cert /tmp/test-run/rsa.pem -key /tmp/test-run/rsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT rsa-peer1-server ./work/131-port/interop-peer client 55401 /tmp/test-run/rsa.pem /tmp/test-run/rsa.key
+PASS rsa-peer1-server
+SERVER ecdsa-boringssl-boringssl ./work/131-port/interop-peer server 43417 /tmp/test-run/ecdsa.pem /tmp/test-run/ecdsa.key
+CLIENT ecdsa-boringssl-boringssl ./work/131-port/interop-peer client 43417 /tmp/test-run/ecdsa.pem /tmp/test-run/ecdsa.key
+PASS ecdsa-boringssl-boringssl
+SERVER ecdsa-peer0-client ./work/131-port/interop-peer server 39099 /tmp/test-run/ecdsa.pem /tmp/test-run/ecdsa.key
+CLIENT ecdsa-peer0-client ./work/tongsuo-850/apps/openssl s_client -connect 127.0.0.1:39099 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run/ecdsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS ecdsa-peer0-client
+SERVER ecdsa-peer0-server ./work/tongsuo-850/apps/openssl s_server -accept 127.0.0.1:50003 -cert /tmp/test-run/ecdsa.pem -key /tmp/test-run/ecdsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT ecdsa-peer0-server ./work/131-port/interop-peer client 50003 /tmp/test-run/ecdsa.pem /tmp/test-run/ecdsa.key
+PASS ecdsa-peer0-server
+SERVER ecdsa-peer1-client ./work/131-port/interop-peer server 51959 /tmp/test-run/ecdsa.pem /tmp/test-run/ecdsa.key
+CLIENT ecdsa-peer1-client ./work/openssl-404/apps/openssl s_client -connect 127.0.0.1:51959 -servername localhost -verify_hostname localhost -CAfile /tmp/test-run/ecdsa.pem -verify_return_error -groups curveSM2MLKEM768 -tls1_3 -ign_eof
+PASS ecdsa-peer1-client
+SERVER ecdsa-peer1-server ./work/openssl-404/apps/openssl s_server -accept 127.0.0.1:51777 -cert /tmp/test-run/ecdsa.pem -key /tmp/test-run/ecdsa.key -groups curveSM2MLKEM768 -tls1_3 -www -naccept 1
+CLIENT ecdsa-peer1-server ./work/131-port/interop-peer client 51777 /tmp/test-run/ecdsa.pem /tmp/test-run/ecdsa.key
+PASS ecdsa-peer1-server

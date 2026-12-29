@@ -1,0 +1,8 @@
+[1/6] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sm2-x86_64-asm-linux.S.o
+[2/6] Linking CXX static library libcrypto.a
+[3/6] Building CXX object CMakeFiles/ssl_test.dir/ssl/ssl_internal_test.cc.o
+[4/6] Building CXX object CMakeFiles/crypto_test.dir/crypto/fipsmodule/ec/ec_test.cc.o
+[5/6] Building CXX object CMakeFiles/ssl_test.dir/ssl/ssl_test.cc.o
+[6/6] Linking CXX executable ssl_test
+
+Full CMake SSL test target completed compiling and linking. Its redundant runtime invocation and dependent shim rebuild were interrupted after relinked final-library runtime tests passed. See ssl-gtests.log and runner-*-relink.log.

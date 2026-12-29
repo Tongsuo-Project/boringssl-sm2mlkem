@@ -1,0 +1,8 @@
+PASS mul_nohw out/a/b alias, nontrivial/zero inputs
+PASS sqr_nohw out/a/b alias, nontrivial/zero inputs
+PASS mul_adx out/a/b alias, nontrivial/zero inputs
+PASS sqr_adx out/a/b alias, nontrivial/zero inputs
+PASS add out/a/b alias, nontrivial/zero inputs
+PASS sub out/a/b alias, nontrivial/zero inputs
+PASS point_double_nohw out/a/b alias, nontrivial/zero inputs
+PASS point_double_adx out/a/b alias, nontrivial/zero inputs

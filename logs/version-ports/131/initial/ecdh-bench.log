@@ -1,0 +1,23 @@
+Tue Dec 29 09:57:49 UTC 2026
+x86_64
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+gcc (Debian 14.2.0-19) 14.2.0
+Release -O3 -DNDEBUG, cpu 7; 250 ECDH pairs per curve per repetition, median of 500 times per operation
+trial 1
+P-256 median generate 10.31 us, derive 58.58 us; 250 pairs match
+SM2 median generate 12.28 us, derive 73.46 us; 250 pairs match
+trial 2
+P-256 median generate 10.53 us, derive 60.55 us; 250 pairs match
+SM2 median generate 12.04 us, derive 73.17 us; 250 pairs match
+trial 3
+P-256 median generate 10.43 us, derive 58.89 us; 250 pairs match
+SM2 median generate 12.04 us, derive 73.36 us; 250 pairs match
+trial 4
+P-256 median generate 10.54 us, derive 59.90 us; 250 pairs match
+SM2 median generate 12.19 us, derive 74.58 us; 250 pairs match
+trial 5
+P-256 median generate 10.38 us, derive 59.06 us; 250 pairs match
+SM2 median generate 12.30 us, derive 73.85 us; 250 pairs match
+fallback CPU features masked
+P-256 median generate 12.69 us, derive 65.19 us; 250 pairs match
+SM2 median generate 14.59 us, derive 83.75 us; 250 pairs match

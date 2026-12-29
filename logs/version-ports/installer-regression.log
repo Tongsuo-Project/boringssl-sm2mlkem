@@ -1,0 +1,10 @@
+test_bad_patch_is_nonmutating (__main__.InstallerTests.test_bad_patch_is_nonmutating) ... ok
+test_detect_chromium_checkout (__main__.InstallerTests.test_detect_chromium_checkout) ... ok
+test_full_and_idempotent (__main__.InstallerTests.test_full_and_idempotent) ... ok
+test_previous_generic_upgrade (__main__.InstallerTests.test_previous_generic_upgrade) ... ok
+test_reject_dirty_and_unknown (__main__.InstallerTests.test_reject_dirty_and_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 13.571s
+
+OK

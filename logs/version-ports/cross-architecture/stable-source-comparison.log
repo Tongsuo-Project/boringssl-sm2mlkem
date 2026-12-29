@@ -1,0 +1,9 @@
+IDENTICAL crypto/fipsmodule/ec/asm/sm2-armv8-asm.pl
+IDENTICAL crypto/fipsmodule/ec/asm/sm2-x86_64-asm.pl
+IDENTICAL gen/bcm/sm2-armv8-asm-linux.S
+IDENTICAL gen/bcm/sm2-x86_64-asm-linux.S
+IDENTICAL crypto/fipsmodule/ec/ec_montgomery.cc.inc
+IDENTICAL crypto/fipsmodule/ec/felem.cc.inc
+IDENTICAL crypto/fipsmodule/ec/simple_mul.cc.inc
+IDENTICAL crypto/fipsmodule/ec/sm2_base_table.h
+IDENTICAL crypto/fipsmodule/ec/generate_sm2_base_table.py

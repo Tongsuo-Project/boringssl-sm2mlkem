@@ -1,0 +1,6 @@
+CPU8 group keyshare medians (microseconds); 1000/group, all length and secret equality checks success
+X25519 1000 [20.592, 53.828, 33.6145]
+P-256 1000 [12.929, 61.6685, 49.2405]
+SM2-plain-direct 1000 [14.2615, 68.5145, 54.308]
+X25519MLKEM768 1000 [57.3685, 94.7605, 67.2685]
+curveSM2MLKEM768 1000 [50.842, 109.2345, 88.2995]

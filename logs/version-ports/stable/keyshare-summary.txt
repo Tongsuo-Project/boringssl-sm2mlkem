@@ -1,0 +1,5 @@
+X25519 1000 generate_ns 20.994us encap_ns 54.268us decap_ns 33.599us wire 32 32 32
+P-256 1000 generate_ns 15.058us encap_ns 62.469us decap_ns 49.397us wire 65 65 32
+SM2-plain-direct 1000 generate_ns 14.608us encap_ns 69.450us decap_ns 54.809us wire 65 65 32
+X25519MLKEM768 1000 generate_ns 47.688us encap_ns 83.706us decap_ns 60.215us wire 1216 1120 64
+curveSM2MLKEM768 1000 generate_ns 39.157us encap_ns 97.557us decap_ns 80.540us wire 1249 1153 64

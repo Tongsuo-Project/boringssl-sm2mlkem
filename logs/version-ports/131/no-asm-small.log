@@ -1,0 +1,3 @@
+Exact initial tree: a3863ab0a89a072a8dc6edd59d906ae08d1b8882
+PASS OPENSSL_NO_ASM (syntax only)
+PASS OPENSSL_SMALL (syntax only)

@@ -1,0 +1,26 @@
+stable
+5fdb42007a493a5ae178e7cbc704ca183bc37938cad85845bbfa15814968b627  work/port-validation/stable-arm-linked-asm.o
+PASS 82344 comparisons
+counts {'mul': 13092, 'add': 13092, 'sub': 13092, 'selfmul': 13092, 'sqr': 13092, 'neg': 13092, 'padd': 666, 'pdbl': 66, 'psame': 36, 'pbase': 2436, 'pmul': 588}
+input SHA256 44c58850247bd5c08030fcc680ff9f3c3930efd0ccee00eb35d94016ecdd0ebb
+output SHA256 ca43a8c59e26ba610bb2aa414352d1067ce3556e0522608700909096931b3c6e
+PASS 1378 signed-radix64 targeted scalar cases
+input SHA256 e21d6e3840640b557a2172434947bf1ede0e5dd007f70c39af028ccd4e80a1ca
+output SHA256 68d8f33b29ec8800d07eab0d3b20a333bea25461a8918ef408f960656a41d7da
+PASS 31301 affine cases
+counts xy/x/y/batch: [10100, 10100, 10100, 1001]
+input SHA256 9344698f35917fb9731501eab8ca2fe4f0773b148a587bfca6c33ba93164e8b3
+output SHA256 f79a66ec5a22bacefa31d6f5ed110f39f27fb647dfbcc3e68e4ba144c0708314
+131
+b75d15d487fa3fd649b09acdc3ba8ab0f6ae23a5e042cd102aab35446f3532a8  work/port-validation/131-arm-linked-asm.o
+PASS 82344 comparisons
+counts {'mul': 13092, 'add': 13092, 'sub': 13092, 'selfmul': 13092, 'sqr': 13092, 'neg': 13092, 'padd': 666, 'pdbl': 66, 'psame': 36, 'pbase': 2436, 'pmul': 588}
+input SHA256 44c58850247bd5c08030fcc680ff9f3c3930efd0ccee00eb35d94016ecdd0ebb
+output SHA256 ca43a8c59e26ba610bb2aa414352d1067ce3556e0522608700909096931b3c6e
+PASS 1378 signed-radix64 targeted scalar cases
+input SHA256 e21d6e3840640b557a2172434947bf1ede0e5dd007f70c39af028ccd4e80a1ca
+output SHA256 68d8f33b29ec8800d07eab0d3b20a333bea25461a8918ef408f960656a41d7da
+PASS 31301 affine cases
+counts xy/x/y/batch: [10100, 10100, 10100, 1001]
+input SHA256 9344698f35917fb9731501eab8ca2fe4f0773b148a587bfca6c33ba93164e8b3
+output SHA256 f79a66ec5a22bacefa31d6f5ed110f39f27fb647dfbcc3e68e4ba144c0708314

@@ -1,0 +1,9 @@
+f8b562e4c31192f04cc1873c64277d39fb7a1dcd
+a3863ab0a89a072a8dc6edd59d906ae08d1b8882
+clang version 19.1.7 (https://github.com/ziglang/zig-bootstrap de1b01a8c1dddf75a560123ac1c2ab182b4830da)
+Target: aarch64-unknown-linux-musl
+Thread model: posix
+InstalledDir: work/toolchain/arm-emulation/ziglang
+fae97041a9d5e392a22baee6b0229a551848013654617ee7ec2d355edabbfc2e  work/port-validation/131-arm-build/libcrypto.a
+abba3cd2cb4687b24e857a6bd520cca2160accfdbc4eedf0fcb7db096156893f  work/sm2-ref
+qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)

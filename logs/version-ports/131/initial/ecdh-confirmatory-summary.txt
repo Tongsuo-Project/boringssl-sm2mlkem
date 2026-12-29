@@ -1,0 +1,12 @@
+ecdh-x86-confirm-trial-0.csv {('P-256', 'generate'): 7.946, ('P-256', 'derive'): 48.613, ('SM2', 'generate'): 9.146, ('SM2', 'derive'): 53.7925} overhead % [15.101938082053866, 10.65455742291157]
+ecdh-x86-confirm-trial-1.csv {('P-256', 'generate'): 7.9435, ('P-256', 'derive'): 48.6165, ('SM2', 'generate'): 9.162, ('SM2', 'derive'): 53.8035} overhead % [15.33958582488828, 10.669217241060135]
+ecdh-x86-confirm-trial-2.csv {('P-256', 'generate'): 7.955, ('P-256', 'derive'): 48.6155, ('SM2', 'generate'): 9.171, ('SM2', 'derive'): 53.802} overhead % [15.285983658076674, 10.668408223714664]
+ecdh-x86-confirm-trial-3.csv {('P-256', 'generate'): 7.951, ('P-256', 'derive'): 48.5995, ('SM2', 'generate'): 9.157, ('SM2', 'derive'): 53.8015} overhead % [15.167903408376304, 10.703813825245124]
+ecdh-x86-confirm-trial-4.csv {('P-256', 'generate'): 7.945, ('P-256', 'derive'): 48.607, ('SM2', 'generate'): 9.16, ('SM2', 'derive'): 53.808} overhead % [15.292636878539966, 10.700104923159227]
+ecdh-x86-confirm-trial-5.csv {('P-256', 'generate'): 7.9725, ('P-256', 'derive'): 48.6515, ('SM2', 'generate'): 9.1635, ('SM2', 'derive'): 53.7985} overhead % [14.938852304797745, 10.579324378487808]
+ecdh-x86-confirm-trial-6.csv {('P-256', 'generate'): 7.94, ('P-256', 'derive'): 48.6265, ('SM2', 'generate'): 9.168, ('SM2', 'derive'): 53.797} overhead % [15.465994962216612, 10.633091010045948]
+ecdh-x86-confirm-trial-7.csv {('P-256', 'generate'): 7.9525, ('P-256', 'derive'): 48.5995, ('SM2', 'generate'): 9.154, ('SM2', 'derive'): 53.7935} overhead % [15.108456460232645, 10.687352750542711]
+ecdh-x86-confirm-trial-8.csv {('P-256', 'generate'): 7.9135, ('P-256', 'derive'): 48.5665, ('SM2', 'generate'): 9.137, ('SM2', 'derive'): 53.819} overhead % [15.460921210589508, 10.815067999547011]
+ecdh-x86-confirm-trial-9.csv {('P-256', 'generate'): 7.933, ('P-256', 'derive'): 48.567, ('SM2', 'generate'): 9.141, ('SM2', 'derive'): 53.7985} overhead % [15.227530568511295, 10.77171742129428]
+median {('P-256', 'generate'): 7.9455, ('P-256', 'derive'): 48.61, ('SM2', 'generate'): 9.1585, ('SM2', 'derive'): 53.8}
+gen gap % 15.266503052042047 derive gap % 10.67681547006789

@@ -1,0 +1,4 @@
+PASS 31301 affine cases
+counts xy/x/y/batch: [10100, 10100, 10100, 1001]
+input SHA256 9344698f35917fb9731501eab8ca2fe4f0773b148a587bfca6c33ba93164e8b3
+output SHA256 f79a66ec5a22bacefa31d6f5ed110f39f27fb647dfbcc3e68e4ba144c0708314

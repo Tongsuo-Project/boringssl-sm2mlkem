@@ -1,0 +1,11 @@
+Stable initial timing; x86 Release GCC 14.2.0, CPU 8 pin; other build/test jobs active.
+2026-12-29T17:57:07,969347384+08:00
+trial 1
+P-256 median generate 8.20 us, derive 48.58 us; 250 pairs match
+SM2 median generate 9.44 us, derive 54.28 us; 250 pairs match
+trial 2
+P-256 median generate 8.19 us, derive 48.59 us; 250 pairs match
+SM2 median generate 9.41 us, derive 54.22 us; 250 pairs match
+trial 3
+P-256 median generate 8.18 us, derive 48.58 us; 250 pairs match
+SM2 median generate 9.42 us, derive 54.25 us; 250 pairs match

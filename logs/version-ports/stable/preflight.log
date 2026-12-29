@@ -1,0 +1,19 @@
+Applying 0001-sm2-ec.patch
+fa9fa9700333256611264a1a5d1c12e7ad81894d
+Applying 0002-sm2mlkem-tls.patch
+5d0780aedee1da7312f6554122f21b3921c01fd8
+Applying 0003-Port-native-SM2-optimization-to-Chromium-Stable-Bori.patch
+../stable-port/patches/0003-Port-native-SM2-optimization-to-Chromium-Stable-Bori.patch:1923: trailing whitespace.
+# 
+../stable-port/patches/0003-Port-native-SM2-optimization-to-Chromium-Stable-Bori.patch:1925: trailing whitespace.
+# 
+../stable-port/patches/0003-Port-native-SM2-optimization-to-Chromium-Stable-Bori.patch:1932: trailing whitespace.
+# 
+../stable-port/patches/0003-Port-native-SM2-optimization-to-Chromium-Stable-Bori.patch:1935: trailing whitespace.
+# 
+../stable-port/patches/0003-Port-native-SM2-optimization-to-Chromium-Stable-Bori.patch:20825: trailing whitespace.
+.text	
+warning: squelched 29 whitespace errors
+warning: 34 lines add whitespace errors.
+ce1312f655ca8725004179df1a436c8692bbf112
+PASS exact tree

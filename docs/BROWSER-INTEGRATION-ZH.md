@@ -8,9 +8,9 @@
 
 | 目标 | 实际 BoringSSL 基线 | 可交付内容 |
 |---|---|---|
-| 独立优化 BoringSSL main | `f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3` | 完整六阶段 Patch；最终参考 Commit `7e8fa45e6008cb8e8ab4cad47e53a09c546755af` |
-| Chromium 159.0.8154.112 | `7968531b8f882e3ab4c38fac8d8674231f40442e` | 两阶段通用 Montgomery 曲线/TLS Patch；仅四文件、**未完整 Chromium 编译**的 TCP TLS 适配草案；**尚未移植本次原生优化** |
-| Chromium 131 | `cd95210465496ac2337b313cf49f607762abe286` | 历史通用曲线/TLS 兼容基线，不建议生产部署 |
+| 独立优化 BoringSSL main | `f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3` | 原生优化 Patch；自动识别并安装 |
+| Chromium 159.0.8154.112 | `7968531b8f882e3ab4c38fac8d8674231f40442e` | 原生优化 BoringSSL 移植；另附四文件 TCP TLS 适配草案（待完整 Chromium 构建） |
+| Chromium 131.0.6778.85 | `cd95210465496ac2337b313cf49f607762abe286` | 原生优化 BoringSSL 历史兼容基线，不建议生产部署 |
 | Chromium 140 | `0a0009998fa180695f3e2071805dc03c9a5f3124` | 曲线部分，非完整 TLS 交付 |
 
 原生优化采用基于实际进程 CPU 特征的 x86-64 ADX/BMI2 或普通汇编路径，以及 AArch64 原生路径；不需要在服务器识别客户端是 Windows/Linux/macOS。所有 CPU 路径使用相同协议和数学结果，不通过网络协商汇编算法。其他架构、禁用汇编及小体积构建使用原有通用方案；各平台实际编译及 ABI 验证状态以本包测试报告为准。
@@ -42,7 +42,8 @@ git clone https://github.com/google/boringssl.git boringssl-sm2
 cd boringssl-sm2
 git checkout -b vendor/sm2-main f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
 test -z "$(git status --porcelain)"
-git am "$PKG"/patches/main-complete/*.patch
+python3 "$PKG/scripts/apply_patch.py" . --dry-run
+python3 "$PKG/scripts/apply_patch.py" .
 # 检查最终源树（重新 git am 的 Commit ID 可能因提交人、时间而改变）
 test "$(git rev-parse HEAD^{tree})" = 0e850e49f59f4d04ab0345b56d859f2bca9d1f81
 python3 crypto/fipsmodule/ec/generate_sm2_base_table.py --check
@@ -52,9 +53,9 @@ cmake --build build --parallel
 ctest --test-dir build --output-on-failure
 ```
 
-只有已经应用原始两阶段 Patch 且源树为 `ca94ffd427c7ecb30481c691e0cf964acf3965a2` 的主线工程，才使用 `git am "$PKG"/patches/000*.patch` 增量四阶段序列；不可和完整六阶段重复应用。先在临时工作树检查每一阶段（例如 `git apply --check /path/to/next.patch`），然后用 `git am` 保留提交边界。失败时 `git am --abort`，不要跳过失败或强行三方合并。
+同一个脚本也识别此前已应用原始两阶段 Patch 的三套已知基线，自动选择增量优化补丁；预检查整套补丁、核对最终 Git tree，并在已完成安装时提示成功而不重复修改。其他源码 fork 需重新适配。
 
-### B. Chromium 159 精确基线（先只采用通用版本）
+### B. Chromium 159 精确基线（原生优化版）
 
 ```sh
 export PKG=/absolute/path/to/sm2-native-optimized
@@ -62,8 +63,8 @@ cd /path/to/chromium/src
 test "$(git rev-parse HEAD)" = "$(git rev-parse '159.0.8154.112^{commit}')"
 test "$(git -C third_party/boringssl/src rev-parse HEAD)" = 7968531b8f882e3ab4c38fac8d8674231f40442e
 test -z "$(git -C third_party/boringssl/src status --porcelain)"
-python3 "$PKG/base-extension/scripts/apply_patch.py" third_party/boringssl/src --dry-run
-python3 "$PKG/base-extension/scripts/apply_patch.py" third_party/boringssl/src
+python3 "$PKG/scripts/apply_patch.py" . --dry-run
+python3 "$PKG/scripts/apply_patch.py" .
 git switch -c vendor/sm2-159
 git apply --check "$PKG/base-extension/patches/chromium-159-browser/0001-draft-tcp-socket-opt-in.patch"
 git am "$PKG/base-extension/patches/chromium-159-browser/0001-draft-tcp-socket-opt-in.patch"
@@ -78,7 +79,7 @@ out/SM2Review/net_unittests
 # 按厂商现有 browser_tests 分片及 TLS/HTTP/2/代理集成测试运行
 ```
 
-新增原生汇编优化的 Chromium 移植需要以 DEPS 锁定版本为底座，逐文件适配并重新生成 BoringSSL/GN 源列表，包含 Linux、Apple、Windows 对应汇编输出、prefix symbol 与 ABI 元数据；完成全平台编译和测试后才能选择该优化版本。不能将 main 的四阶段性能 Patch 直接套到稳定版。无汇编/小体积变体需单独构建、测试；不要通过人为定义 ADX 等宏强制执行 CPU 不支持的指令。
+原生优化补丁以各自的 BoringSSL DEPS 基线独立适配。BoringSSL 的跨平台生成文件和测试状态见[多版本验证报告](VERSION-PORTS.md)。浏览器厂商仍须使用本地 GN/Ninja 对完整产品、各目标 OS 与 ABI 做实际构建和回归；无汇编/小体积变体同样需验收。Chromium 131 的 BoringSSL 兼容补丁由同一个脚本自动选择，浏览器网络栈草案则以 159 为参考移植。
 
 ## 4. 连接策略与 Feature Flag
 
@@ -116,4 +117,4 @@ TCP socket 草案仅覆盖新连接的局部策略。以上 HTTP 请求层、Net
 
 发布阻塞条件：未知基线、任何未完成的 Required 旁路测试、缺失实机平台/侧信道审核、未解决的高风险安全问题、未满足既定性能预算，均不能标为生产就绪。
 
-原始协议、通用移植及草案的详细版本和日志见 `base-extension/README.md`、`base-extension/manifest.json`、`base-extension/docs/CHROMIUM-INTEGRATION.md`、`base-extension/SECURITY.md`。本次原生优化的代码和证据见包根 README、`patches/`、`tests/`、`logs/`、`benchmarks/`；以实际测试结果和记录为准。
+原始协议、历史通用移植及草案的详细版本和日志见 `base-extension/README.md`、`base-extension/manifest.json`、`base-extension/docs/CHROMIUM-INTEGRATION.md`、`base-extension/SECURITY.md`。本次原生优化的代码和证据见包根 README、`patches/`、`tests/`、`logs/`、`benchmarks/`；以实际测试结果和记录为准。

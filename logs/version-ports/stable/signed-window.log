@@ -1,0 +1,3 @@
+PASS 1378 signed-radix64 targeted scalar cases
+input SHA256 e21d6e3840640b557a2172434947bf1ede0e5dd007f70c39af028ccd4e80a1ca
+output SHA256 68d8f33b29ec8800d07eab0d3b20a333bea25461a8918ef408f960656a41d7da

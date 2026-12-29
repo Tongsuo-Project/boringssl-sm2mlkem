@@ -1,0 +1,7 @@
+ecdh-x86-tail-trial-0.csv {('P-256', 'generate'): 7.857, ('P-256', 'derive'): 48.586, ('SM2', 'generate'): 9.0655, ('SM2', 'derive'): 53.852} overhead % [15.381188748886343, 10.83851315193678]
+ecdh-x86-tail-trial-1.csv {('P-256', 'generate'): 7.845, ('P-256', 'derive'): 48.554, ('SM2', 'generate'): 9.0485, ('SM2', 'derive'): 53.922} overhead % [15.340981516889741, 11.055731762573618]
+ecdh-x86-tail-trial-2.csv {('P-256', 'generate'): 7.845, ('P-256', 'derive'): 48.527, ('SM2', 'generate'): 9.064, ('SM2', 'derive'): 53.876} overhead % [15.53855959209689, 11.02272961444144]
+ecdh-x86-tail-trial-3.csv {('P-256', 'generate'): 7.869, ('P-256', 'derive'): 48.5985, ('SM2', 'generate'): 9.059, ('SM2', 'derive'): 53.853} overhead % [15.122633117295713, 10.81206210068213]
+ecdh-x86-tail-trial-4.csv {('P-256', 'generate'): 7.8655, ('P-256', 'derive'): 48.573, ('SM2', 'generate'): 9.07, ('SM2', 'derive'): 53.8775} overhead % [15.313711779289306, 10.920676095773363]
+median {('P-256', 'generate'): 7.857, ('P-256', 'derive'): 48.573, ('SM2', 'generate'): 9.064, ('SM2', 'derive'): 53.876}
+gen gap % 15.362097492681691 derive gap % 10.917587960389508

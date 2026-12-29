@@ -1,0 +1,1 @@
+Predeclared final-window experiment 2c10c289: CPU8 pinned, exact same harness and five alternating 500-sample trials per curve/operation as original. All raw retained; no exclusions. Retain only if clearly beneficial, compare both original datasets. Scope: native SM2 final public fixed-base window; same underlying arithmetic, portable fallback and existing unit tests unchanged.

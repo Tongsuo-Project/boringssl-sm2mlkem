@@ -1,0 +1,38 @@
+=== previously installed generic version: incremental ===
+Matched: chromium-131-native-upgrade c930b039cf9175ec7e28ee2b2e0e3c85c9c9d8ad
+Preflight OK: 0003-native-sm2.patch
+Dry-run only: no files or commits changed.
+Matched: chromium-131-native-upgrade c930b039cf9175ec7e28ee2b2e0e3c85c9c9d8ad
+Preflight OK: 0003-native-sm2.patch
+Applying: Port native SM2 Montgomery and signed-window kernels to Chromium 131
+Applied: chromium-131-native-upgrade cddbd8dfcdd454f24c52ae33d822f9e15aa8d7ff
+a3863ab0a89a072a8dc6edd59d906ae08d1b8882
+=== pristine upstream: complete ===
+Warning: you are leaving 3 commits behind, not connected to
+any of your branches:
+
+  cddbd8d Port native SM2 Montgomery and signed-window kernels to Chromium 131
+  c930b03 Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+  7293f9e Add internal fixed SM2 curve using generic EC Montgomery method
+
+If you want to keep them by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> cddbd8d
+
+HEAD is now at cd95210 Suppress cast function type warnings where needed for bio
+Matched: chromium-131-native-complete cd95210465496ac2337b313cf49f607762abe286
+Preflight OK: 0001-sm2-ec.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Preflight OK: 0003-native-sm2.patch
+Dry-run only: no files or commits changed.
+Matched: chromium-131-native-complete cd95210465496ac2337b313cf49f607762abe286
+Preflight OK: 0001-sm2-ec.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Preflight OK: 0003-native-sm2.patch
+Applying: Add internal fixed SM2 curve using generic EC Montgomery method
+Applying: Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+Applying: Port native SM2 Montgomery and signed-window kernels to Chromium 131
+Applied: chromium-131-native-complete 79a81661eae8ba555b1b71a0135e29d81823b6d6
+a3863ab0a89a072a8dc6edd59d906ae08d1b8882
+Already installed: chromium-131-native-complete a3863ab0a89a072a8dc6edd59d906ae08d1b8882

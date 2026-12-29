@@ -1,0 +1,6 @@
+Matched: previous-phase2-main-incremental 990436f92f49f5817bcc062e472b269a02057c97
+Preflight OK: 0001-Add-SM2-specific-constant-time-fixed-generator-table.patch
+Preflight OK: 0002-Use-signed-width-7-SM2-positional-generator-multipli.patch
+Preflight OK: 0003-Use-SM2-specific-native-Montgomery-and-point-kernels.patch
+Preflight OK: 0004-Reduce-SM2-scalar-windows-with-proved-signed-radix-6.patch
+Dry-run only: no files or commits changed.

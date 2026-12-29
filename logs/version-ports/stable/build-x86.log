@@ -1,0 +1,171 @@
+ninja: Entering directory `../build-chromium-stable'
+[0/1] Re-running CMake...
+-- Checking for module 'libunwind-generic>=1.3.0'
+--   Package 'libunwind-generic', required by 'virtual:world', not found
+libunwind not found. Disabling unwind tests.
+-- Failed to find LLVM FileCheck
+-- Google Benchmark version: v1.9.5, normalized to 1.9.5
+-- Configuring done (0.1s)
+-- Generating done (0.2s)
+-- Build files have been written to: $WORKSPACE/work/build-chromium-stable
+[1/58] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sm2-armv8-asm-linux.S.o
+[2/58] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sm2-armv8-asm-apple.S.o
+[3/58] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sm2-armv8-asm-win.S.o
+[4/58] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sm2-x86_64-asm-apple.S.o
+[5/58] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sm2-x86_64-asm-linux.S.o
+[6/58] Building CXX object CMakeFiles/crypto.dir/crypto/ec/ec_derive.cc.o
+[7/58] Building CXX object CMakeFiles/crypto.dir/crypto/ec/ec_asn1.cc.o
+[8/58] Building CXX object CMakeFiles/crypto.dir/crypto/ec/hash_to_curve.cc.o
+[9/58] Building CXX object CMakeFiles/crypto.dir/crypto/ecdh/ecdh.cc.o
+[10/58] Building CXX object CMakeFiles/crypto.dir/crypto/ecdsa/ecdsa_asn1.cc.o
+[11/58] Building CXX object CMakeFiles/crypto.dir/crypto/ecdsa/ecdsa_p1363.cc.o
+[12/58] Building CXX object CMakeFiles/crypto.dir/crypto/evp/p_ec.cc.o
+[13/58] Building CXX object CMakeFiles/crypto.dir/crypto/spake2plus/spake2plus.cc.o
+[14/58] Building CXX object CMakeFiles/crypto.dir/crypto/hpke/hpke.cc.o
+[15/58] Building CXX object CMakeFiles/crypto.dir/crypto/trust_token/pmbtoken.cc.o
+[16/58] Building CXX object CMakeFiles/crypto.dir/crypto/trust_token/trust_token.cc.o
+[17/58] Building CXX object CMakeFiles/crypto.dir/crypto/trust_token/voprf.cc.o
+[18/58] Building CXX object CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o
+FAILED: [code=1] CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o 
+/usr/bin/c++ -DBORINGSSL_IMPLEMENTATION -I$WORKSPACE/work/boringssl-chromium-stable/include -fno-strict-aliasing -ggdb -fno-common -fvisibility=hidden -O3 -DNDEBUG -std=gnu++17 -Werror -Wformat=2 -Wmissing-field-initializers -Wshadow -Wsign-compare -Wtype-limits -Wvla -Wwrite-strings -Wimplicit-fallthrough -Wall -Wformat-signedness -Wno-free-nonheap-object -Wmissing-declarations -fno-exceptions -fno-rtti -MD -MT CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o -MF CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o.d -o CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o -c $WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/bcm.cc
+In file included from $WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/ec_montgomery.cc.inc:25,
+                 from $WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/bcm.cc:87:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h:21:28: error: ‘sm2_x86_64_mul_adx’ has not been declared
+   21 | DECLARE_ASM_FUNCTION(void, sm2_x86_64_mul_adx,
+      |                            ^~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h:22:5: error: expected identifier before ‘(’ token
+   22 |     (BN_ULONG out[4], const BN_ULONG a[4], const BN_ULONG b[4]))
+      |     ^
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h:23:1: error: expected constructor, destructor, or type conversion before ‘DECLARE_ASM_FUNCTION’
+   23 | DECLARE_ASM_FUNCTION(void, sm2_x86_64_mul_nohw,
+      | ^~~~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h: In function ‘void bssl::sm2_native_sqr(BN_ULONG*, const BN_ULONG*)’:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h:66:5: error: ‘sm2_x86_64_sqr_adx’ was not declared in this scope
+   66 |     sm2_x86_64_sqr_adx(out, a);
+      |     ^~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h:68:5: error: ‘sm2_x86_64_sqr_nohw’ was not declared in this scope
+   68 |     sm2_x86_64_sqr_nohw(out, a);
+      |     ^~~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h: In function ‘void bssl::sm2_native_add(const EC_GROUP*, BN_ULONG*, const BN_ULONG*, const BN_ULONG*)’:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h:81:3: error: ‘sm2_x86_64_add’ was not declared in this scope
+   81 |   sm2_x86_64_add(out, a, b);
+      |   ^~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h: In function ‘void bssl::sm2_native_sub(const EC_GROUP*, BN_ULONG*, const BN_ULONG*, const BN_ULONG*)’:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h:91:3: error: ‘sm2_x86_64_sub’ was not declared in this scope
+   91 |   sm2_x86_64_sub(out, a, b);
+      |   ^~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h: In function ‘void bssl::sm2_native_point_double(EC_JACOBIAN*, const EC_JACOBIAN*)’:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h:107:5: error: ‘sm2_x86_64_point_double_adx’ was not declared in this scope
+  107 |     sm2_x86_64_point_double_adx(result, xyz);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h:109:5: error: ‘sm2_x86_64_point_double_nohw’ was not declared in this scope
+  109 |     sm2_x86_64_point_double_nohw(result, xyz);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h: In function ‘void bssl::sm2_native_append(BN_ULONG*, const BN_ULONG*, size_t, const BN_ULONG*)’:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_field.h:127:3: error: ‘sm2_native_mul’ was not declared in this scope; did you mean ‘sm2_native_sub’?
+  127 |   sm2_native_mul(out, tmp, b);
+      |   ^~~~~~~~~~~~~~
+      |   sm2_native_sub
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/ec_montgomery.cc.inc: In function ‘void ec_mont_felem_mul(const EC_GROUP*, bssl::EC_FELEM*, const bssl::EC_FELEM*, const bssl::EC_FELEM*)’:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/ec_montgomery.cc.inc:124:5: error: there are no arguments to ‘sm2_native_mul’ that depend on a template parameter, so a declaration of ‘sm2_native_mul’ must be available [-fpermissive]
+  124 |     sm2_native_mul(out->words, a->words, b->words);
+      |     ^~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/ec_montgomery.cc.inc:124:5: note: (if you use ‘-fpermissive’, G++ will accept your code, but allowing the use of an undeclared name is deprecated)
+In file included from $WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/bcm.cc:88:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/felem.cc.inc: In function ‘void bssl::ec_felem_mul(const EC_GROUP*, EC_FELEM*, const EC_FELEM*, const EC_FELEM*)’:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/felem.cc.inc:169:5: error: ‘sm2_native_mul’ was not declared in this scope; did you mean ‘sm2_native_sub’?
+  169 |     sm2_native_mul(out->words, a->words, b->words);
+      |     ^~~~~~~~~~~~~~
+      |     sm2_native_sub
+In file included from $WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/simple_mul.cc.inc:24,
+                 from $WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/bcm.cc:94:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h: At global scope:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h:34:28: error: ‘sm2_x86_64_point_double_n_adx’ has not been declared
+   34 | DECLARE_ASM_FUNCTION(void, sm2_x86_64_point_double_n_adx,
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h:35:5: error: expected identifier before ‘(’ token
+   35 |     (P256_POINT *out, const P256_POINT *in, uint32_t rounds))
+      |     ^
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h:36:1: error: expected constructor, destructor, or type conversion before ‘DECLARE_ASM_FUNCTION’
+   36 | DECLARE_ASM_FUNCTION(void, sm2_x86_64_point_double_n_nohw,
+      | ^~~~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h: In function ‘void bssl::sm2_packed_double_n(P256_POINT*, const P256_POINT*, uint32_t)’:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h:70:5: error: ‘sm2_x86_64_point_double_n_adx’ was not declared in this scope
+   70 |     sm2_x86_64_point_double_n_adx(out, in, rounds);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h:72:5: error: ‘sm2_x86_64_point_double_n_nohw’ was not declared in this scope
+   72 |     sm2_x86_64_point_double_n_nohw(out, in, rounds);
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h: In function ‘BN_ULONG bssl::sm2_packed_raw_add(P256_POINT*, const P256_POINT*, const P256_POINT*)’:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h:94:12: error: ‘sm2_x86_64_point_add_adx’ was not declared in this scope
+   94 |     return sm2_x86_64_point_add_adx(out, a, b);
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h:96:10: error: ‘sm2_x86_64_point_add_nohw’ was not declared in this scope
+   96 |   return sm2_x86_64_point_add_nohw(out, a, b);
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h: In function ‘void bssl::sm2_packed_mixed_distinct(P256_POINT*, const P256_POINT*, const P256_POINT*)’:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h:146:11: error: ‘sm2_x86_64_point_add_affine_adx’ was not declared in this scope; did you mean ‘ecp_nistz256_point_add_affine_adx’?
+  146 |     (void)sm2_x86_64_point_add_affine_adx(&raw, a, b);
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |           ecp_nistz256_point_add_affine_adx
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h:148:11: error: ‘sm2_x86_64_point_add_affine_nohw’ was not declared in this scope; did you mean ‘ecp_nistz256_point_add_affine_nohw’?
+  148 |     (void)sm2_x86_64_point_add_affine_nohw(&raw, a, b);
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+      |           ecp_nistz256_point_add_affine_nohw
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h: In function ‘void bssl::sm2_packed_mul(const EC_GROUP*, EC_JACOBIAN*, const EC_JACOBIAN*, const EC_SCALAR*)’:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/sm2_native_point.h:231:3: error: ‘sm2_pack’ was not declared in this scope; did you mean ‘sm2_unpack’?
+  231 |   sm2_pack(&table[0], p);
+      |   ^~~~~~~~
+      |   sm2_unpack
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/ec_montgomery.cc.inc: In instantiation of ‘void ec_mont_felem_mul(const EC_GROUP*, bssl::EC_FELEM*, const bssl::EC_FELEM*, const bssl::EC_FELEM*) [with bool kSM2 = true; EC_GROUP = ec_group_st]’:
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/ec_montgomery.cc.inc:226:26:   required from ‘void ec_GFp_mont_add_impl(const EC_GROUP*, bssl::EC_JACOBIAN*, const bssl::EC_JACOBIAN*, const bssl::EC_JACOBIAN*) [with bool kSM2 = true; EC_GROUP = ec_group_st]’
+  226 |   ec_mont_felem_mul<kSM2>(group, &u1, &a->X, &z2z2);
+      |   ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/ec_montgomery.cc.inc:417:31:   required from here
+  417 |     ec_GFp_mont_add_impl<true>(group, out, a, b);
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+$WORKSPACE/work/boringssl-chromium-stable/crypto/fipsmodule/ec/ec_montgomery.cc.inc:124:19: error: ‘sm2_native_mul’ was not declared in this scope
+  124 |     sm2_native_mul(out->words, a->words, b->words);
+      |     ~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[19/58] Building CXX object CMakeFiles/ssl.dir/ssl/d1_lib.cc.o
+[20/58] Building CXX object CMakeFiles/ssl.dir/ssl/d1_both.cc.o
+ninja: build stopped: subcommand failed.
+ninja: Entering directory `../build-chromium-stable'
+[1/38] Building CXX object CMakeFiles/ssl.dir/ssl/d1_pkt.cc.o
+[2/38] Building CXX object CMakeFiles/ssl.dir/ssl/d1_srtp.cc.o
+[3/38] Building CXX object CMakeFiles/ssl.dir/ssl/dtls_method.cc.o
+[4/38] Building CXX object CMakeFiles/ssl.dir/ssl/dtls_record.cc.o
+[5/38] Building CXX object CMakeFiles/ssl.dir/ssl/encrypted_client_hello.cc.o
+[6/38] Building CXX object CMakeFiles/ssl.dir/ssl/extensions.cc.o
+[7/38] Building CXX object CMakeFiles/ssl.dir/ssl/handoff.cc.o
+[8/38] Building CXX object CMakeFiles/ssl.dir/ssl/handshake.cc.o
+[9/38] Building CXX object CMakeFiles/ssl.dir/ssl/handshake_client.cc.o
+[10/38] Building CXX object CMakeFiles/ssl.dir/ssl/handshake_server.cc.o
+[11/38] Building CXX object CMakeFiles/ssl.dir/ssl/s3_both.cc.o
+[12/38] Building CXX object CMakeFiles/ssl.dir/ssl/s3_lib.cc.o
+[13/38] Building CXX object CMakeFiles/ssl.dir/ssl/s3_pkt.cc.o
+[14/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_aead_ctx.cc.o
+[15/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_asn1.cc.o
+[16/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_buffer.cc.o
+[17/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_cert.cc.o
+[18/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_cipher.cc.o
+[19/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_credential.cc.o
+[20/38] Building CXX object CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.cc.o
+[21/38] Linking CXX static library libcrypto.a
+[22/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_file.cc.o
+[23/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_key_share.cc.o
+[24/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_privkey.cc.o
+[25/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_lib.cc.o
+[26/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_session.cc.o
+[27/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_stat.cc.o
+[28/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_transcript.cc.o
+[29/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_x509.cc.o
+[30/38] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_versions.cc.o
+[31/38] Building CXX object CMakeFiles/ssl.dir/ssl/t1_enc.cc.o
+[32/38] Building CXX object CMakeFiles/ssl.dir/ssl/tls13_client.cc.o
+[33/38] Building CXX object CMakeFiles/ssl.dir/ssl/tls13_enc.cc.o
+[34/38] Building CXX object CMakeFiles/ssl.dir/ssl/tls13_both.cc.o
+[35/38] Building CXX object CMakeFiles/ssl.dir/ssl/tls13_server.cc.o
+[36/38] Building CXX object CMakeFiles/ssl.dir/ssl/tls_record.cc.o
+[37/38] Building CXX object CMakeFiles/ssl.dir/ssl/tls_method.cc.o
+[38/38] Linking CXX static library libssl.a

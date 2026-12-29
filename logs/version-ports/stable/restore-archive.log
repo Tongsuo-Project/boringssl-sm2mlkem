@@ -1,0 +1,4 @@
+[1/2] Building ASM object CMakeFiles/fipsmodule.dir/gen/bcm/sm2-x86_64-asm-linux.S.o
+[2/2] Linking CXX static library libcrypto.a
+Restored libcrypto.a SHA-256 72eec23f94724990989888f9b359d41bb813aad37a52a5002d8f19cf5019adea (identical to benchmark/differential archive; 375 objects)
+libssl.a SHA-256 b1799bc9025ad30c995cd74526826e537fee890dece164b24712c5ae1aece9eb unchanged

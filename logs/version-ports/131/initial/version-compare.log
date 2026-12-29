@@ -1,0 +1,18 @@
+main trial 1
+P-256 median generate 11.02 us, derive 61.55 us; 250 pairs match
+SM2 median generate 12.91 us, derive 81.41 us; 250 pairs match
+131 trial 1
+P-256 median generate 10.59 us, derive 61.17 us; 250 pairs match
+SM2 median generate 12.55 us, derive 81.32 us; 250 pairs match
+main trial 2
+P-256 median generate 10.99 us, derive 61.35 us; 250 pairs match
+SM2 median generate 12.92 us, derive 81.51 us; 250 pairs match
+131 trial 2
+P-256 median generate 10.55 us, derive 60.92 us; 250 pairs match
+SM2 median generate 12.74 us, derive 81.61 us; 250 pairs match
+main trial 3
+P-256 median generate 10.99 us, derive 61.45 us; 250 pairs match
+SM2 median generate 13.13 us, derive 82.53 us; 250 pairs match
+131 trial 3
+P-256 median generate 10.64 us, derive 61.32 us; 250 pairs match
+SM2 median generate 12.68 us, derive 81.65 us; 250 pairs match

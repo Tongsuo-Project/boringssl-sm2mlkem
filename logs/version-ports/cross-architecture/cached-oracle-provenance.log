@@ -1,0 +1,10 @@
+Stable reference corpus reuses the complete independent OpenSSL transcript from 131 ARM ECDHE run, not BoringSSL data; exact bytes checked.
+d50ed86bf43be6d5de6be9c75b2fa81894b43c4608a1df7170abac493ffc4d66  work/port-validation/openssl-reference-10005.txt
+abba3cd2cb4687b24e857a6bd520cca2160accfdbc4eedf0fcb7db096156893f  work/sm2-ref
+Independent runtime: OpenSSL 3.5.10
+Input corpus SHA256 3831cf436af7da3c0c27a9fc7271cd5f49ee510f09723467a46e738255195da4
+First oracle run:
+cases: 10005 random: 10000 input sha256: 3831cf436af7da3c0c27a9fc7271cd5f49ee510f09723467a46e738255195da4
+work/port-validation/131-arm-review/sm2-diff.sh seconds: 141.668 output sha256: d50ed86bf43be6d5de6be9c75b2fa81894b43c4608a1df7170abac493ffc4d66
+work/sm2-ref seconds: 183.395 output sha256: d50ed86bf43be6d5de6be9c75b2fa81894b43c4608a1df7170abac493ffc4d66
+PASS: 10005 matched cases; shared secrets with leading zero: 38

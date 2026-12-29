@@ -1,0 +1,11 @@
+../sm2-native-arm-build/CMakeFiles/fipsmodule.dir/gen/bcm/sm2-armv8-asm-linux.S.o
+{'.text': (4316, '550a9216b54050d5faf2065277a545557975ce9d4abae9a1d21f81d471ddae84'), '.rodata': (32, '9b29692916637801e748abdf9ce9d3a8aed3f375c84c7346c11c2bb150bd720b')}
+relocations 14 0ac80d4119b66d183fd2abe7193309e04d9a49bf5c91b7f9b1092cc3a5e2d18e
+stable-arm-build/CMakeFiles/fipsmodule.dir/gen/bcm/sm2-armv8-asm-linux.S.o
+{'.text': (4316, '550a9216b54050d5faf2065277a545557975ce9d4abae9a1d21f81d471ddae84'), '.rodata': (32, '9b29692916637801e748abdf9ce9d3a8aed3f375c84c7346c11c2bb150bd720b')}
+relocations 14 0ac80d4119b66d183fd2abe7193309e04d9a49bf5c91b7f9b1092cc3a5e2d18e
+131-arm-build/CMakeFiles/fipsmodule.dir/gen/bcm/sm2-armv8-asm-linux.S.o
+{'.text': (4316, '550a9216b54050d5faf2065277a545557975ce9d4abae9a1d21f81d471ddae84'), '.rodata': (32, '9b29692916637801e748abdf9ce9d3a8aed3f375c84c7346c11c2bb150bd720b')}
+relocations 14 0ac80d4119b66d183fd2abe7193309e04d9a49bf5c91b7f9b1092cc3a5e2d18e
+stable-arm-build/CMakeFiles/fipsmodule.dir/gen/bcm/sm2-armv8-asm-linux.S.o IDENTICAL code/data and normalized relocations
+131-arm-build/CMakeFiles/fipsmodule.dir/gen/bcm/sm2-armv8-asm-linux.S.o IDENTICAL code/data and normalized relocations

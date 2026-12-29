@@ -1,0 +1,2 @@
+PASS independent-oracle transcript hash match: 10005 pairs; 38 leading-zero secrets; time 6.946808892997069
+input sha256 3831cf436af7da3c0c27a9fc7271cd5f49ee510f09723467a46e738255195da4 output sha256 d50ed86bf43be6d5de6be9c75b2fa81894b43c4608a1df7170abac493ffc4d66

@@ -1,0 +1,5 @@
+PASS mul out/a/b alias, nontrivial/zero inputs
+PASS sqr out/a/b alias, nontrivial/zero inputs
+PASS add out/a/b alias, nontrivial/zero inputs
+PASS sub out/a/b alias, nontrivial/zero inputs
+PASS point_double out/a/b alias, nontrivial/zero inputs

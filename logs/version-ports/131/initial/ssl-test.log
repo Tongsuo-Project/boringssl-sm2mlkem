@@ -1,0 +1,981 @@
+[==========] Running 429 tests from 14 test suites.
+[----------] Global test environment set-up.
+[----------] 1 test from SpanDeathTest
+[ RUN      ] SpanDeathTest.BoundsChecks
+[       OK ] SpanDeathTest.BoundsChecks (20 ms)
+[----------] 1 test from SpanDeathTest (20 ms total)
+
+[----------] 1 test from ArrayDeathTest
+[ RUN      ] ArrayDeathTest.BoundsChecks
+[       OK ] ArrayDeathTest.BoundsChecks (5 ms)
+[----------] 1 test from ArrayDeathTest (5 ms total)
+
+[----------] 1 test from VectorDeathTest
+[ RUN      ] VectorDeathTest.BoundsChecks
+[       OK ] VectorDeathTest.BoundsChecks (5 ms)
+[----------] 1 test from VectorDeathTest (5 ms total)
+
+[----------] 1 test from InplaceVectorDeathTest
+[ RUN      ] InplaceVectorDeathTest.BoundsChecks
+[       OK ] InplaceVectorDeathTest.BoundsChecks (31 ms)
+[----------] 1 test from InplaceVectorDeathTest (31 ms total)
+
+[----------] 8 tests from SpanTest
+[ RUN      ] SpanTest.CtorEmpty
+[       OK ] SpanTest.CtorEmpty (0 ms)
+[ RUN      ] SpanTest.CtorFromPtrAndSize
+[       OK ] SpanTest.CtorFromPtrAndSize (0 ms)
+[ RUN      ] SpanTest.CtorFromVector
+[       OK ] SpanTest.CtorFromVector (0 ms)
+[ RUN      ] SpanTest.CtorConstFromArray
+[       OK ] SpanTest.CtorConstFromArray (0 ms)
+[ RUN      ] SpanTest.MakeSpan
+[       OK ] SpanTest.MakeSpan (0 ms)
+[ RUN      ] SpanTest.MakeConstSpan
+[       OK ] SpanTest.MakeConstSpan (0 ms)
+[ RUN      ] SpanTest.Accessor
+[       OK ] SpanTest.Accessor (0 ms)
+[ RUN      ] SpanTest.ConstExpr
+[       OK ] SpanTest.ConstExpr (0 ms)
+[----------] 8 tests from SpanTest (0 ms total)
+
+[----------] 4 tests from VectorTest
+[ RUN      ] VectorTest.Resize
+[       OK ] VectorTest.Resize (0 ms)
+[ RUN      ] VectorTest.MoveConstructor
+[       OK ] VectorTest.MoveConstructor (0 ms)
+[ RUN      ] VectorTest.VectorContainingVectors
+[       OK ] VectorTest.VectorContainingVectors (0 ms)
+[ RUN      ] VectorTest.NotDefaultConstructible
+[       OK ] VectorTest.NotDefaultConstructible (0 ms)
+[----------] 4 tests from VectorTest (0 ms total)
+
+[----------] 1 test from InplaceVector
+[ RUN      ] InplaceVector.Basic
+[       OK ] InplaceVector.Basic (0 ms)
+[----------] 1 test from InplaceVector (0 ms total)
+
+[----------] 1 test from InplaceVectorTest
+[ RUN      ] InplaceVectorTest.ComplexType
+[       OK ] InplaceVectorTest.ComplexType (0 ms)
+[----------] 1 test from InplaceVectorTest (0 ms total)
+
+[----------] 3 tests from ReconstructSeqnumTest
+[ RUN      ] ReconstructSeqnumTest.Increment
+[       OK ] ReconstructSeqnumTest.Increment (0 ms)
+[ RUN      ] ReconstructSeqnumTest.Decrement
+[       OK ] ReconstructSeqnumTest.Decrement (0 ms)
+[ RUN      ] ReconstructSeqnumTest.Halfway
+[       OK ] ReconstructSeqnumTest.Halfway (0 ms)
+[----------] 3 tests from ReconstructSeqnumTest (0 ms total)
+
+[----------] 81 tests from SSLTest
+[ RUN      ] SSLTest.CipherRules
+[       OK ] SSLTest.CipherRules (0 ms)
+[ RUN      ] SSLTest.CurveRules
+[       OK ] SSLTest.CurveRules (0 ms)
+[ RUN      ] SSLTest.SM2MLKEM768GroupConfig
+[       OK ] SSLTest.SM2MLKEM768GroupConfig (0 ms)
+[ RUN      ] SSLTest.SM2MLKEM768KeyShare
+[       OK ] SSLTest.SM2MLKEM768KeyShare (16 ms)
+[ RUN      ] SSLTest.SessionEncoding
+[       OK ] SSLTest.SessionEncoding (4 ms)
+[ RUN      ] SSLTest.DefaultVersion
+[       OK ] SSLTest.DefaultVersion (0 ms)
+[ RUN      ] SSLTest.CipherProperties
+[       OK ] SSLTest.CipherProperties (0 ms)
+[ RUN      ] SSLTest.Padding
+[       OK ] SSLTest.Padding (25 ms)
+[ RUN      ] SSLTest.ClientCAList
+[       OK ] SSLTest.ClientCAList (0 ms)
+[ RUN      ] SSLTest.AddClientCA
+[       OK ] SSLTest.AddClientCA (0 ms)
+[ RUN      ] SSLTest.MarshalECHConfig
+[       OK ] SSLTest.MarshalECHConfig (0 ms)
+[ RUN      ] SSLTest.ECHHasDuplicateConfigID
+[       OK ] SSLTest.ECHHasDuplicateConfigID (4 ms)
+[ RUN      ] SSLTest.ECHKeyConsistency
+[       OK ] SSLTest.ECHKeyConsistency (0 ms)
+[ RUN      ] SSLTest.ECHServerConfigsWithoutRetryConfigs
+[       OK ] SSLTest.ECHServerConfigsWithoutRetryConfigs (0 ms)
+[ RUN      ] SSLTest.UnsupportedECHConfig
+[       OK ] SSLTest.UnsupportedECHConfig (0 ms)
+[ RUN      ] SSLTest.ECHClientRandomsMatch
+[       OK ] SSLTest.ECHClientRandomsMatch (14 ms)
+[ RUN      ] SSLTest.ECHPadding
+[       OK ] SSLTest.ECHPadding (40 ms)
+[ RUN      ] SSLTest.ECHPublicName
+[       OK ] SSLTest.ECHPublicName (0 ms)
+[ RUN      ] SSLTest.ECHBuiltinVerifier
+Client error: SSL
+Client error: SSL
+Client error: SSL
+[       OK ] SSLTest.ECHBuiltinVerifier (22 ms)
+[ RUN      ] SSLTest.ECHThreads
+[       OK ] SSLTest.ECHThreads (6 ms)
+[ RUN      ] SSLTest.TLS13ExporterAvailability
+[       OK ] SSLTest.TLS13ExporterAvailability (6 ms)
+[ RUN      ] SSLTest.InternalSessionCache
+[       OK ] SSLTest.InternalSessionCache (0 ms)
+[ RUN      ] SSLTest.WriteAfterWrongVersionOnEarlyData
+[       OK ] SSLTest.WriteAfterWrongVersionOnEarlyData (1 ms)
+[ RUN      ] SSLTest.SessionDuplication
+[       OK ] SSLTest.SessionDuplication (12 ms)
+[ RUN      ] SSLTest.SetFD
+[       OK ] SSLTest.SetFD (0 ms)
+[ RUN      ] SSLTest.SetBIO
+[       OK ] SSLTest.SetBIO (0 ms)
+[ RUN      ] SSLTest.ClientHello
+[       OK ] SSLTest.ClientHello (0 ms)
+[ RUN      ] SSLTest.EarlyCallbackVersionSwitch
+[       OK ] SSLTest.EarlyCallbackVersionSwitch (2 ms)
+[ RUN      ] SSLTest.SetVersion
+[       OK ] SSLTest.SetVersion (0 ms)
+[ RUN      ] SSLTest.AddChainCertHack
+[       OK ] SSLTest.AddChainCertHack (0 ms)
+[ RUN      ] SSLTest.GetCertificate
+[       OK ] SSLTest.GetCertificate (0 ms)
+[ RUN      ] SSLTest.SetChainAndKeyMismatch
+[       OK ] SSLTest.SetChainAndKeyMismatch (0 ms)
+[ RUN      ] SSLTest.CertThenKeyMismatch
+[       OK ] SSLTest.CertThenKeyMismatch (2 ms)
+[ RUN      ] SSLTest.KeyThenCertMismatch
+[       OK ] SSLTest.KeyThenCertMismatch (0 ms)
+[ RUN      ] SSLTest.OverrideCertAndKey
+[       OK ] SSLTest.OverrideCertAndKey (0 ms)
+[ RUN      ] SSLTest.OverrideKeyMethodWithKey
+[       OK ] SSLTest.OverrideKeyMethodWithKey (9 ms)
+[ RUN      ] SSLTest.OverrideChain
+[       OK ] SSLTest.OverrideChain (1 ms)
+[ RUN      ] SSLTest.OverrideChainAndKey
+[       OK ] SSLTest.OverrideChainAndKey (16 ms)
+[ RUN      ] SSLTest.CredentialChains
+Server error: SYSCALL
+Server error: SYSCALL
+[       OK ] SSLTest.CredentialChains (24 ms)
+[ RUN      ] SSLTest.SetChainAndKeyCtx
+[       OK ] SSLTest.SetChainAndKeyCtx (9 ms)
+[ RUN      ] SSLTest.SetChainAndKeySSL
+[       OK ] SSLTest.SetChainAndKeySSL (13 ms)
+[ RUN      ] SSLTest.BuffersFailWithoutCustomVerify
+Client error: SSL
+[       OK ] SSLTest.BuffersFailWithoutCustomVerify (18 ms)
+[ RUN      ] SSLTest.CustomVerify
+Client error: SSL
+[       OK ] SSLTest.CustomVerify (17 ms)
+[ RUN      ] SSLTest.ClientCABuffers
+[       OK ] SSLTest.ClientCABuffers (16 ms)
+[ RUN      ] SSLTest.EmptyCipherList
+[       OK ] SSLTest.EmptyCipherList (0 ms)
+[ RUN      ] SSLTest.SelectNextProto
+[       OK ] SSLTest.SelectNextProto (0 ms)
+[ RUN      ] SSLTest.NoCiphersAvailable
+[       OK ] SSLTest.NoCiphersAvailable (0 ms)
+[ RUN      ] SSLTest.ShutdownIgnoresTickets
+[       OK ] SSLTest.ShutdownIgnoresTickets (1 ms)
+[ RUN      ] SSLTest.SignatureAlgorithmProperties
+[       OK ] SSLTest.SignatureAlgorithmProperties (0 ms)
+[ RUN      ] SSLTest.CertCompression
+[       OK ] SSLTest.CertCompression (7 ms)
+[ RUN      ] SSLTest.Handoff
+[       OK ] SSLTest.Handoff (27 ms)
+[ RUN      ] SSLTest.HandoffDeclined
+[       OK ] SSLTest.HandoffDeclined (5 ms)
+[ RUN      ] SSLTest.SigAlgs
+[       OK ] SSLTest.SigAlgs (0 ms)
+[ RUN      ] SSLTest.SigAlgsList
+[       OK ] SSLTest.SigAlgsList (0 ms)
+[ RUN      ] SSLTest.ApplyHandoffRemovesUnsupportedCiphers
+[       OK ] SSLTest.ApplyHandoffRemovesUnsupportedCiphers (0 ms)
+[ RUN      ] SSLTest.ApplyHandoffRemovesUnsupportedCurves
+[       OK ] SSLTest.ApplyHandoffRemovesUnsupportedCurves (0 ms)
+[ RUN      ] SSLTest.ZeroSizedWiteFlushesHandshakeMessages
+[       OK ] SSLTest.ZeroSizedWiteFlushesHandshakeMessages (3 ms)
+[ RUN      ] SSLTest.GetCertificateThreads
+[       OK ] SSLTest.GetCertificateThreads (6 ms)
+[ RUN      ] SSLTest.ExDataThreads
+[       OK ] SSLTest.ExDataThreads (16 ms)
+[ RUN      ] SSLTest.EnumTypes
+[       OK ] SSLTest.EnumTypes (0 ms)
+[ RUN      ] SSLTest.WriteWhileExplicitRenegotiate
+[       OK ] SSLTest.WriteWhileExplicitRenegotiate (7 ms)
+[ RUN      ] SSLTest.ConnectionPropertiesDuringRenegotiate
+[       OK ] SSLTest.ConnectionPropertiesDuringRenegotiate (6 ms)
+[ RUN      ] SSLTest.CopyWithoutEarlyData
+[       OK ] SSLTest.CopyWithoutEarlyData (1 ms)
+[ RUN      ] SSLTest.ProcessTLS13NewSessionTicket
+[       OK ] SSLTest.ProcessTLS13NewSessionTicket (7 ms)
+[ RUN      ] SSLTest.BIO
+[       OK ] SSLTest.BIO (10 ms)
+[ RUN      ] SSLTest.ALPNConfig
+[       OK ] SSLTest.ALPNConfig (1 ms)
+[ RUN      ] SSLTest.KeyUsageWithUIDs
+[       OK ] SSLTest.KeyUsageWithUIDs (0 ms)
+[ RUN      ] SSLTest.CanReleasePrivateKey
+[       OK ] SSLTest.CanReleasePrivateKey (33 ms)
+[ RUN      ] SSLTest.PermuteExtensions
+[       OK ] SSLTest.PermuteExtensions (20 ms)
+[ RUN      ] SSLTest.HostMatching
+Client error: SSL
+Client error: SSL
+Client error: SSL
+Client error: SSL
+Client error: SSL
+[       OK ] SSLTest.HostMatching (16 ms)
+[ RUN      ] SSLTest.NumTickets
+[       OK ] SSLTest.NumTickets (30 ms)
+[ RUN      ] SSLTest.CertSubjectsToStack
+[       OK ] SSLTest.CertSubjectsToStack (0 ms)
+[ RUN      ] SSLTest.EmptyClientCAList
+[       OK ] SSLTest.EmptyClientCAList (0 ms)
+[ RUN      ] SSLTest.EmptyWriteBlockedOnHandshakeData
+[       OK ] SSLTest.EmptyWriteBlockedOnHandshakeData (13 ms)
+[ RUN      ] SSLTest.ErrorSyscallAfterCloseNotify
+[       OK ] SSLTest.ErrorSyscallAfterCloseNotify (2 ms)
+[ RUN      ] SSLTest.QuietShutdown
+[       OK ] SSLTest.QuietShutdown (0 ms)
+[ RUN      ] SSLTest.InvalidSignatureAlgorithm
+[       OK ] SSLTest.InvalidSignatureAlgorithm (0 ms)
+[ RUN      ] SSLTest.InvalidGroups
+[       OK ] SSLTest.InvalidGroups (0 ms)
+[ RUN      ] SSLTest.NameLists
+[       OK ] SSLTest.NameLists (0 ms)
+[ RUN      ] SSLTest.MixContextAndConnection
+[       OK ] SSLTest.MixContextAndConnection (7 ms)
+[ RUN      ] SSLTest.EarlyDataVersionMismatch
+[       OK ] SSLTest.EarlyDataVersionMismatch (7 ms)
+[----------] 81 tests from SSLTest (532 ms total)
+
+[----------] 26 tests from QUICMethodTest
+[ RUN      ] QUICMethodTest.Basic
+[       OK ] QUICMethodTest.Basic (1 ms)
+[ RUN      ] QUICMethodTest.HelloRetryRequest
+[       OK ] QUICMethodTest.HelloRetryRequest (7 ms)
+[ RUN      ] QUICMethodTest.NoLegacySessionId
+[       OK ] QUICMethodTest.NoLegacySessionId (7 ms)
+[ RUN      ] QUICMethodTest.HalfRTTKeys
+[       OK ] QUICMethodTest.HalfRTTKeys (22 ms)
+[ RUN      ] QUICMethodTest.ZeroRTTAccept
+[       OK ] QUICMethodTest.ZeroRTTAccept (15 ms)
+[ RUN      ] QUICMethodTest.ZeroRTTRejectMismatchedParameters
+[       OK ] QUICMethodTest.ZeroRTTRejectMismatchedParameters (0 ms)
+[ RUN      ] QUICMethodTest.NoZeroRTTTicketWithoutEarlyDataContext
+[       OK ] QUICMethodTest.NoZeroRTTTicketWithoutEarlyDataContext (14 ms)
+[ RUN      ] QUICMethodTest.ZeroRTTReject
+[       OK ] QUICMethodTest.ZeroRTTReject (3 ms)
+[ RUN      ] QUICMethodTest.NoZeroRTTKeysBeforeReverify
+[       OK ] QUICMethodTest.NoZeroRTTKeysBeforeReverify (8 ms)
+[ RUN      ] QUICMethodTest.Async
+[       OK ] QUICMethodTest.Async (5 ms)
+[ RUN      ] QUICMethodTest.Buffered
+[       OK ] QUICMethodTest.Buffered (0 ms)
+[ RUN      ] QUICMethodTest.ExcessProvidedData
+[       OK ] QUICMethodTest.ExcessProvidedData (0 ms)
+[ RUN      ] QUICMethodTest.ProvideWrongLevel
+[       OK ] QUICMethodTest.ProvideWrongLevel (19 ms)
+[ RUN      ] QUICMethodTest.TooMuchData
+[       OK ] QUICMethodTest.TooMuchData (0 ms)
+[ RUN      ] QUICMethodTest.BadPostHandshake
+[       OK ] QUICMethodTest.BadPostHandshake (0 ms)
+[ RUN      ] QUICMethodTest.SetTransportParameters
+[       OK ] QUICMethodTest.SetTransportParameters (0 ms)
+[ RUN      ] QUICMethodTest.SetTransportParamsInCallback
+[       OK ] QUICMethodTest.SetTransportParamsInCallback (10 ms)
+[ RUN      ] QUICMethodTest.ForbidCrossProtocolResumptionClient
+[       OK ] QUICMethodTest.ForbidCrossProtocolResumptionClient (10 ms)
+[ RUN      ] QUICMethodTest.ForbidCrossProtocolResumptionServer
+[       OK ] QUICMethodTest.ForbidCrossProtocolResumptionServer (20 ms)
+[ RUN      ] QUICMethodTest.ClientRejectsMissingTransportParams
+[       OK ] QUICMethodTest.ClientRejectsMissingTransportParams (0 ms)
+[ RUN      ] QUICMethodTest.ServerRejectsMissingTransportParams
+[       OK ] QUICMethodTest.ServerRejectsMissingTransportParams (0 ms)
+[ RUN      ] QUICMethodTest.QuicLegacyCodepointEnabled
+[       OK ] QUICMethodTest.QuicLegacyCodepointEnabled (0 ms)
+[ RUN      ] QUICMethodTest.QuicLegacyCodepointDisabled
+[       OK ] QUICMethodTest.QuicLegacyCodepointDisabled (0 ms)
+[ RUN      ] QUICMethodTest.QuicLegacyCodepointClientOnly
+[       OK ] QUICMethodTest.QuicLegacyCodepointClientOnly (0 ms)
+[ RUN      ] QUICMethodTest.QuicLegacyCodepointServerOnly
+[       OK ] QUICMethodTest.QuicLegacyCodepointServerOnly (0 ms)
+[ RUN      ] QUICMethodTest.QuicCodePointDefault
+[       OK ] QUICMethodTest.QuicCodePointDefault (0 ms)
+[----------] 26 tests from QUICMethodTest (164 ms total)
+
+[----------] 4 tests from AlpsNewCodepointTest
+[ RUN      ] AlpsNewCodepointTest.Enabled
+[       OK ] AlpsNewCodepointTest.Enabled (8 ms)
+[ RUN      ] AlpsNewCodepointTest.Disabled
+[       OK ] AlpsNewCodepointTest.Disabled (9 ms)
+[ RUN      ] AlpsNewCodepointTest.ClientOnly
+[       OK ] AlpsNewCodepointTest.ClientOnly (0 ms)
+[ RUN      ] AlpsNewCodepointTest.ServerOnly
+[       OK ] AlpsNewCodepointTest.ServerOnly (16 ms)
+[----------] 4 tests from AlpsNewCodepointTest (35 ms total)
+
+[----------] 273 tests from WithVersion/SSLVersionTest
+[ RUN      ] WithVersion/SSLVersionTest.SequenceNumber/TLS1
+[       OK ] WithVersion/SSLVersionTest.SequenceNumber/TLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SequenceNumber/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SequenceNumber/TLS1_1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SequenceNumber/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SequenceNumber/TLS1_2 (12 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SequenceNumber/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.SequenceNumber/TLS1_3 (21 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SequenceNumber/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SequenceNumber/DTLS1 (9 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SequenceNumber/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SequenceNumber/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SequenceNumber/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.SequenceNumber/DTLS1_3 (13 ms)
+[ RUN      ] WithVersion/SSLVersionTest.OneSidedShutdown/TLS1
+[       OK ] WithVersion/SSLVersionTest.OneSidedShutdown/TLS1 (7 ms)
+[ RUN      ] WithVersion/SSLVersionTest.OneSidedShutdown/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.OneSidedShutdown/TLS1_1 (8 ms)
+[ RUN      ] WithVersion/SSLVersionTest.OneSidedShutdown/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.OneSidedShutdown/TLS1_2 (16 ms)
+[ RUN      ] WithVersion/SSLVersionTest.OneSidedShutdown/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.OneSidedShutdown/TLS1_3 (3 ms)
+[ RUN      ] WithVersion/SSLVersionTest.OneSidedShutdown/DTLS1
+[       OK ] WithVersion/SSLVersionTest.OneSidedShutdown/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.OneSidedShutdown/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.OneSidedShutdown/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.OneSidedShutdown/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.OneSidedShutdown/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterShutdown/TLS1
+[       OK ] WithVersion/SSLVersionTest.WriteAfterShutdown/TLS1 (8 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterShutdown/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.WriteAfterShutdown/TLS1_1 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterShutdown/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.WriteAfterShutdown/TLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterShutdown/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.WriteAfterShutdown/TLS1_3 (4 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterShutdown/DTLS1
+[       OK ] WithVersion/SSLVersionTest.WriteAfterShutdown/DTLS1 (4 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterShutdown/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.WriteAfterShutdown/DTLS1_2 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterShutdown/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.WriteAfterShutdown/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/TLS1
+[       OK ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/TLS1 (8 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/TLS1_1 (3 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/TLS1_2 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/TLS1_3 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/DTLS1
+[       OK ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.WriteAfterReadSentFatalAlert/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/TLS1
+[       OK ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/TLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/TLS1_1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/TLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/TLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/DTLS1
+[       OK ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.WriteAfterHandshakeSentFatalAlert/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetPeerCertificate/TLS1
+[       OK ] WithVersion/SSLVersionTest.GetPeerCertificate/TLS1 (11 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetPeerCertificate/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.GetPeerCertificate/TLS1_1 (14 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetPeerCertificate/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.GetPeerCertificate/TLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetPeerCertificate/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.GetPeerCertificate/TLS1_3 (49 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetPeerCertificate/DTLS1
+[       OK ] WithVersion/SSLVersionTest.GetPeerCertificate/DTLS1 (9 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetPeerCertificate/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.GetPeerCertificate/DTLS1_2 (7 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetPeerCertificate/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.GetPeerCertificate/DTLS1_3 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoPeerCertificate/TLS1
+[       OK ] WithVersion/SSLVersionTest.NoPeerCertificate/TLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoPeerCertificate/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.NoPeerCertificate/TLS1_1 (6 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoPeerCertificate/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.NoPeerCertificate/TLS1_2 (3 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoPeerCertificate/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.NoPeerCertificate/TLS1_3 (6 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoPeerCertificate/DTLS1
+[       OK ] WithVersion/SSLVersionTest.NoPeerCertificate/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoPeerCertificate/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.NoPeerCertificate/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoPeerCertificate/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.NoPeerCertificate/DTLS1_3 (8 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/TLS1
+[       OK ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/TLS1 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/TLS1_1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/TLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/TLS1_3 (13 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/DTLS1
+[       OK ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/DTLS1_2 (6 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.RetainOnlySHA256OfCerts/DTLS1_3 (7 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionIDContext/TLS1
+[       OK ] WithVersion/SSLVersionTest.SessionIDContext/TLS1 (6 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionIDContext/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SessionIDContext/TLS1_1 (14 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionIDContext/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SessionIDContext/TLS1_2 (9 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionIDContext/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.SessionIDContext/TLS1_3 (9 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionIDContext/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SessionIDContext/DTLS1 (8 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionIDContext/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SessionIDContext/DTLS1_2 (11 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionIDContext/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.SessionIDContext/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTimeout/TLS1
+[       OK ] WithVersion/SSLVersionTest.SessionTimeout/TLS1 (16 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTimeout/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SessionTimeout/TLS1_1 (22 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTimeout/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SessionTimeout/TLS1_2 (14 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTimeout/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.SessionTimeout/TLS1_3 (35 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTimeout/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SessionTimeout/DTLS1 (30 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTimeout/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SessionTimeout/DTLS1_2 (16 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTimeout/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.SessionTimeout/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/TLS1
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/TLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/TLS1_1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/TLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/TLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/DTLS1
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyInitialization/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/TLS1
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/TLS1 (8 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/TLS1_1 (7 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/TLS1_2 (14 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/TLS1_3 (11 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/DTLS1
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/DTLS1 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/DTLS1_2 (11 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.DefaultTicketKeyRotation/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SNICallback/TLS1
+[       OK ] WithVersion/SSLVersionTest.SNICallback/TLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SNICallback/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SNICallback/TLS1_1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SNICallback/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SNICallback/TLS1_2 (8 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SNICallback/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.SNICallback/TLS1_3 (2 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SNICallback/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SNICallback/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SNICallback/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SNICallback/DTLS1_2 (7 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SNICallback/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.SNICallback/DTLS1_3 (4 ms)
+[ RUN      ] WithVersion/SSLVersionTest.Version/TLS1
+[       OK ] WithVersion/SSLVersionTest.Version/TLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.Version/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.Version/TLS1_1 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.Version/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.Version/TLS1_2 (4 ms)
+[ RUN      ] WithVersion/SSLVersionTest.Version/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.Version/TLS1_3 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.Version/DTLS1
+[       OK ] WithVersion/SSLVersionTest.Version/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.Version/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.Version/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.Version/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.Version/DTLS1_3 (13 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ALPNCipherAvailable/TLS1
+[       OK ] WithVersion/SSLVersionTest.ALPNCipherAvailable/TLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ALPNCipherAvailable/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.ALPNCipherAvailable/TLS1_1 (3 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ALPNCipherAvailable/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.ALPNCipherAvailable/TLS1_2 (3 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ALPNCipherAvailable/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.ALPNCipherAvailable/TLS1_3 (6 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ALPNCipherAvailable/DTLS1
+[       OK ] WithVersion/SSLVersionTest.ALPNCipherAvailable/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ALPNCipherAvailable/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.ALPNCipherAvailable/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ALPNCipherAvailable/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.ALPNCipherAvailable/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearSessionResumption/TLS1
+[       OK ] WithVersion/SSLVersionTest.SSLClearSessionResumption/TLS1 (7 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearSessionResumption/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SSLClearSessionResumption/TLS1_1 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearSessionResumption/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SSLClearSessionResumption/TLS1_2 (8 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearSessionResumption/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.SSLClearSessionResumption/TLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearSessionResumption/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SSLClearSessionResumption/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearSessionResumption/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SSLClearSessionResumption/DTLS1_2 (2 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearSessionResumption/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.SSLClearSessionResumption/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/TLS1
+[       OK ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/TLS1 (9 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/TLS1_1 (2 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/TLS1_2 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/TLS1_3 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/DTLS1 (10 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/DTLS1_2 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.SSLClearFailsWithShedding/DTLS1_3 (4 ms)
+[ RUN      ] WithVersion/SSLVersionTest.AutoChain/TLS1
+[       OK ] WithVersion/SSLVersionTest.AutoChain/TLS1 (35 ms)
+[ RUN      ] WithVersion/SSLVersionTest.AutoChain/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.AutoChain/TLS1_1 (21 ms)
+[ RUN      ] WithVersion/SSLVersionTest.AutoChain/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.AutoChain/TLS1_2 (32 ms)
+[ RUN      ] WithVersion/SSLVersionTest.AutoChain/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.AutoChain/TLS1_3 (29 ms)
+[ RUN      ] WithVersion/SSLVersionTest.AutoChain/DTLS1
+[       OK ] WithVersion/SSLVersionTest.AutoChain/DTLS1 (38 ms)
+[ RUN      ] WithVersion/SSLVersionTest.AutoChain/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.AutoChain/DTLS1_2 (32 ms)
+[ RUN      ] WithVersion/SSLVersionTest.AutoChain/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.AutoChain/DTLS1_3 (32 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLWriteRetry/TLS1
+[       OK ] WithVersion/SSLVersionTest.SSLWriteRetry/TLS1 (12 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLWriteRetry/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SSLWriteRetry/TLS1_1 (20 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLWriteRetry/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SSLWriteRetry/TLS1_2 (27 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLWriteRetry/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.SSLWriteRetry/TLS1_3 (7 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLWriteRetry/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SSLWriteRetry/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLWriteRetry/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SSLWriteRetry/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLWriteRetry/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.SSLWriteRetry/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RecordCallback/TLS1
+[       OK ] WithVersion/SSLVersionTest.RecordCallback/TLS1 (10 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RecordCallback/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.RecordCallback/TLS1_1 (4 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RecordCallback/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.RecordCallback/TLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RecordCallback/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.RecordCallback/TLS1_3 (11 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RecordCallback/DTLS1
+[       OK ] WithVersion/SSLVersionTest.RecordCallback/DTLS1 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RecordCallback/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.RecordCallback/DTLS1_2 (10 ms)
+[ RUN      ] WithVersion/SSLVersionTest.RecordCallback/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.RecordCallback/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetServerName/TLS1
+[       OK ] WithVersion/SSLVersionTest.GetServerName/TLS1 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetServerName/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.GetServerName/TLS1_1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetServerName/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.GetServerName/TLS1_2 (12 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetServerName/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.GetServerName/TLS1_3 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetServerName/DTLS1
+[       OK ] WithVersion/SSLVersionTest.GetServerName/DTLS1 (7 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetServerName/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.GetServerName/DTLS1_2 (3 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetServerName/DTLS1_3
+Client did not receive a session.
+[       OK ] WithVersion/SSLVersionTest.GetServerName/DTLS1_3 (6 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ClientSessionCacheMode/TLS1
+Client did not receive a session.
+Client did not receive a session.
+[       OK ] WithVersion/SSLVersionTest.ClientSessionCacheMode/TLS1 (7 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ClientSessionCacheMode/TLS1_1
+Client did not receive a session.
+Client did not receive a session.
+[       OK ] WithVersion/SSLVersionTest.ClientSessionCacheMode/TLS1_1 (8 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ClientSessionCacheMode/TLS1_2
+Client did not receive a session.
+Client did not receive a session.
+[       OK ] WithVersion/SSLVersionTest.ClientSessionCacheMode/TLS1_2 (7 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ClientSessionCacheMode/TLS1_3
+Client did not receive a session.
+Client did not receive a session.
+[       OK ] WithVersion/SSLVersionTest.ClientSessionCacheMode/TLS1_3 (11 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ClientSessionCacheMode/DTLS1
+Client did not receive a session.
+Client did not receive a session.
+[       OK ] WithVersion/SSLVersionTest.ClientSessionCacheMode/DTLS1 (13 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ClientSessionCacheMode/DTLS1_2
+Client did not receive a session.
+Client did not receive a session.
+[       OK ] WithVersion/SSLVersionTest.ClientSessionCacheMode/DTLS1_2 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.ClientSessionCacheMode/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.ClientSessionCacheMode/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SmallBuffer/TLS1
+[       OK ] WithVersion/SSLVersionTest.SmallBuffer/TLS1 (11 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SmallBuffer/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SmallBuffer/TLS1_1 (9 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SmallBuffer/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SmallBuffer/TLS1_2 (2 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SmallBuffer/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.SmallBuffer/TLS1_3 (19 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SmallBuffer/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SmallBuffer/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SmallBuffer/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SmallBuffer/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SmallBuffer/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.SmallBuffer/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionVersion/TLS1
+[       OK ] WithVersion/SSLVersionTest.SessionVersion/TLS1 (2 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionVersion/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SessionVersion/TLS1_1 (4 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionVersion/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SessionVersion/TLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionVersion/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.SessionVersion/TLS1_3 (3 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionVersion/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SessionVersion/DTLS1 (6 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionVersion/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SessionVersion/DTLS1_2 (3 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionVersion/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.SessionVersion/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLPending/TLS1
+[       OK ] WithVersion/SSLVersionTest.SSLPending/TLS1 (4 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLPending/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SSLPending/TLS1_1 (2 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLPending/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SSLPending/TLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLPending/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.SSLPending/TLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLPending/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SSLPending/DTLS1 (7 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLPending/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SSLPending/DTLS1_2 (4 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SSLPending/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.SSLPending/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/TLS1
+Client error: SSL
+[       OK ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/TLS1 (2 ms)
+[ RUN      ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/TLS1_1
+Client error: SSL
+[       OK ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/TLS1_1 (4 ms)
+[ RUN      ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/TLS1_2
+Client error: SSL
+[       OK ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/TLS1_2 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/TLS1_3
+Client error: SSL
+[       OK ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/TLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/DTLS1
+Client error: SSL
+[       OK ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/DTLS1 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/DTLS1_2
+Client error: SSL
+[       OK ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/DTLS1_3
+Client error: SSL
+[       OK ] WithVersion/SSLVersionTest.VerifyBeforeCertRequest/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.FakeIDsForTickets/TLS1
+[       OK ] WithVersion/SSLVersionTest.FakeIDsForTickets/TLS1 (9 ms)
+[ RUN      ] WithVersion/SSLVersionTest.FakeIDsForTickets/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.FakeIDsForTickets/TLS1_1 (4 ms)
+[ RUN      ] WithVersion/SSLVersionTest.FakeIDsForTickets/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.FakeIDsForTickets/TLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.FakeIDsForTickets/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.FakeIDsForTickets/TLS1_3 (2 ms)
+[ RUN      ] WithVersion/SSLVersionTest.FakeIDsForTickets/DTLS1
+[       OK ] WithVersion/SSLVersionTest.FakeIDsForTickets/DTLS1 (6 ms)
+[ RUN      ] WithVersion/SSLVersionTest.FakeIDsForTickets/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.FakeIDsForTickets/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.FakeIDsForTickets/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.FakeIDsForTickets/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionCacheThreads/TLS1
+[       OK ] WithVersion/SSLVersionTest.SessionCacheThreads/TLS1 (1301 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionCacheThreads/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SessionCacheThreads/TLS1_1 (1184 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionCacheThreads/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SessionCacheThreads/TLS1_2 (1483 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionCacheThreads/TLS1_3
+Client did not receive a session.
+[       OK ] WithVersion/SSLVersionTest.SessionCacheThreads/TLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionCacheThreads/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SessionCacheThreads/DTLS1 (1558 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionCacheThreads/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SessionCacheThreads/DTLS1_2 (2276 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionCacheThreads/DTLS1_3
+Client did not receive a session.
+[       OK ] WithVersion/SSLVersionTest.SessionCacheThreads/DTLS1_3 (6 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTicketThreads/TLS1
+[       OK ] WithVersion/SSLVersionTest.SessionTicketThreads/TLS1 (39 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTicketThreads/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SessionTicketThreads/TLS1_1 (41 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTicketThreads/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SessionTicketThreads/TLS1_2 (29 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTicketThreads/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.SessionTicketThreads/TLS1_3 (59 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTicketThreads/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SessionTicketThreads/DTLS1 (37 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTicketThreads/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SessionTicketThreads/DTLS1_2 (33 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionTicketThreads/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.SessionTicketThreads/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionPropertiesThreads/TLS1
+[       OK ] WithVersion/SSLVersionTest.SessionPropertiesThreads/TLS1 (16 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionPropertiesThreads/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SessionPropertiesThreads/TLS1_1 (4 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionPropertiesThreads/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SessionPropertiesThreads/TLS1_2 (30 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionPropertiesThreads/TLS1_3
+Client did not receive a session.
+[       OK ] WithVersion/SSLVersionTest.SessionPropertiesThreads/TLS1_3 (20 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionPropertiesThreads/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SessionPropertiesThreads/DTLS1 (20 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionPropertiesThreads/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SessionPropertiesThreads/DTLS1_2 (21 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SessionPropertiesThreads/DTLS1_3
+Client did not receive a session.
+[       OK ] WithVersion/SSLVersionTest.SessionPropertiesThreads/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DoubleSSLError/TLS1
+[       OK ] WithVersion/SSLVersionTest.DoubleSSLError/TLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DoubleSSLError/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.DoubleSSLError/TLS1_1 (15 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DoubleSSLError/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.DoubleSSLError/TLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DoubleSSLError/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.DoubleSSLError/TLS1_3 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DoubleSSLError/DTLS1
+[       OK ] WithVersion/SSLVersionTest.DoubleSSLError/DTLS1 (36 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DoubleSSLError/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.DoubleSSLError/DTLS1_2 (13 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DoubleSSLError/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.DoubleSSLError/DTLS1_3 (14 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SameKeyResume/TLS1
+[       OK ] WithVersion/SSLVersionTest.SameKeyResume/TLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SameKeyResume/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.SameKeyResume/TLS1_1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SameKeyResume/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.SameKeyResume/TLS1_2 (15 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SameKeyResume/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.SameKeyResume/TLS1_3 (3 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SameKeyResume/DTLS1
+[       OK ] WithVersion/SSLVersionTest.SameKeyResume/DTLS1 (16 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SameKeyResume/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.SameKeyResume/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.SameKeyResume/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.SameKeyResume/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DifferentKeyNoResume/TLS1
+[       OK ] WithVersion/SSLVersionTest.DifferentKeyNoResume/TLS1 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DifferentKeyNoResume/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.DifferentKeyNoResume/TLS1_1 (14 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DifferentKeyNoResume/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.DifferentKeyNoResume/TLS1_2 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DifferentKeyNoResume/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.DifferentKeyNoResume/TLS1_3 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DifferentKeyNoResume/DTLS1
+[       OK ] WithVersion/SSLVersionTest.DifferentKeyNoResume/DTLS1 (11 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DifferentKeyNoResume/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.DifferentKeyNoResume/DTLS1_2 (11 ms)
+[ RUN      ] WithVersion/SSLVersionTest.DifferentKeyNoResume/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.DifferentKeyNoResume/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/TLS1
+[       OK ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/TLS1 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/TLS1_1 (15 ms)
+[ RUN      ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/TLS1_2 (2 ms)
+[ RUN      ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/TLS1_3 (23 ms)
+[ RUN      ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/DTLS1
+[       OK ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/DTLS1 (13 ms)
+[ RUN      ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/DTLS1_2 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.UnrelatedServerNoResume/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/TLS1
+[       OK ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/TLS1 (5 ms)
+[ RUN      ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/TLS1_1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/TLS1_2 (9 ms)
+[ RUN      ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/TLS1_3 (14 ms)
+[ RUN      ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/DTLS1
+[       OK ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/DTLS1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/DTLS1_2 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.TicketSessionIDsMatch/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoCertOrKey/TLS1
+Server error: SSL
+Server error: SSL
+Server error: SSL
+Server error: SSL
+[       OK ] WithVersion/SSLVersionTest.NoCertOrKey/TLS1 (16 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoCertOrKey/TLS1_1
+Server error: SSL
+Server error: SSL
+Server error: SSL
+Server error: SSL
+[       OK ] WithVersion/SSLVersionTest.NoCertOrKey/TLS1_1 (12 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoCertOrKey/TLS1_2
+Server error: SSL
+Server error: SSL
+Server error: SSL
+Server error: SSL
+[       OK ] WithVersion/SSLVersionTest.NoCertOrKey/TLS1_2 (36 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoCertOrKey/TLS1_3
+Server error: SSL
+Server error: SSL
+Server error: SSL
+Server error: SSL
+[       OK ] WithVersion/SSLVersionTest.NoCertOrKey/TLS1_3 (38 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoCertOrKey/DTLS1
+Server error: SSL
+Server error: SSL
+Server error: SSL
+Server error: SSL
+[       OK ] WithVersion/SSLVersionTest.NoCertOrKey/DTLS1 (60 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoCertOrKey/DTLS1_2
+Server error: SSL
+Server error: SSL
+Server error: SSL
+Server error: SSL
+[       OK ] WithVersion/SSLVersionTest.NoCertOrKey/DTLS1_2 (60 ms)
+[ RUN      ] WithVersion/SSLVersionTest.NoCertOrKey/DTLS1_3
+Server error: SSL
+Server error: SSL
+Server error: SSL
+Server error: SSL
+[       OK ] WithVersion/SSLVersionTest.NoCertOrKey/DTLS1_3 (94 ms)
+[ RUN      ] WithVersion/SSLVersionTest.KeyLog/TLS1
+[       OK ] WithVersion/SSLVersionTest.KeyLog/TLS1 (54 ms)
+[ RUN      ] WithVersion/SSLVersionTest.KeyLog/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.KeyLog/TLS1_1 (2 ms)
+[ RUN      ] WithVersion/SSLVersionTest.KeyLog/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.KeyLog/TLS1_2 (8 ms)
+[ RUN      ] WithVersion/SSLVersionTest.KeyLog/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.KeyLog/TLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.KeyLog/DTLS1
+[       OK ] WithVersion/SSLVersionTest.KeyLog/DTLS1 (18 ms)
+[ RUN      ] WithVersion/SSLVersionTest.KeyLog/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.KeyLog/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.KeyLog/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.KeyLog/DTLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetTrafficSecrets/TLS1
+[       OK ] WithVersion/SSLVersionTest.GetTrafficSecrets/TLS1 (16 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetTrafficSecrets/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.GetTrafficSecrets/TLS1_1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetTrafficSecrets/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.GetTrafficSecrets/TLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetTrafficSecrets/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.GetTrafficSecrets/TLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetTrafficSecrets/DTLS1
+[       OK ] WithVersion/SSLVersionTest.GetTrafficSecrets/DTLS1 (7 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetTrafficSecrets/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.GetTrafficSecrets/DTLS1_2 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetTrafficSecrets/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.GetTrafficSecrets/DTLS1_3 (17 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetIVs/TLS1
+[       OK ] WithVersion/SSLVersionTest.GetIVs/TLS1 (14 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetIVs/TLS1_1
+[       OK ] WithVersion/SSLVersionTest.GetIVs/TLS1_1 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetIVs/TLS1_2
+[       OK ] WithVersion/SSLVersionTest.GetIVs/TLS1_2 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetIVs/TLS1_3
+[       OK ] WithVersion/SSLVersionTest.GetIVs/TLS1_3 (0 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetIVs/DTLS1
+[       OK ] WithVersion/SSLVersionTest.GetIVs/DTLS1 (12 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetIVs/DTLS1_2
+[       OK ] WithVersion/SSLVersionTest.GetIVs/DTLS1_2 (1 ms)
+[ RUN      ] WithVersion/SSLVersionTest.GetIVs/DTLS1_3
+[       OK ] WithVersion/SSLVersionTest.GetIVs/DTLS1_3 (13 ms)
+[----------] 273 tests from WithVersion/SSLVersionTest (10164 ms total)
+
+[----------] 24 tests from TicketAEADMethodTests/TicketAEADMethodTest
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_0Retries_OK
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_0Retries_OK (0 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_0Retries_SealFail
+Server error: SSL
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_0Retries_SealFail (0 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_0Retries_OpenSoftFail
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_0Retries_OpenSoftFail (20 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_0Retries_OpenHardFail
+Server error: SYSCALL
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_0Retries_OpenHardFail (0 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_1Retries_OK
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_1Retries_OK (0 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_1Retries_SealFail
+Server error: SSL
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_1Retries_SealFail (0 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_1Retries_OpenSoftFail
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_1Retries_OpenSoftFail (21 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_1Retries_OpenHardFail
+Server error: SYSCALL
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_1Retries_OpenHardFail (0 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_2Retries_OK
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_2Retries_OK (0 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_2Retries_SealFail
+Server error: SSL
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_2Retries_SealFail (11 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_2Retries_OpenSoftFail
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_2Retries_OpenSoftFail (2 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_2Retries_OpenHardFail
+Server error: SYSCALL
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS12_2Retries_OpenHardFail (0 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_0Retries_OK
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_0Retries_OK (21 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_0Retries_SealFail
+Server error: SSL
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_0Retries_SealFail (0 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_0Retries_OpenSoftFail
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_0Retries_OpenSoftFail (12 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_0Retries_OpenHardFail
+Server error: SYSCALL
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_0Retries_OpenHardFail (0 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_1Retries_OK
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_1Retries_OK (0 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_1Retries_SealFail
+Server error: SSL
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_1Retries_SealFail (1 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_1Retries_OpenSoftFail
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_1Retries_OpenSoftFail (12 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_1Retries_OpenHardFail
+Server error: SYSCALL
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_1Retries_OpenHardFail (2 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_2Retries_OK
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_2Retries_OK (28 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_2Retries_SealFail
+Server error: SSL
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_2Retries_SealFail (0 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_2Retries_OpenSoftFail
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_2Retries_OpenSoftFail (1 ms)
+[ RUN      ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_2Retries_OpenHardFail
+Server error: SYSCALL
+[       OK ] TicketAEADMethodTests/TicketAEADMethodTest.Resume/TLS13_2Retries_OpenHardFail (8 ms)
+[----------] 24 tests from TicketAEADMethodTests/TicketAEADMethodTest (157 ms total)
+
+[----------] Global test environment tear-down
+[==========] 429 tests from 14 test suites ran. (11116 ms total)
+[  PASSED  ] 429 tests.

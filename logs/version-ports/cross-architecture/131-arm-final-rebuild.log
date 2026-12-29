@@ -1,0 +1,14 @@
+[1/14] Building C object CMakeFiles/crypto.dir/crypto/ec_extra/ec_asn1.c.o
+[2/14] Building C object CMakeFiles/crypto.dir/crypto/ec_extra/ec_derive.c.o
+[3/14] Building C object CMakeFiles/crypto.dir/crypto/ec_extra/hash_to_curve.c.o
+[4/14] Building C object CMakeFiles/crypto.dir/crypto/ecdh_extra/ecdh_extra.c.o
+[5/14] Building C object CMakeFiles/crypto.dir/crypto/ecdsa_extra/ecdsa_asn1.c.o
+[6/14] Building C object CMakeFiles/crypto.dir/crypto/evp/p_ec.c.o
+[7/14] Building C object CMakeFiles/crypto.dir/crypto/hpke/hpke.c.o
+[8/14] Building C object CMakeFiles/crypto.dir/crypto/trust_token/pmbtoken.c.o
+[9/14] Building C object CMakeFiles/crypto.dir/crypto/trust_token/trust_token.c.o
+[10/14] Building C object CMakeFiles/crypto.dir/crypto/trust_token/voprf.c.o
+[11/14] Building CXX object CMakeFiles/ssl.dir/ssl/ssl_key_share.cc.o
+[12/14] Building C object CMakeFiles/fipsmodule.dir/crypto/fipsmodule/bcm.c.o
+[13/14] Linking CXX static library libcrypto.a
+[14/14] Linking CXX static library libssl.a

@@ -28,6 +28,48 @@
         "patches/0004-Reduce-SM2-scalar-windows-with-proved-signed-radix-6.patch"
       ],
       "patched_tree": "0e850e49f59f4d04ab0345b56d859f2bca9d1f81"
+    },
+    {
+      "name": "chromium-stable-native-complete",
+      "chromium_tag": "159.0.8154.112",
+      "base": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+      "patches": [
+        "base-extension/patches/chromium-stable/0001-sm2-ec.patch",
+        "base-extension/patches/chromium-stable/0002-sm2mlkem-tls.patch",
+        "patches/chromium-stable/0003-native-sm2.patch"
+      ],
+      "patched_tree": "ce1312f655ca8725004179df1a436c8692bbf112"
+    },
+    {
+      "name": "chromium-stable-native-upgrade",
+      "chromium_tag": "159.0.8154.112",
+      "upstream": "7968531b8f882e3ab4c38fac8d8674231f40442e",
+      "base_tree": "5d0780aedee1da7312f6554122f21b3921c01fd8",
+      "patches": [
+        "patches/chromium-stable/0003-native-sm2.patch"
+      ],
+      "patched_tree": "ce1312f655ca8725004179df1a436c8692bbf112"
+    },
+    {
+      "name": "chromium-131-native-complete",
+      "chromium_tag": "131.0.6778.85",
+      "base": "cd95210465496ac2337b313cf49f607762abe286",
+      "patches": [
+        "base-extension/patches/chromium-131/0001-sm2-ec.patch",
+        "base-extension/patches/chromium-131/0002-sm2mlkem-tls.patch",
+        "patches/chromium-131/0003-native-sm2.patch"
+      ],
+      "patched_tree": "a3863ab0a89a072a8dc6edd59d906ae08d1b8882"
+    },
+    {
+      "name": "chromium-131-native-upgrade",
+      "chromium_tag": "131.0.6778.85",
+      "upstream": "cd95210465496ac2337b313cf49f607762abe286",
+      "base_tree": "89b10c30254509ee5832ed7514de3b8bf0a3c39e",
+      "patches": [
+        "patches/chromium-131/0003-native-sm2.patch"
+      ],
+      "patched_tree": "a3863ab0a89a072a8dc6edd59d906ae08d1b8882"
     }
   ],
   "portable_manifest": "base-extension/manifest.json"

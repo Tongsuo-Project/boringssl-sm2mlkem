@@ -1,0 +1,4 @@
+PASS 9828 raw point-add + ABI cases
+Counter({'point comparison': 6660, 'raw exceptional (eq/canonical/ABI only)': 3168})
+input SHA256 3d942c34cdd985097e44c9afc753c0da3ad744afde6e4b23ef6bc6afcf852801
+output SHA256 87ba3710264d33b8c380cb3d800e57e2930f07375e89c7a8f21f4daff12f2f27

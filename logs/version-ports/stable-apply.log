@@ -1,0 +1,38 @@
+=== previously installed generic version: incremental ===
+Matched: chromium-stable-native-upgrade 51304f0dfe69b001b95b549ddadf66b62095f05d
+Preflight OK: 0003-native-sm2.patch
+Dry-run only: no files or commits changed.
+Matched: chromium-stable-native-upgrade 51304f0dfe69b001b95b549ddadf66b62095f05d
+Preflight OK: 0003-native-sm2.patch
+Applying: Port native SM2 optimization to Chromium Stable BoringSSL
+Applied: chromium-stable-native-upgrade a5c032f73c3581481fee1c80766d55a38b6aee10
+ce1312f655ca8725004179df1a436c8692bbf112
+=== pristine upstream: complete ===
+Warning: you are leaving 3 commits behind, not connected to
+any of your branches:
+
+  a5c032f Port native SM2 optimization to Chromium Stable BoringSSL
+  51304f0 Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+  d393afa Add internal fixed SM2 curve using generic EC Montgomery method
+
+If you want to keep them by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> a5c032f
+
+HEAD is now at 7968531 crypto/x509: Unsigned X.509 Certificates support
+Matched: chromium-stable-native-complete 7968531b8f882e3ab4c38fac8d8674231f40442e
+Preflight OK: 0001-sm2-ec.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Preflight OK: 0003-native-sm2.patch
+Dry-run only: no files or commits changed.
+Matched: chromium-stable-native-complete 7968531b8f882e3ab4c38fac8d8674231f40442e
+Preflight OK: 0001-sm2-ec.patch
+Preflight OK: 0002-sm2mlkem-tls.patch
+Preflight OK: 0003-native-sm2.patch
+Applying: Add internal fixed SM2 curve using generic EC Montgomery method
+Applying: Integrate TLS 1.3 curveSM2MLKEM768 named group and tests
+Applying: Port native SM2 optimization to Chromium Stable BoringSSL
+Applied: chromium-stable-native-complete df3ba57d5ba6f89b8637ffa7c792a9d67e1a0b8d
+ce1312f655ca8725004179df1a436c8692bbf112
+Already installed: chromium-stable-native-complete ce1312f655ca8725004179df1a436c8692bbf112

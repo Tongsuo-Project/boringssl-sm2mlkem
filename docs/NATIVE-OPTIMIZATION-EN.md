@@ -1,5 +1,7 @@
 # BoringSSL SM2 native performance candidate
 
+**Version-port follow-up:** this report records the original fixed-main optimization. See [multi-version validation](VERSION-PORTS.md) for Chromium Stable and 131 ports, installer evidence, and measured limitations.
+
 This is an incremental **review candidate**, not a production release. Apply the patch series to the previously delivered patched BoringSSL main commit `990436f92f49f5817bcc062e472b269a02057c97` (already implements group 4590). Do not apply it to arbitrary upstream BoringSSL versions. Apply in a clean Git worktree with `git am /path/to/patches/*.patch`. The portable SM2 and TLS patches were separately delivered; this does not change TLS draft encoding, KEM, authentication or group selection.
 
 ## Architecture and provenance

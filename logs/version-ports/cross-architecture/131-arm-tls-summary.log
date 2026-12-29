@@ -1,0 +1,19 @@
+Target ARM64 linux-musl actual final BoringSSL libcrypto.a + libssl.a under QEMU user mode
+Baseline Chromium 131, native SM2 original revision f8b562e4c31192f04cc1873c64277d39fb7a1dcd
+source tree a3863ab0a89a072a8dc6edd59d906ae08d1b8882; incremental rebuild after restoring original tree
+libcrypto.a SHA256 fae97041a9d5e392a22baee6b0229a551848013654617ee7ec2d355edabbfc2e
+libssl.a SHA256 9de56adad11f8b9726b659f2444cd67726d33d3980f1f83eab1a258dee7b82ff
+Peers OpenSSL 4.0.4 and Tongsuo 8.5.0; loopback RSA and EC P-256 certificates; no session reuse
+PASS rsa-boringssl-boringssl
+PASS rsa-peer0-client
+PASS rsa-peer0-server
+PASS rsa-peer1-client
+PASS rsa-peer1-server
+PASS ecdsa-boringssl-boringssl
+PASS ecdsa-peer0-client
+PASS ecdsa-peer0-server
+PASS ecdsa-peer1-client
+PASS ecdsa-peer1-server
+Passed cases: 10
+Negotiated group assertions from BoringSSL-side test logs:
+     12 NEGOTIATED_GROUP=4590 NAME=curveSM2MLKEM768 VERSION=0304 RESUMED=0

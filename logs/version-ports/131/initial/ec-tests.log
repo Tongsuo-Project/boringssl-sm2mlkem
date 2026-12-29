@@ -1,0 +1,175 @@
+[==========] Running 80 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 16 tests from ECTest
+[ RUN      ] ECTest.Encoding
+[       OK ] ECTest.Encoding (0 ms)
+[ RUN      ] ECTest.ZeroPadding
+[       OK ] ECTest.ZeroPadding (0 ms)
+[ RUN      ] ECTest.SpecifiedCurve
+[       OK ] ECTest.SpecifiedCurve (0 ms)
+[ RUN      ] ECTest.ArbitraryCurve
+[       OK ] ECTest.ArbitraryCurve (3 ms)
+[ RUN      ] ECTest.SetKeyWithoutGroup
+[       OK ] ECTest.SetKeyWithoutGroup (0 ms)
+[ RUN      ] ECTest.SetNULLKey
+[       OK ] ECTest.SetNULLKey (0 ms)
+[ RUN      ] ECTest.GroupMismatch
+[       OK ] ECTest.GroupMismatch (0 ms)
+[ RUN      ] ECTest.EmptyKey
+[       OK ] ECTest.EmptyKey (0 ms)
+[ RUN      ] ECTest.SM2Threads
+[       OK ] ECTest.SM2Threads (6 ms)
+[ RUN      ] ECTest.SM2FixedCurve
+[       OK ] ECTest.SM2FixedCurve (4 ms)
+[ RUN      ] ECTest.SM2PointEncoding
+[       OK ] ECTest.SM2PointEncoding (0 ms)
+[ RUN      ] ECTest.BrainpoolP256r1
+[       OK ] ECTest.BrainpoolP256r1 (2 ms)
+[ RUN      ] ECTest.ScalarBaseMultVectors
+[       OK ] ECTest.ScalarBaseMultVectors (2742 ms)
+[ DISABLED ] ECTest.DISABLED_ScalarBaseMultVectorsTwoPoint
+[ RUN      ] ECTest.DeriveFromSecret
+[       OK ] ECTest.DeriveFromSecret (0 ms)
+[ RUN      ] ECTest.HashToCurve
+[       OK ] ECTest.HashToCurve (6 ms)
+[ RUN      ] ECTest.HashToScalar
+[       OK ] ECTest.HashToScalar (0 ms)
+[----------] 16 tests from ECTest (2766 ms total)
+
+[----------] 64 tests from All/ECCurveTest
+[ RUN      ] All/ECCurveTest.SetAffine/secp224r1
+[       OK ] All/ECCurveTest.SetAffine/secp224r1 (1 ms)
+[ RUN      ] All/ECCurveTest.SetAffine/prime256v1
+[       OK ] All/ECCurveTest.SetAffine/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.SetAffine/secp384r1
+[       OK ] All/ECCurveTest.SetAffine/secp384r1 (0 ms)
+[ RUN      ] All/ECCurveTest.SetAffine/secp521r1
+[       OK ] All/ECCurveTest.SetAffine/secp521r1 (5 ms)
+[ RUN      ] All/ECCurveTest.IsOnCurve/secp224r1
+[       OK ] All/ECCurveTest.IsOnCurve/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.IsOnCurve/prime256v1
+[       OK ] All/ECCurveTest.IsOnCurve/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.IsOnCurve/secp384r1
+[       OK ] All/ECCurveTest.IsOnCurve/secp384r1 (2 ms)
+[ RUN      ] All/ECCurveTest.IsOnCurve/secp521r1
+[       OK ] All/ECCurveTest.IsOnCurve/secp521r1 (5 ms)
+[ RUN      ] All/ECCurveTest.Compare/secp224r1
+[       OK ] All/ECCurveTest.Compare/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.Compare/prime256v1
+[       OK ] All/ECCurveTest.Compare/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.Compare/secp384r1
+[       OK ] All/ECCurveTest.Compare/secp384r1 (7 ms)
+[ RUN      ] All/ECCurveTest.Compare/secp521r1
+[       OK ] All/ECCurveTest.Compare/secp521r1 (7 ms)
+[ RUN      ] All/ECCurveTest.GenerateFIPS/secp224r1
+[       OK ] All/ECCurveTest.GenerateFIPS/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.GenerateFIPS/prime256v1
+[       OK ] All/ECCurveTest.GenerateFIPS/prime256v1 (6 ms)
+[ RUN      ] All/ECCurveTest.GenerateFIPS/secp384r1
+[       OK ] All/ECCurveTest.GenerateFIPS/secp384r1 (4 ms)
+[ RUN      ] All/ECCurveTest.GenerateFIPS/secp521r1
+[       OK ] All/ECCurveTest.GenerateFIPS/secp521r1 (28 ms)
+[ RUN      ] All/ECCurveTest.AddingEqualPoints/secp224r1
+[       OK ] All/ECCurveTest.AddingEqualPoints/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.AddingEqualPoints/prime256v1
+[       OK ] All/ECCurveTest.AddingEqualPoints/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.AddingEqualPoints/secp384r1
+[       OK ] All/ECCurveTest.AddingEqualPoints/secp384r1 (0 ms)
+[ RUN      ] All/ECCurveTest.AddingEqualPoints/secp521r1
+[       OK ] All/ECCurveTest.AddingEqualPoints/secp521r1 (9 ms)
+[ RUN      ] All/ECCurveTest.MulZero/secp224r1
+[       OK ] All/ECCurveTest.MulZero/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.MulZero/prime256v1
+[       OK ] All/ECCurveTest.MulZero/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.MulZero/secp384r1
+[       OK ] All/ECCurveTest.MulZero/secp384r1 (4 ms)
+[ RUN      ] All/ECCurveTest.MulZero/secp521r1
+[       OK ] All/ECCurveTest.MulZero/secp521r1 (22 ms)
+[ RUN      ] All/ECCurveTest.MulOrder/secp224r1
+[       OK ] All/ECCurveTest.MulOrder/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.MulOrder/prime256v1
+[       OK ] All/ECCurveTest.MulOrder/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.MulOrder/secp384r1
+[       OK ] All/ECCurveTest.MulOrder/secp384r1 (2 ms)
+[ RUN      ] All/ECCurveTest.MulOrder/secp521r1
+[       OK ] All/ECCurveTest.MulOrder/secp521r1 (18 ms)
+[ RUN      ] All/ECCurveTest.MulOutOfRange/secp224r1
+[       OK ] All/ECCurveTest.MulOutOfRange/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.MulOutOfRange/prime256v1
+[       OK ] All/ECCurveTest.MulOutOfRange/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.MulOutOfRange/secp384r1
+[       OK ] All/ECCurveTest.MulOutOfRange/secp384r1 (9 ms)
+[ RUN      ] All/ECCurveTest.MulOutOfRange/secp521r1
+[       OK ] All/ECCurveTest.MulOutOfRange/secp521r1 (28 ms)
+[ RUN      ] All/ECCurveTest.Mul/secp224r1
+[       OK ] All/ECCurveTest.Mul/secp224r1 (6 ms)
+[ RUN      ] All/ECCurveTest.Mul/prime256v1
+[       OK ] All/ECCurveTest.Mul/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.Mul/secp384r1
+[       OK ] All/ECCurveTest.Mul/secp384r1 (7 ms)
+[ RUN      ] All/ECCurveTest.Mul/secp521r1
+[       OK ] All/ECCurveTest.Mul/secp521r1 (12 ms)
+[ RUN      ] All/ECCurveTest.MulNonMinimal/secp224r1
+[       OK ] All/ECCurveTest.MulNonMinimal/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.MulNonMinimal/prime256v1
+[       OK ] All/ECCurveTest.MulNonMinimal/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.MulNonMinimal/secp384r1
+[       OK ] All/ECCurveTest.MulNonMinimal/secp384r1 (1 ms)
+[ RUN      ] All/ECCurveTest.MulNonMinimal/secp521r1
+[       OK ] All/ECCurveTest.MulNonMinimal/secp521r1 (11 ms)
+[ RUN      ] All/ECCurveTest.SetInvalidPrivateKey/secp224r1
+[       OK ] All/ECCurveTest.SetInvalidPrivateKey/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.SetInvalidPrivateKey/prime256v1
+[       OK ] All/ECCurveTest.SetInvalidPrivateKey/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.SetInvalidPrivateKey/secp384r1
+[       OK ] All/ECCurveTest.SetInvalidPrivateKey/secp384r1 (0 ms)
+[ RUN      ] All/ECCurveTest.SetInvalidPrivateKey/secp521r1
+[       OK ] All/ECCurveTest.SetInvalidPrivateKey/secp521r1 (0 ms)
+[ RUN      ] All/ECCurveTest.IgnoreOct2PointReturnValue/secp224r1
+[       OK ] All/ECCurveTest.IgnoreOct2PointReturnValue/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.IgnoreOct2PointReturnValue/prime256v1
+[       OK ] All/ECCurveTest.IgnoreOct2PointReturnValue/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.IgnoreOct2PointReturnValue/secp384r1
+[       OK ] All/ECCurveTest.IgnoreOct2PointReturnValue/secp384r1 (1 ms)
+[ RUN      ] All/ECCurveTest.IgnoreOct2PointReturnValue/secp521r1
+[       OK ] All/ECCurveTest.IgnoreOct2PointReturnValue/secp521r1 (9 ms)
+[ RUN      ] All/ECCurveTest.DoubleSpecialCase/secp224r1
+[       OK ] All/ECCurveTest.DoubleSpecialCase/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.DoubleSpecialCase/prime256v1
+[       OK ] All/ECCurveTest.DoubleSpecialCase/prime256v1 (1 ms)
+[ RUN      ] All/ECCurveTest.DoubleSpecialCase/secp384r1
+[       OK ] All/ECCurveTest.DoubleSpecialCase/secp384r1 (4 ms)
+[ RUN      ] All/ECCurveTest.DoubleSpecialCase/secp521r1
+[       OK ] All/ECCurveTest.DoubleSpecialCase/secp521r1 (14 ms)
+[ RUN      ] All/ECCurveTest.P224Bug/secp224r1
+[       OK ] All/ECCurveTest.P224Bug/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.P224Bug/prime256v1
+[       OK ] All/ECCurveTest.P224Bug/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.P224Bug/secp384r1
+[       OK ] All/ECCurveTest.P224Bug/secp384r1 (1 ms)
+[ RUN      ] All/ECCurveTest.P224Bug/secp521r1
+[       OK ] All/ECCurveTest.P224Bug/secp521r1 (17 ms)
+[ RUN      ] All/ECCurveTest.GPlusMinusG/secp224r1
+[       OK ] All/ECCurveTest.GPlusMinusG/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.GPlusMinusG/prime256v1
+[       OK ] All/ECCurveTest.GPlusMinusG/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.GPlusMinusG/secp384r1
+[       OK ] All/ECCurveTest.GPlusMinusG/secp384r1 (0 ms)
+[ RUN      ] All/ECCurveTest.GPlusMinusG/secp521r1
+[       OK ] All/ECCurveTest.GPlusMinusG/secp521r1 (0 ms)
+[ RUN      ] All/ECCurveTest.EncodeInfinity/secp224r1
+[       OK ] All/ECCurveTest.EncodeInfinity/secp224r1 (0 ms)
+[ RUN      ] All/ECCurveTest.EncodeInfinity/prime256v1
+[       OK ] All/ECCurveTest.EncodeInfinity/prime256v1 (0 ms)
+[ RUN      ] All/ECCurveTest.EncodeInfinity/secp384r1
+[       OK ] All/ECCurveTest.EncodeInfinity/secp384r1 (0 ms)
+[ RUN      ] All/ECCurveTest.EncodeInfinity/secp521r1
+[       OK ] All/ECCurveTest.EncodeInfinity/secp521r1 (0 ms)
+[----------] 64 tests from All/ECCurveTest (265 ms total)
+
+[----------] Global test environment tear-down
+[==========] 80 tests from 2 test suites ran. (3032 ms total)
+[  PASSED  ] 80 tests.
+
+  YOU HAVE 1 DISABLED TEST
+

@@ -1,0 +1,16 @@
+default
+0 P-256 generate 8.2040us; P-256 derive 48.5990us; SM2 generate 9.4195us; SM2 derive 54.3145us
+1 P-256 generate 8.1970us; P-256 derive 48.5850us; SM2 generate 9.4185us; SM2 derive 54.3640us
+2 P-256 generate 8.1910us; P-256 derive 48.5955us; SM2 generate 9.4215us; SM2 derive 54.3485us
+3 P-256 generate 8.1970us; P-256 derive 48.5475us; SM2 generate 9.4270us; SM2 derive 54.3620us
+4 P-256 generate 8.2070us; P-256 derive 48.6040us; SM2 generate 9.4245us; SM2 derive 54.3225us
+generate P-256 8.197 us SM2 9.4215 us overhead 14.938392094668785 %
+derive P-256 48.5955 us SM2 54.3485 us overhead 11.838544721219035 %
+feature masked ADX/BMI2/AVX2
+0 P-256 generate 8.4750us; P-256 derive 43.7285us; SM2 generate 10.3290us; SM2 derive 57.0210us
+1 P-256 generate 8.4945us; P-256 derive 43.7445us; SM2 generate 10.3435us; SM2 derive 57.0245us
+2 P-256 generate 8.4785us; P-256 derive 43.7540us; SM2 generate 10.3285us; SM2 derive 57.0180us
+3 P-256 generate 8.4860us; P-256 derive 43.7345us; SM2 generate 10.3605us; SM2 derive 57.0570us
+4 P-256 generate 8.4945us; P-256 derive 43.7585us; SM2 generate 10.3350us; SM2 derive 57.0245us
+generate P-256 8.486 us SM2 10.335 us overhead 21.788828658967716 %
+derive P-256 43.7445 us SM2 57.0245 us overhead 30.358102161414568 %
